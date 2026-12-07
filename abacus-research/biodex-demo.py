@@ -488,6 +488,7 @@ if __name__ == "__main__":
         seed=seed,
         exp_name=exp_name,
         priors=priors,
+        dont_use_priors=bool(os.getenv("BIODEX_DONT_USE_PRIORS", "")) if priors is None else False,
     )
 
     data_record_collection = plan.optimize_and_run(config=config, train_dataset=train_dataset, validator=validator)
@@ -519,8 +520,9 @@ if __name__ == "__main__":
         json.dump(execution_stats_dict, f)
 
     # score output
+    num_test_samples = int(os.getenv("BIODEX_TEST_SAMPLES", "250"))
     test_dataset = datasets.load_dataset("BioDEX/BioDEX-Reactions", split="test").to_pandas()
-    test_dataset = test_dataset.sample(n=250, random_state=seed).to_dict(orient="records")
+    test_dataset = test_dataset.sample(n=num_test_samples, random_state=seed).to_dict(orient="records")
 
     # construct mapping from pmid --> label (field, value) pairs
     def compute_target_record(entry):

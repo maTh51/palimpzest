@@ -110,6 +110,8 @@ class OpFrontier:
         self.es_min_updates = int(os.getenv("ES_MIN_UPDATES", "1") or 1)
         self.es_n_min = int(os.getenv("ES_N_MIN", "4") or 4)
         self.es_futility_gamma = float(os.getenv("ES_FUTILITY_GAMMA", "0.5") or 0.5)
+        self.es_futility_tiebreak = (os.getenv("ES_FUTILITY_TIEBREAK", "none") or "none").strip().lower()
+        self.es_tiebreak_band = (os.getenv("ES_TIEBREAK_BAND", "se_future") or "se_future").strip().lower()
         self.es_remaining_budget: float = float("inf")
         self.num_updates = 0
         self.converged = self.num_physical_ops <= 1
@@ -526,12 +528,51 @@ class OpFrontier:
             reason = "efficacy"
         if reason is not None:
             self.converged = True
-            self.leader_full_op_id = diag["leader"]
+            raw_leader = diag["leader"]
+            selected_leader = raw_leader
+            tiebreak_meta = {}
+            if reason == "futility" and self.es_futility_tiebreak in ("latency", "cost"):
+                band = diag["se_current"] if self.es_tiebreak_band == "se_current" else diag["se_future"]
+                mL = float(diag["mean_leader"])
+                eligible_ops = [o for o in op_metrics if full_op_id_to_num_samples.get(o, 0) >= self.es_n_min]
+                equiv_ops = [
+                    o for o in eligible_ops
+                    if (mL - float(op_metrics[o]["mean"][2])) <= (band + 1e-12)
+                ]
+                if raw_leader not in equiv_ops:
+                    equiv_ops.append(raw_leader)
+                if self.es_futility_tiebreak == "latency":
+                    selected_leader = min(
+                        equiv_ops,
+                        key=lambda o: (float(op_metrics[o]["mean"][1]), -float(op_metrics[o]["mean"][2])),
+                    )
+                elif self.es_futility_tiebreak == "cost":
+                    selected_leader = min(
+                        equiv_ops,
+                        key=lambda o: (
+                            float(op_metrics[o]["mean"][0]),
+                            float(op_metrics[o]["mean"][1]),
+                            -float(op_metrics[o]["mean"][2]),
+                        ),
+                    )
+                tiebreak_meta = {
+                    "raw_leader": raw_leader,
+                    "selected_leader": selected_leader,
+                    "tiebreak_mode": self.es_futility_tiebreak,
+                    "tiebreak_band": self.es_tiebreak_band,
+                    "tiebreak_threshold": float(band),
+                    "tiebreak_candidates": equiv_ops,
+                    "tiebreak_changed_leader": selected_leader != raw_leader,
+                    "raw_leader_time": float(op_metrics[raw_leader]["mean"][1]),
+                    "selected_leader_time": float(op_metrics[selected_leader]["mean"][1]),
+                    "selected_leader_quality": float(op_metrics[selected_leader]["mean"][2]),
+                }
+            self.leader_full_op_id = selected_leader
             self.convergence_info = {
                 "reason": reason,
                 "es_mode": self.es_mode,
                 "es_sigma_mode": self.es_sigma_mode,
-                "leader": diag["leader"],
+                "leader": selected_leader,
                 "runner_up": diag["runner_up"],
                 "mean_leader": diag["mean_leader"],
                 "mean_runner_up": diag["mean_runner_up"],
@@ -548,6 +589,7 @@ class OpFrontier:
                 "contenders": diag["contenders"],
                 "remaining_budget_share": diag["remaining_budget_share"],
                 "update": self.num_updates,
+                **tiebreak_meta,
             }
             msg = f"[early-stop] {unique_logical_op_id} converged ({reason}): {self.convergence_info}"
             logger.info(msg)
@@ -1145,6 +1187,25 @@ class MABExecutionStrategy(SentinelExecutionStrategy):
                 # all downstream operators' full_op_id_to_sources_not_processed
                 if isinstance(op_set[0], NonLLMFilter) and next_unique_logical_op_id is not None:
                     self._remove_filtered_records_from_downstream_ops(topo_idx, plan, op_frontiers, source_indices_to_all_record_sets)
+
+        # Record latency/cost-aware futility tie-break winners so SampleBasedCostModel
+        # honors the statistical equivalence band during Phase 2 plan selection
+        for unique_logical_op_id, frontier in op_frontiers.items():
+            ci = getattr(frontier, "convergence_info", None)
+            if ci and ci.get("tiebreak_mode") in ("latency", "cost") and ci.get("tiebreak_candidates"):
+                plan_stats.es_tiebreak_winners[unique_logical_op_id] = {
+                    "selected_op": ci["selected_leader"],
+                    "raw_leader": ci["raw_leader"],
+                    "equiv_ops": list(ci["tiebreak_candidates"]),
+                    "tiebreak_mode": ci["tiebreak_mode"],
+                    "tiebreak_band": ci["tiebreak_band"],
+                    "tiebreak_threshold": ci["tiebreak_threshold"],
+                    "tiebreak_changed_leader": ci["tiebreak_changed_leader"],
+                    "mean_leader": ci["mean_leader"],
+                    "raw_leader_time": ci["raw_leader_time"],
+                    "selected_leader_time": ci["selected_leader_time"],
+                    "selected_leader_quality": ci["selected_leader_quality"],
+                }
 
         # finalize plan stats
         plan_stats.finish()

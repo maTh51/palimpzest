@@ -147,6 +147,28 @@ class SampleBasedCostModel:
                     "selectivity": selectivity,
                 }
 
+        # Honor statistical equivalence bands from Early-Stopping Futility Tie-Breaking
+        es_tiebreak_winners = getattr(sentinel_plan_stats, "es_tiebreak_winners", None) or {}
+        for unique_logical_op_id, tb_info in es_tiebreak_winners.items():
+            if unique_logical_op_id not in operator_to_stats:
+                continue
+            op_map = operator_to_stats[unique_logical_op_id]
+            equiv_ops = [o for o in tb_info.get("equiv_ops", []) if o in op_map]
+            selected_op = tb_info.get("selected_op")
+            if not equiv_ops or selected_op not in op_map:
+                continue
+            max_equiv_q = max(op_map[o]["quality"] for o in equiv_ops)
+            for o in equiv_ops:
+                op_map[o]["quality"] = max_equiv_q
+            if tb_info.get("tiebreak_changed_leader"):
+                op_map[selected_op]["quality"] = min(1.0, max_equiv_q + 1e-6)
+                logger.info(
+                    f"[es-tiebreak] {unique_logical_op_id}: equalized {len(equiv_ops)} equiv ops "
+                    f"to q={max_equiv_q:.4f}, selected {selected_op} "
+                    f"(t={op_map[selected_op]['time']:.1f}s vs raw_leader {tb_info.get('raw_leader')} "
+                    f"t={tb_info.get('raw_leader_time', 0.0):.1f}s)"
+                )
+
         logger.debug(f"Done computing operator statistics for {len(operator_to_stats)} operators!")
         return operator_to_stats
 

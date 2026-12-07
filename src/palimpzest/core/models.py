@@ -532,6 +532,7 @@ class SentinelPlanStats(BasePlanStats):
     """
     Subclass of BasePlanStats which captures statistics from the execution of a single SentinelPlan.
     """
+    es_tiebreak_winners: dict[str, dict] = Field(default_factory=dict)
     @staticmethod
     def from_plan(plan) -> SentinelPlanStats:
         """
