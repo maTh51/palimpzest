@@ -1,0 +1,946 @@
+{
+  "completed": {
+    "axia-breakeven-cuad-n100-s0-baseline": {
+      "opt_s": 30023.8,
+      "p2_s": 2463.2,
+      "tot_s": 32487.0,
+      "f1": 0.7073,
+      "prec": 0.863,
+      "rec": 0.5992,
+      "rp5": null,
+      "p1_tok": 572224.0,
+      "p2_tok": 373339.0,
+      "tot_tok": 945563.0,
+      "samples": 101,
+      "rounds": {
+        "0-022b755afd": 19,
+        "1-81dd1f8073": 19
+      },
+      "conv": {},
+      "tiebreak": null,
+      "plan": "LLMConvertBonded | Model: Qwen2.5-14B-GPU1"
+    },
+    "axia-breakeven-cuad-n100-s0-paired-es": {
+      "opt_s": 8401.3,
+      "p2_s": 10564.1,
+      "tot_s": 18965.4,
+      "f1": 0.6486,
+      "prec": 0.8601,
+      "rec": 0.5206,
+      "rp5": null,
+      "p1_tok": 155828.0,
+      "p2_tok": 632346.0,
+      "tot_tok": 788174.0,
+      "samples": 26,
+      "rounds": {
+        "0-022b755afd": 4,
+        "1-81dd1f8073": 4
+      },
+      "conv": {
+        "1-81dd1f8073": {
+          "reason": "futility",
+          "update": 4,
+          "changed": null,
+          "raw_t": null,
+          "sel_t": null,
+          "gap": 0.0204,
+          "se_fut": 0.0307,
+          "se_cur": 0.1228,
+          "sigma_p": 0.118,
+          "n_L": 5,
+          "n_R": 5
+        }
+      },
+      "tiebreak": null,
+      "plan": "CritiqueAndRefineConvert | Model: Qwen2.5-14B-GPU1 | Critic Model: Qwen2.5-14B-GPU0 | Refine Model: Qwen2.5-14B-GPU1"
+    },
+    "axia-breakeven-cuad-n100-s0-tiebreak": {
+      "opt_s": 6275.4,
+      "p2_s": 7303.5,
+      "tot_s": 13578.9,
+      "f1": 0.6724,
+      "prec": 0.8778,
+      "rec": 0.5449,
+      "rp5": null,
+      "p1_tok": 96768.0,
+      "p2_tok": 361840.0,
+      "tot_tok": 458608.0,
+      "samples": 21,
+      "rounds": {
+        "0-022b755afd": 3,
+        "1-81dd1f8073": 3
+      },
+      "conv": {
+        "1-81dd1f8073": {
+          "reason": "futility",
+          "update": 3,
+          "changed": true,
+          "raw_t": 2051.5,
+          "sel_t": 360.4,
+          "gap": 0.0122,
+          "se_fut": 0.0378,
+          "se_cur": 0.1689,
+          "sigma_p": 0.1452,
+          "n_L": 4,
+          "n_R": 4
+        }
+      },
+      "tiebreak": {
+        "1-81dd1f8073": {
+          "selected_op": "81dd1f8073-28d1f7ecaf",
+          "raw_leader": "81dd1f8073-0bc6edead1",
+          "equiv_ops": [
+            "81dd1f8073-0bc6edead1",
+            "81dd1f8073-28d1f7ecaf"
+          ],
+          "tiebreak_mode": "latency",
+          "tiebreak_band": "se_future",
+          "tiebreak_threshold": 0.03775796037109044,
+          "tiebreak_changed_leader": true,
+          "mean_leader": 0.7990509271558366,
+          "raw_leader_time": 2051.4593787789345,
+          "selected_leader_time": 360.41809862852097,
+          "selected_leader_quality": 0.7868927125506072
+        }
+      },
+      "plan": "MixtureOfAgentsConvert | Proposer Models: [Qwen2.5-14B-GPU1] | Temperatures: [0.0] | Aggregator Model: Qwen2.5-14B-GPU0"
+    },
+    "axia-cuad-full-s2-baseline": {
+      "opt_s": 24494.1,
+      "p2_s": 2109.1,
+      "tot_s": 26603.2,
+      "f1": 0.6925,
+      "prec": 0.8503,
+      "rec": 0.5841,
+      "rp5": null,
+      "p1_tok": 457949.0,
+      "p2_tok": 220852.0,
+      "tot_tok": 678801.0,
+      "samples": 103,
+      "rounds": {
+        "0-022b755afd": 17,
+        "1-81dd1f8073": 17
+      },
+      "conv": {},
+      "tiebreak": null,
+      "plan": "LLMConvertBonded | Model: Qwen2.5-14B-GPU1"
+    },
+    "axia-cuad-full-s2-es": {
+      "opt_s": 6220.7,
+      "p2_s": 13966.6,
+      "tot_s": 20187.4,
+      "f1": 0.5828,
+      "prec": 0.8407,
+      "rec": 0.446,
+      "rp5": null,
+      "p1_tok": 165504.0,
+      "p2_tok": 213793.0,
+      "tot_tok": 379297.0,
+      "samples": 37,
+      "rounds": {
+        "0-022b755afd": 3,
+        "1-81dd1f8073": 3
+      },
+      "conv": {
+        "1-81dd1f8073": {
+          "reason": "futility",
+          "update": 3,
+          "changed": null,
+          "raw_t": null,
+          "sel_t": null,
+          "gap": null,
+          "se_fut": null,
+          "se_cur": null,
+          "sigma_p": null,
+          "n_L": 6,
+          "n_R": 6
+        }
+      },
+      "tiebreak": null,
+      "plan": "MixtureOfAgentsConvert | Proposer Models: [Qwen2.5-14B-GPU0, Qwen2.5-14B-GPU1] | Temperatures: [0.8, 0.8] | Aggregator Model: Qwen2.5-14B-GPU1"
+    },
+    "axia-mintime-biodex-s0-baseline": {
+      "opt_s": 3835.0,
+      "p2_s": 1227.5,
+      "tot_s": 5062.5,
+      "f1": null,
+      "prec": null,
+      "rec": null,
+      "rp5": 0.3105,
+      "p1_tok": 89458.0,
+      "p2_tok": 189669.0,
+      "tot_tok": 279127.0,
+      "samples": 45,
+      "rounds": {
+        "0-4bb7f58f1d": 8,
+        "1-2aa5d04bc1": 8,
+        "2-7991bbf1ca": 8,
+        "3-7b7b565330": 8
+      },
+      "conv": {},
+      "tiebreak": null,
+      "plan": "LLMConvertBonded | Model: Qwen2.5-14B-GPU1 | TopKOp | Top-K: Collection with k=20 | LLMConvertBonded | Model: Qwen2.5-14B-GPU1"
+    },
+    "axia-mintime-biodex-s0-paired-tb": {
+      "opt_s": 2381.6,
+      "p2_s": 1576.8,
+      "tot_s": 3958.3,
+      "f1": null,
+      "prec": null,
+      "rec": null,
+      "rp5": 0.2975,
+      "p1_tok": 58849.0,
+      "p2_tok": 235459.0,
+      "tot_tok": 294308.0,
+      "samples": 22,
+      "rounds": {
+        "0-4bb7f58f1d": 5,
+        "1-2aa5d04bc1": 5,
+        "2-7991bbf1ca": 5,
+        "3-7b7b565330": 5
+      },
+      "conv": {
+        "2-7991bbf1ca": {
+          "reason": "efficacy",
+          "update": 3,
+          "changed": null,
+          "raw_t": null,
+          "sel_t": null,
+          "gap": 0.0897,
+          "se_fut": 0.0176,
+          "se_cur": 0.0683,
+          "sigma_p": 0.0587,
+          "n_L": 4,
+          "n_R": 4
+        },
+        "3-7b7b565330": {
+          "reason": "futility",
+          "update": 3,
+          "changed": false,
+          "raw_t": 149.1,
+          "sel_t": 149.1,
+          "gap": 0.0,
+          "se_fut": 0.0192,
+          "se_cur": 0.0637,
+          "sigma_p": 0.0548,
+          "n_L": 4,
+          "n_R": 4
+        },
+        "1-2aa5d04bc1": {
+          "reason": "futility",
+          "update": 5,
+          "changed": true,
+          "raw_t": 240.8,
+          "sel_t": 100.3,
+          "gap": 0.0008,
+          "se_fut": 0.0117,
+          "se_cur": 0.0389,
+          "sigma_p": 0.0391,
+          "n_L": 5,
+          "n_R": 6
+        }
+      },
+      "tiebreak": {
+        "1-2aa5d04bc1": {
+          "selected_op": "2aa5d04bc1-28d1f7ecaf",
+          "raw_leader": "2aa5d04bc1-3816f9bedd",
+          "equiv_ops": [
+            "2aa5d04bc1-28d1f7ecaf",
+            "2aa5d04bc1-2c0d6a7069",
+            "2aa5d04bc1-3816f9bedd"
+          ],
+          "tiebreak_mode": "latency",
+          "tiebreak_band": "se_future",
+          "tiebreak_threshold": 0.0117359129599427,
+          "tiebreak_changed_leader": true,
+          "mean_leader": 0.18317610219195785,
+          "raw_leader_time": 240.79440240859986,
+          "selected_leader_time": 100.28955618540446,
+          "selected_leader_quality": 0.18235333101380122
+        },
+        "3-7b7b565330": {
+          "selected_op": "7b7b565330-28d1f7ecaf",
+          "raw_leader": "7b7b565330-28d1f7ecaf",
+          "equiv_ops": [
+            "7b7b565330-28d1f7ecaf",
+            "7b7b565330-2bc1fc30e9",
+            "7b7b565330-2d67f97ebd"
+          ],
+          "tiebreak_mode": "latency",
+          "tiebreak_band": "se_future",
+          "tiebreak_threshold": 0.019209461447185577,
+          "tiebreak_changed_leader": false,
+          "mean_leader": 0.3333333333333333,
+          "raw_leader_time": 149.1442687511444,
+          "selected_leader_time": 149.1442687511444,
+          "selected_leader_quality": 0.3333333333333333
+        }
+      },
+      "plan": "LLMConvertBonded | Model: Qwen2.5-14B-GPU1 | TopKOp | Top-K: Collection with k=25 | LLMConvertBonded | Model: Qwen2.5-14B-GPU1"
+    },
+    "axia-mintime-cuad-s0-baseline": {
+      "opt_s": 15228.2,
+      "p2_s": 999.0,
+      "tot_s": 16227.2,
+      "f1": 0.7811,
+      "prec": 0.9018,
+      "rec": 0.6888,
+      "rp5": null,
+      "p1_tok": 220901.0,
+      "p2_tok": 142349.0,
+      "tot_tok": 363250.0,
+      "samples": 62,
+      "rounds": {
+        "0-022b755afd": 11,
+        "1-81dd1f8073": 11
+      },
+      "conv": {},
+      "tiebreak": null,
+      "plan": "LLMConvertBonded | Model: Qwen2.5-14B-GPU1"
+    },
+    "axia-mintime-cuad-s0-paired-tb": {
+      "opt_s": 5678.7,
+      "p2_s": 1744.5,
+      "tot_s": 7423.2,
+      "f1": 0.7609,
+      "prec": 0.8731,
+      "rec": 0.6743,
+      "rp5": null,
+      "p1_tok": 83227.0,
+      "p2_tok": 236572.0,
+      "tot_tok": 319799.0,
+      "samples": 20,
+      "rounds": {
+        "0-022b755afd": 3,
+        "1-81dd1f8073": 3
+      },
+      "conv": {
+        "1-81dd1f8073": {
+          "reason": "futility",
+          "update": 3,
+          "changed": true,
+          "raw_t": 788.9,
+          "sel_t": 636.7,
+          "gap": 0.0115,
+          "se_fut": 0.0262,
+          "se_cur": 0.1013,
+          "sigma_p": 0.0871,
+          "n_L": 4,
+          "n_R": 4
+        }
+      },
+      "tiebreak": {
+        "1-81dd1f8073": {
+          "selected_op": "81dd1f8073-2d67f97ebd",
+          "raw_leader": "81dd1f8073-2bc1fc30e9",
+          "equiv_ops": [
+            "81dd1f8073-28d1f7ecaf",
+            "81dd1f8073-2bc1fc30e9",
+            "81dd1f8073-2d67f97ebd"
+          ],
+          "tiebreak_mode": "latency",
+          "tiebreak_band": "se_future",
+          "tiebreak_threshold": 0.026150320889642652,
+          "tiebreak_changed_leader": true,
+          "mean_leader": 0.6030730897009967,
+          "raw_leader_time": 788.8572127223015,
+          "selected_leader_time": 636.6912113428116,
+          "selected_leader_quality": 0.5825166112956811
+        }
+      },
+      "plan": "MixtureOfAgentsConvert | Proposer Models: [Qwen2.5-14B-GPU1] | Temperatures: [0.4] | Aggregator Model: Qwen2.5-14B-GPU1"
+    },
+    "axia-nopriors-cuad-s0-baseline": {
+      "opt_s": 16898.4,
+      "p2_s": 1031.8,
+      "tot_s": 17930.1,
+      "f1": 0.7738,
+      "prec": 0.8985,
+      "rec": 0.6795,
+      "rp5": null,
+      "p1_tok": 213268.0,
+      "p2_tok": 151755.0,
+      "tot_tok": 365023.0,
+      "samples": 61,
+      "rounds": {
+        "0-022b755afd": 11,
+        "1-81dd1f8073": 11
+      },
+      "conv": {},
+      "tiebreak": null,
+      "plan": "LLMConvertBonded | Model: Qwen2.5-14B-GPU1"
+    },
+    "axia-nopriors-cuad-s0-paired-es": {
+      "opt_s": 5667.1,
+      "p2_s": 5217.4,
+      "tot_s": 10884.5,
+      "f1": 0.6982,
+      "prec": 0.8795,
+      "rec": 0.5789,
+      "rp5": null,
+      "p1_tok": 63505.0,
+      "p2_tok": 175072.0,
+      "tot_tok": 238577.0,
+      "samples": 21,
+      "rounds": {
+        "0-022b755afd": 3,
+        "1-81dd1f8073": 3
+      },
+      "conv": {
+        "1-81dd1f8073": {
+          "reason": "futility",
+          "update": 3,
+          "changed": null,
+          "raw_t": null,
+          "sel_t": null,
+          "gap": 0.0057,
+          "se_fut": 0.0155,
+          "se_cur": 0.0601,
+          "sigma_p": 0.0517,
+          "n_L": 4,
+          "n_R": 4
+        }
+      },
+      "tiebreak": null,
+      "plan": "MixtureOfAgentsConvert | Proposer Models: [Qwen2.5-14B-GPU1] | Temperatures: [0.8] | Aggregator Model: Qwen2.5-14B-GPU0"
+    },
+    "axia-nopriors-cuad-s0-tiebreak": {
+      "opt_s": 6875.6,
+      "p2_s": 5500.5,
+      "tot_s": 12376.1,
+      "f1": 0.7107,
+      "prec": 0.8783,
+      "rec": 0.5968,
+      "rp5": null,
+      "p1_tok": 82113.0,
+      "p2_tok": 173774.0,
+      "tot_tok": 255887.0,
+      "samples": 21,
+      "rounds": {
+        "0-022b755afd": 3,
+        "1-81dd1f8073": 3
+      },
+      "conv": {
+        "1-81dd1f8073": {
+          "reason": "futility",
+          "update": 3,
+          "changed": false,
+          "raw_t": 977.9,
+          "sel_t": 977.9,
+          "gap": 0.0038,
+          "se_fut": 0.0358,
+          "se_cur": 0.1387,
+          "sigma_p": 0.1192,
+          "n_L": 4,
+          "n_R": 4
+        }
+      },
+      "tiebreak": {
+        "1-81dd1f8073": {
+          "selected_op": "81dd1f8073-ffcd95db56",
+          "raw_leader": "81dd1f8073-ffcd95db56",
+          "equiv_ops": [
+            "81dd1f8073-28d1f7ecaf",
+            "81dd1f8073-ffcd95db56"
+          ],
+          "tiebreak_mode": "latency",
+          "tiebreak_band": "se_future",
+          "tiebreak_threshold": 0.035814737254491386,
+          "tiebreak_changed_leader": false,
+          "mean_leader": 0.6066445182724253,
+          "raw_leader_time": 977.8717281222343,
+          "selected_leader_time": 977.8717281222343,
+          "selected_leader_quality": 0.6066445182724253
+        }
+      },
+      "plan": "MixtureOfAgentsConvert | Proposer Models: [Qwen2.5-14B-GPU1] | Temperatures: [0.8] | Aggregator Model: Qwen2.5-14B-GPU0"
+    },
+    "axia-paired-cuad-full-s2-es": {
+      "opt_s": 4506.5,
+      "p2_s": 7594.4,
+      "tot_s": 12101.0,
+      "f1": 0.6084,
+      "prec": 0.869,
+      "rec": 0.468,
+      "rp5": null,
+      "p1_tok": 105087.0,
+      "p2_tok": 297831.0,
+      "tot_tok": 402918.0,
+      "samples": 21,
+      "rounds": {
+        "0-022b755afd": 3,
+        "1-81dd1f8073": 3
+      },
+      "conv": {
+        "1-81dd1f8073": {
+          "reason": "futility",
+          "update": 3,
+          "changed": null,
+          "raw_t": null,
+          "sel_t": null,
+          "gap": 0.0037,
+          "se_fut": 0.0073,
+          "se_cur": 0.0328,
+          "sigma_p": 0.0282,
+          "n_L": 4,
+          "n_R": 4
+        }
+      },
+      "tiebreak": null,
+      "plan": "CritiqueAndRefineConvert | Model: Qwen2.5-14B-GPU1 | Critic Model: Qwen2.5-14B-GPU0 | Refine Model: Qwen2.5-14B-GPU1"
+    },
+    "axia-tiebreak-biodex-full-s0-fut": {
+      "opt_s": 6439.0,
+      "p2_s": 2792.4,
+      "tot_s": 9231.4,
+      "f1": null,
+      "prec": null,
+      "rec": null,
+      "rp5": 0.2964,
+      "p1_tok": 172732.0,
+      "p2_tok": 448864.0,
+      "tot_tok": 621596.0,
+      "samples": 37,
+      "rounds": {
+        "0-4bb7f58f1d": 8,
+        "1-2aa5d04bc1": 8,
+        "2-7991bbf1ca": 8,
+        "3-7b7b565330": 8
+      },
+      "conv": {
+        "2-7991bbf1ca": {
+          "reason": "futility",
+          "update": 3,
+          "changed": true,
+          "raw_t": 0.1,
+          "sel_t": 0.1,
+          "gap": 0.0,
+          "se_fut": 0.0065,
+          "se_cur": 0.0291,
+          "sigma_p": 0.025,
+          "n_L": 4,
+          "n_R": 4
+        },
+        "3-7b7b565330": {
+          "reason": "efficacy",
+          "update": 4,
+          "changed": null,
+          "raw_t": null,
+          "sel_t": null,
+          "gap": 0.1442,
+          "se_fut": 0.025,
+          "se_cur": 0.1061,
+          "sigma_p": 0.0962,
+          "n_L": 5,
+          "n_R": 4
+        },
+        "1-2aa5d04bc1": {
+          "reason": "futility",
+          "update": 8,
+          "changed": false,
+          "raw_t": 99.2,
+          "sel_t": 99.2,
+          "gap": 0.0046,
+          "se_fut": 0.0176,
+          "se_cur": 0.0542,
+          "sigma_p": 0.0678,
+          "n_L": 9,
+          "n_R": 8
+        }
+      },
+      "tiebreak": {
+        "1-2aa5d04bc1": {
+          "selected_op": "2aa5d04bc1-28d1f7ecaf",
+          "raw_leader": "2aa5d04bc1-28d1f7ecaf",
+          "equiv_ops": [
+            "2aa5d04bc1-0bc6edead1",
+            "2aa5d04bc1-28d1f7ecaf",
+            "2aa5d04bc1-2bc1fc30e9"
+          ],
+          "tiebreak_mode": "latency",
+          "tiebreak_band": "se_future",
+          "tiebreak_threshold": 0.017639664153014583,
+          "tiebreak_changed_leader": false,
+          "mean_leader": 0.33607951997782504,
+          "raw_leader_time": 99.15546202659607,
+          "selected_leader_time": 99.15546202659607,
+          "selected_leader_quality": 0.33607951997782504
+        },
+        "2-7991bbf1ca": {
+          "selected_op": "7991bbf1ca-936410cac8",
+          "raw_leader": "7991bbf1ca-69999e193d",
+          "equiv_ops": [
+            "7991bbf1ca-69999e193d",
+            "7991bbf1ca-78304785bd",
+            "7991bbf1ca-936410cac8"
+          ],
+          "tiebreak_mode": "latency",
+          "tiebreak_band": "se_future",
+          "tiebreak_threshold": 0.0065024334387212305,
+          "tiebreak_changed_leader": true,
+          "mean_leader": 0.2970238095238095,
+          "raw_leader_time": 0.10155332088470459,
+          "selected_leader_time": 0.052959442138671875,
+          "selected_leader_quality": 0.2970238095238095
+        }
+      },
+      "plan": "LLMConvertBonded | Model: Qwen2.5-14B-GPU1 | TopKOp | Top-K: Collection with k=15 | LLMConvertBonded | Model: Qwen2.5-14B-GPU1"
+    },
+    "axia-tiebreak-biodex-pilot-fut": {
+      "opt_s": 4819.1,
+      "p2_s": 1944.7,
+      "tot_s": 6763.8,
+      "f1": null,
+      "prec": null,
+      "rec": null,
+      "rp5": 0.2925,
+      "p1_tok": 145360.0,
+      "p2_tok": 124660.0,
+      "tot_tok": 270020.0,
+      "samples": 20,
+      "rounds": {
+        "0-4bb7f58f1d": 6,
+        "1-2aa5d04bc1": 6,
+        "2-7991bbf1ca": 6,
+        "3-7b7b565330": 6
+      },
+      "conv": {
+        "3-7b7b565330": {
+          "reason": "futility",
+          "update": 3,
+          "changed": true,
+          "raw_t": 568.0,
+          "sel_t": 465.4,
+          "gap": 0.0,
+          "se_fut": 0.0,
+          "se_cur": 0.0,
+          "sigma_p": 0.0,
+          "n_L": 4,
+          "n_R": 4
+        },
+        "1-2aa5d04bc1": {
+          "reason": "efficacy",
+          "update": 4,
+          "changed": null,
+          "raw_t": null,
+          "sel_t": null,
+          "gap": 0.0514,
+          "se_fut": 0.0167,
+          "se_cur": 0.0476,
+          "sigma_p": 0.0431,
+          "n_L": 5,
+          "n_R": 4
+        },
+        "2-7991bbf1ca": {
+          "reason": "futility",
+          "update": 6,
+          "changed": true,
+          "raw_t": 0.1,
+          "sel_t": 0.1,
+          "gap": 0.0137,
+          "se_fut": 0.0261,
+          "se_cur": 0.065,
+          "sigma_p": 0.0675,
+          "n_L": 7,
+          "n_R": 5
+        }
+      },
+      "tiebreak": {
+        "2-7991bbf1ca": {
+          "selected_op": "7991bbf1ca-936410cac8",
+          "raw_leader": "7991bbf1ca-69999e193d",
+          "equiv_ops": [
+            "7991bbf1ca-69999e193d",
+            "7991bbf1ca-78304785bd",
+            "7991bbf1ca-936410cac8"
+          ],
+          "tiebreak_mode": "latency",
+          "tiebreak_band": "se_future",
+          "tiebreak_threshold": 0.026111687889098494,
+          "tiebreak_changed_leader": true,
+          "mean_leader": 0.5489795918367346,
+          "raw_leader_time": 0.08824058941432408,
+          "selected_leader_time": 0.05280799865722656,
+          "selected_leader_quality": 0.5352380952380953
+        },
+        "3-7b7b565330": {
+          "selected_op": "7b7b565330-105d505161",
+          "raw_leader": "7b7b565330-06bd4f49c7",
+          "equiv_ops": [
+            "7b7b565330-06bd4f49c7",
+            "7b7b565330-0bc6edead1",
+            "7b7b565330-105d505161",
+            "7b7b565330-23b8bdc0a5"
+          ],
+          "tiebreak_mode": "latency",
+          "tiebreak_band": "se_future",
+          "tiebreak_threshold": 0.0,
+          "tiebreak_changed_leader": true,
+          "mean_leader": 0.35,
+          "raw_leader_time": 568.0014869570732,
+          "selected_leader_time": 465.4013878107071,
+          "selected_leader_quality": 0.35
+        }
+      },
+      "plan": "CritiqueAndRefineConvert | Model: Qwen2.5-14B-GPU1 | Critic Model: Qwen2.5-14B-GPU1 | Refine Model: Qwen2.5-14B-GPU0 | TopKOp | Top-K: Collection with k=20 | CritiqueAndRefineConvert | Model: Qwen2.5-14B-GPU1 | Critic Model: Qwen2.5-14B-GPU1 | Refine Model: Qwen2.5-14B-GPU0"
+    },
+    "axia-tiebreak-cuad-full-s0-fut": {
+      "opt_s": 10385.5,
+      "p2_s": 1048.5,
+      "tot_s": 11434.0,
+      "f1": 0.7837,
+      "prec": 0.8986,
+      "rec": 0.6948,
+      "rp5": null,
+      "p1_tok": 175089.0,
+      "p2_tok": 138656.0,
+      "tot_tok": 313745.0,
+      "samples": 31,
+      "rounds": {
+        "0-022b755afd": 5,
+        "1-81dd1f8073": 5
+      },
+      "conv": {
+        "1-81dd1f8073": {
+          "reason": "futility",
+          "update": 5,
+          "changed": true,
+          "raw_t": 1543.0,
+          "sel_t": 794.1,
+          "gap": 0.0091,
+          "se_fut": 0.0292,
+          "se_cur": 0.1067,
+          "sigma_p": 0.1124,
+          "n_L": 6,
+          "n_R": 6
+        }
+      },
+      "tiebreak": {
+        "1-81dd1f8073": {
+          "selected_op": "81dd1f8073-28d1f7ecaf",
+          "raw_leader": "81dd1f8073-0bc6edead1",
+          "equiv_ops": [
+            "81dd1f8073-0bc6edead1",
+            "81dd1f8073-28d1f7ecaf"
+          ],
+          "tiebreak_mode": "latency",
+          "tiebreak_band": "se_future",
+          "tiebreak_threshold": 0.029222397893231198,
+          "tiebreak_changed_leader": true,
+          "mean_leader": 0.8136139433052022,
+          "raw_leader_time": 1543.0280009905498,
+          "selected_leader_time": 794.0558169682821,
+          "selected_leader_quality": 0.8044769282025653
+        }
+      },
+      "plan": "LLMConvertBonded | Model: Qwen2.5-14B-GPU1"
+    },
+    "axia-tiebreak-cuad-full-s1-cur": {
+      "opt_s": 10721.7,
+      "p2_s": 2065.9,
+      "tot_s": 12787.6,
+      "f1": 0.6832,
+      "prec": 0.8781,
+      "rec": 0.5591,
+      "rp5": null,
+      "p1_tok": 145837.0,
+      "p2_tok": 160638.0,
+      "tot_tok": 306475.0,
+      "samples": 27,
+      "rounds": {
+        "0-022b755afd": 4,
+        "1-81dd1f8073": 4
+      },
+      "conv": {
+        "1-81dd1f8073": {
+          "reason": "futility",
+          "update": 4,
+          "changed": false,
+          "raw_t": 371.6,
+          "sel_t": 371.6,
+          "gap": 0.0402,
+          "se_fut": 0.0454,
+          "se_cur": 0.1815,
+          "sigma_p": 0.1745,
+          "n_L": 5,
+          "n_R": 5
+        }
+      },
+      "tiebreak": {
+        "1-81dd1f8073": {
+          "selected_op": "81dd1f8073-28d1f7ecaf",
+          "raw_leader": "81dd1f8073-28d1f7ecaf",
+          "equiv_ops": [
+            "81dd1f8073-0bc6edead1",
+            "81dd1f8073-105d505161",
+            "81dd1f8073-28d1f7ecaf"
+          ],
+          "tiebreak_mode": "latency",
+          "tiebreak_band": "se_current",
+          "tiebreak_threshold": 0.1815242032461229,
+          "tiebreak_changed_leader": false,
+          "mean_leader": 0.7966581723682976,
+          "raw_leader_time": 371.6069581985474,
+          "selected_leader_time": 371.6069581985474,
+          "selected_leader_quality": 0.7966581723682976
+        }
+      },
+      "plan": "LLMConvertBonded | Model: Qwen2.5-14B-GPU1"
+    },
+    "axia-tiebreak-cuad-full-s1-fut": {
+      "opt_s": 7193.6,
+      "p2_s": 2284.3,
+      "tot_s": 9477.9,
+      "f1": 0.6908,
+      "prec": 0.8928,
+      "rec": 0.5634,
+      "rp5": null,
+      "p1_tok": 178402.0,
+      "p2_tok": 160580.0,
+      "tot_tok": 338982.0,
+      "samples": 31,
+      "rounds": {
+        "0-022b755afd": 5,
+        "1-81dd1f8073": 5
+      },
+      "conv": {
+        "1-81dd1f8073": {
+          "reason": "futility",
+          "update": 5,
+          "changed": true,
+          "raw_t": 580.3,
+          "sel_t": 268.0,
+          "gap": 0.0141,
+          "se_fut": 0.0238,
+          "se_cur": 0.0971,
+          "sigma_p": 0.0915,
+          "n_L": 4,
+          "n_R": 6
+        }
+      },
+      "tiebreak": {
+        "1-81dd1f8073": {
+          "selected_op": "81dd1f8073-28d1f7ecaf",
+          "raw_leader": "81dd1f8073-2bc1fc30e9",
+          "equiv_ops": [
+            "81dd1f8073-23b8bdc0a5",
+            "81dd1f8073-28d1f7ecaf",
+            "81dd1f8073-2bc1fc30e9"
+          ],
+          "tiebreak_mode": "latency",
+          "tiebreak_band": "se_future",
+          "tiebreak_threshold": 0.02379020776067476,
+          "tiebreak_changed_leader": true,
+          "mean_leader": 0.8166066493171136,
+          "raw_leader_time": 580.2655356526375,
+          "selected_leader_time": 267.98721138636273,
+          "selected_leader_quality": 0.8010357714519706
+        }
+      },
+      "plan": "LLMConvertBonded | Model: Qwen2.5-14B-GPU1"
+    },
+    "axia-tiebreak-cuad-full-s2-fut": {
+      "opt_s": 6960.6,
+      "p2_s": 2155.2,
+      "tot_s": 9115.8,
+      "f1": 0.6733,
+      "prec": 0.8725,
+      "rec": 0.5481,
+      "rp5": null,
+      "p1_tok": 98301.0,
+      "p2_tok": 168745.0,
+      "tot_tok": 267046.0,
+      "samples": 22,
+      "rounds": {
+        "0-022b755afd": 3,
+        "1-81dd1f8073": 3
+      },
+      "conv": {
+        "1-81dd1f8073": {
+          "reason": "futility",
+          "update": 3,
+          "changed": true,
+          "raw_t": 932.0,
+          "sel_t": 346.9,
+          "gap": 0.0066,
+          "se_fut": 0.0122,
+          "se_cur": 0.0547,
+          "sigma_p": 0.047,
+          "n_L": 4,
+          "n_R": 4
+        }
+      },
+      "tiebreak": {
+        "1-81dd1f8073": {
+          "selected_op": "81dd1f8073-28d1f7ecaf",
+          "raw_leader": "81dd1f8073-105d505161",
+          "equiv_ops": [
+            "81dd1f8073-105d505161",
+            "81dd1f8073-28d1f7ecaf"
+          ],
+          "tiebreak_mode": "latency",
+          "tiebreak_band": "se_future",
+          "tiebreak_threshold": 0.012221478781840227,
+          "tiebreak_changed_leader": true,
+          "mean_leader": 0.5863417832167832,
+          "raw_leader_time": 931.967690706253,
+          "selected_leader_time": 346.9262261390686,
+          "selected_leader_quality": 0.5797619047619047
+        }
+      },
+      "plan": "LLMConvertBonded | Model: Qwen2.5-14B-GPU1"
+    },
+    "axia-tiebreak-cuad-pilot-fut": {
+      "opt_s": 2860.8,
+      "p2_s": 1162.8,
+      "tot_s": 4023.6,
+      "f1": 0.8198,
+      "prec": 0.8925,
+      "rec": 0.758,
+      "rp5": null,
+      "p1_tok": 87006.0,
+      "p2_tok": 65084.0,
+      "tot_tok": 152090.0,
+      "samples": 17,
+      "rounds": {
+        "0-022b755afd": 3,
+        "1-81dd1f8073": 3
+      },
+      "conv": {
+        "1-81dd1f8073": {
+          "reason": "futility",
+          "update": 3,
+          "changed": false,
+          "raw_t": 699.0,
+          "sel_t": 699.0,
+          "gap": 0.0025,
+          "se_fut": 0.0067,
+          "se_cur": 0.0212,
+          "sigma_p": 0.0182,
+          "n_L": 4,
+          "n_R": 4
+        }
+      },
+      "tiebreak": {
+        "1-81dd1f8073": {
+          "selected_op": "81dd1f8073-105d505161",
+          "raw_leader": "81dd1f8073-105d505161",
+          "equiv_ops": [
+            "81dd1f8073-0bc6edead1",
+            "81dd1f8073-105d505161"
+          ],
+          "tiebreak_mode": "latency",
+          "tiebreak_band": "se_future",
+          "tiebreak_threshold": 0.006689763960758616,
+          "tiebreak_changed_leader": false,
+          "mean_leader": 0.8444597069597068,
+          "raw_leader_time": 699.0277290344238,
+          "selected_leader_time": 699.0277290344238,
+          "selected_leader_quality": 0.8444597069597068
+        }
+      },
+      "plan": "CritiqueAndRefineConvert | Model: Qwen2.5-14B-GPU1 | Critic Model: Qwen2.5-14B-GPU1 | Refine Model: Qwen2.5-14B-GPU0"
+    }
+  },
+  "checked_at_utc": "2026-12-09 03:37:01"
+}

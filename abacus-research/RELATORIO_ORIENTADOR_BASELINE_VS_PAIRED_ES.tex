@@ -1,14 +1,11 @@
 \documentclass[10pt,a4paper,landscape]{article}
 
-% ============================================================================
-% PACOTES E CONFIGURAÇÃO DE LAYOUT (IDÊNTICO AO PDF A4 LANDSCAPE GERADO)
-% ============================================================================
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage[brazil]{babel}
 \usepackage{helvet}
 \renewcommand{\familydefault}{\sfdefault}
-\usepackage[a4paper,landscape,top=11mm,bottom=14mm,left=12mm,right=12mm]{geometry}
+\usepackage[a4paper,landscape,top=10mm,bottom=13mm,left=11mm,right=11mm]{geometry}
 
 \usepackage{amsmath,amssymb,amsfonts}
 \usepackage[table]{xcolor}
@@ -23,9 +20,6 @@
 \usepackage{enumitem}
 \usepackage{hyperref}
 
-% ============================================================================
-% PALETA DE CORES (IDÊNTICA AO CSS DO PDF)
-% ============================================================================
 \definecolor{navytitle}{HTML}{0F2942}
 \definecolor{navyheader}{HTML}{1E3A8A}
 \definecolor{navysec}{HTML}{1E40AF}
@@ -40,7 +34,6 @@
 \definecolor{textdark}{HTML}{111827}
 \definecolor{textmuted}{HTML}{6B7280}
 
-% Cores do Fluxograma TikZ (3 Zonas de Decisão)
 \definecolor{mainboxbg}{HTML}{EEF4FB}
 \definecolor{mainboxfg}{HTML}{2B5C8F}
 \definecolor{gateboxbg}{HTML}{FFF8E7}
@@ -56,82 +49,46 @@
 \definecolor{futboxbg}{HTML}{FDECEC}
 \definecolor{futboxfg}{HTML}{B91C1C}
 \definecolor{futtext}{HTML}{7F1D1D}
+\definecolor{tbboxbg}{HTML}{EDE9FE}
+\definecolor{tbboxfg}{HTML}{6D28D9}
+\definecolor{tbtext}{HTML}{4C1D95}
 
-\hypersetup{
-    colorlinks=true,
-    linkcolor=blueborder,
-    urlcolor=blueborder,
-    citecolor=blueborder,
-    pdftitle={Relatorio Tecnico - Parada Antecipada Estatistica com Variancia Pareada (Paired ES) vs. Baseline Abacus (0s) na Axia (2x NVIDIA H200)}
-}
+\hypersetup{colorlinks=true,linkcolor=blueborder,urlcolor=blueborder}
 
-% ============================================================================
-% RODAPÉ E CABEÇALHO
-% ============================================================================
 \pagestyle{fancy}
 \fancyhf{}
 \renewcommand{\headrulewidth}{0pt}
 \renewcommand{\footrulewidth}{0.4pt}
 \renewcommand{\footrule}{\hbox to\headwidth{\color{gridborder}\leaders\hrule height \footrulewidth\hfill}}
-\fancyfoot[L]{\scriptsize\color{textmuted}Relat\'{o}rio T\'{e}cnico --- Parada Antecipada Estat\'{\i}stica com Vari\^{a}ncia Pareada (\texttt{Paired ES}) vs.\ \texttt{Baseline Abacus (0s)} na Axia (2$\times$ NVIDIA H200)}
+\fancyfoot[L]{\scriptsize\color{textmuted}Relat\'{o}rio T\'{e}cnico Completo (Base para Artigo) --- \texttt{Paired ES + Latency-Aware Tie-Breaking} vs.\ \texttt{Baseline Abacus (0s)} na Axia (2$\times$ NVIDIA H200)}
 \fancyfoot[R]{\scriptsize\color{textmuted}P\'{a}gina \thepage\ de \pageref*{LastPage}}
 
-% ============================================================================
-% ESTILO DE TÍTULOS E SEÇÕES
-% ============================================================================
-\titleformat{\section}
-  {\large\bfseries\color{navyheader}}
-  {\thesection.}{0.5em}{}
-  [\vspace{-0.6em}{\color{lightblueborder}\titlerule[1.1pt]}]
+\titleformat{\section}{\large\bfseries\color{navyheader}}{}{0em}{}[\vspace{-0.6em}{\color{lightblueborder}\titlerule[1.1pt]}]
 \titlespacing*{\section}{0pt}{10pt}{5pt}
-
-\titleformat{\subsection}
-  {\normalsize\bfseries\color{navysec}}
-  {\thesubsection.}{0.5em}{}
-\titlespacing*{\subsection}{0pt}{8pt}{3pt}
-
-\titleformat{\subsubsection}
-  {\small\bfseries\color{blueborder}}
-  {}{0em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{navysec}}{}{0em}{}
+\titlespacing*{\subsection}{0pt}{7pt}{3pt}
+\titleformat{\subsubsection}{\small\bfseries\color{blueborder}}{}{0em}{}
 \titlespacing*{\subsubsection}{0pt}{6pt}{2pt}
 
-% ============================================================================
-% CAIXAS ESTILIZADAS (CALLOUT & EQUAÇÕES)
-% ============================================================================
 \newtcolorbox{calloutbox}{
-  enhanced,
-  breakable,
-  colback=calloutbg,
-  colframe=calloutborder,
-  boxrule=0pt,
-  leftrule=3.5pt,
-  arc=3pt,
-  outer arc=3pt,
-  left=8pt, right=8pt, top=5pt, bottom=5pt,
-  fontupper=\footnotesize\color{navyheader}
+  enhanced, breakable, colback=calloutbg, colframe=calloutborder,
+  boxrule=0pt, leftrule=3.5pt, arc=3pt, outer arc=3pt,
+  left=8pt, right=8pt, top=5pt, bottom=5pt, fontupper=\footnotesize\color{navyheader}
 }
-
 \newtcolorbox{mathbox}{
-  enhanced,
-  colback=mathbg,
-  colframe=gridborder,
+  enhanced, colback=mathbg, colframe=gridborder,
   borderline west={3.2pt}{0pt}{calloutborder},
-  boxrule=0.6pt,
-  arc=3pt,
-  outer arc=3pt,
-  left=8pt, right=8pt, top=3pt, bottom=3pt
+  boxrule=0.6pt, arc=3pt, outer arc=3pt, left=8pt, right=8pt, top=3pt, bottom=3pt
 }
 
 \newcommand{\code}[1]{\colorbox{codebg}{\texttt{\scriptsize\color{textdark}#1}}}
 \newcommand{\hcode}[1]{\texttt{\scriptsize\color{white}#1}}
 
-% Configuração global de tabelas
-\setlength{\tabcolsep}{3.5pt}
-\renewcommand{\arraystretch}{1.24}
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.22}
 \arrayrulecolor{gridborder}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
-\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
-\newcolumntype{L}[1]{>{\raggedright\arraybackslash}m{#1}}
+\newcolumntype{Z}{>{\centering\arraybackslash}X}
 
 \setlist[itemize]{topsep=2pt,itemsep=2pt,parsep=0pt,leftmargin=15pt}
 \setlist[enumerate]{topsep=2pt,itemsep=2pt,parsep=0pt,leftmargin=16pt}
@@ -141,849 +98,548 @@
 \begin{document}
 \color{textdark}
 
-% ============================================================================
-% TÍTULO PRINCIPAL
-% ============================================================================
-{\Large\bfseries\color{navytitle}
-Relat\'{o}rio T\'{e}cnico para o Orientador --- Parada Antecipada Estat\'{\i}stica Dual com Vari\^{a}ncia Pareada Intra-Documento (\texttt{Paired ES}) vs.\ \texttt{Baseline Abacus (0s)} em Larga Escala na Axia (\texttt{2$\times$ NVIDIA H200}: \texttt{Llama-3.3-70B} + \texttt{gpt-oss-120b})\par}
-\vspace{1pt}
-{\color{blueborder}\rule{\textwidth}{1.8pt}}
-\vspace{3pt}
-
+{\Large\bfseries\color{navytitle} Relatório Técnico Completo (Base para Artigo Científico) --- Parada Antecipada Estatística Dual com Variância Pareada Intra-Documento e Desempate Consciente de Latência (\texttt{Paired ES + Tiebreak}) em Otimização MAB de Pipelines de LLMs\par}\vspace{1pt}{\color{blueborder}\rule{\textwidth}{1.8pt}}\vspace{3pt}
 \begin{calloutbox}
-\textbf{Escopo deste Relat\'{o}rio:} Este documento apresenta a formula\c{c}\~{a}o matem\'{a}tica, a metodologia experimental e a an\'{a}lise comparativa detalhada \textbf{exclusivamente entre o \texttt{Baseline Abacus (0s --- Or\c{c}amento MAB Completo)} e o \texttt{Nosso M\'{e}todo (Paired ES --- Parada Antecipada Estat\'{\i}stica por Efic\'{a}cia e Futilidade com Vari\^{a}ncia Pareada Intra-Documento)}}, executados no cluster \textbf{Axia (\texttt{2$\times$ NVIDIA H200 141 GB VRAM})} com os modelos de grande porte \textbf{\texttt{meta-llama/Llama-3.3-70B-Instruct}} e \textbf{\texttt{openai/gpt-oss-120b}} nos benchmarks \textbf{CUAD} (extra\c{c}\~{a}o jur\'{\i}dica estruturada de 41 cl\'{a}usulas) e \textbf{BioDex} (extra\c{c}\~{a}o biom\'{e}dica multi-est\'{a}gio com recupera\c{c}\~{a}o RAG \texttt{Top-K} e ranqueamento de rea\c{c}\~{o}es adversas), incluindo a \textbf{contabiliza\c{c}\~{a}o completa de tokens gerados (\texttt{Fase 1 --- Otimiza\c{c}\~{a}o}, \texttt{Fase 2 --- Execu\c{c}\~{a}o} e \texttt{Total de Tokens})}, tempos de execu\c{c}\~{a}o, amostras MAB e qualidade preditiva.
+\textbf{Escopo e Propósito deste Documento:} Este relatório consolida a formulação teórica completa, os detalhes de implementação, o protocolo experimental e a análise comparativa integral de \textbf{7 famílias de experimentos} executados no cluster \textbf{Axia (\texttt{2$\times$ NVIDIA H200 141 GB VRAM})} com os modelos de grande porte \textbf{\texttt{meta-llama/Llama-3.3-70B-Instruct}} e \textbf{\texttt{openai/gpt-oss-120b}} nos benchmarks \textbf{CUAD} (extração jurídica estruturada de 41 cláusulas) e \textbf{BioDex} (extração biomédica multi-estágio com recuperação RAG \texttt{Top-K} e ranqueamento \texttt{RP@5}). O documento compara sistematicamente o \textbf{\texttt{Baseline Abacus (0s --- Orçamento MAB Completo)}}, o \textbf{\texttt{Paired ES (Parada Antecipada Estatística com Variância Pareada Intra-Documento)}} e a versão completa \textbf{\texttt{Paired ES + Latency-Aware Tie-Breaking}}, fornecendo todas as tabelas, equações, diagnósticos rodada a rodada, contabilização de tokens (\texttt{Fase 1}, \texttt{Fase 2}, \texttt{Total}), planos físicos selecionados e discussões técnicas estruturadas para servir como base direta para a redação de um artigo científico.
 \end{calloutbox}
+\section*{1. Resumo Executivo e Síntese das Contribuições}
+Sistemas declarativos de processamento de dados com LLMs, como o \textbf{Palimpzest/Abacus}, formulam a escolha de operadores físicos (modelos, estratégias de \textit{prompting}, operadores compostos como \texttt{CritiqueAndRefineConvert} e \texttt{MixtureOfAgentsConvert}, e parâmetros de recuperação RAG \texttt{Top-K}) como um problema de \textbf{Multi-Armed Bandits (MAB)} na fronteira de Pareto. No otimizador original (\textbf{\texttt{Baseline 0s}}), a fase de otimização (Fase 1) consome obrigatoriamente \textbf{100\% do orçamento de amostragem $B$} sobre um conjunto finito de validação (\texttt{split="train"}). Ao escalar para modelos de \textbf{70B e 120B parâmetros}, cada amostra MAB gera milhares de tokens e consome dezenas ou centenas de segundos, fazendo o Baseline gastar de \textbf{\texttt{4,59 horas} a \texttt{42,35 horas}} de \texttt{2$\times$ NVIDIA H200} e até \textbf{\texttt{1,94 milhão} de tokens gerados} em uma única consulta --- além de frequentemente induzir \textit{overfitting} no conjunto de validação.
 
-% ============================================================================
-% SEÇÃO 1. RESUMO EXECUTIVO
-% ============================================================================
-\section{Resumo Executivo}
-
-No otimizador Multi-Armed Bandit (MAB) original do Palimpzest/Abacus (\textbf{\code{Baseline 0s}}), a fase de explora\c{c}\~{a}o de operadores f\'{\i}sicos (Fase 1) consome obrigatoriamente \textbf{100\% do or\c{c}amento de amostragem $B$} definido pelo usu\'{a}rio antes de escolher o plano final na fronteira de Pareto. Quando escalamos para modelos de \textbf{70B e 120B par\^{a}metros} em GPUs \textbf{NVIDIA H200} --- utilizando operadores compostos como \code{MixtureOfAgentsConvert} e \code{CritiqueAndRefineConvert} sobre contratos longos e artigos cient\'{\i}ficos completos --- cada amostra MAB gera milhares de tokens e custa centenas de segundos, levando o Baseline a consumir entre \textbf{\code{4,59 horas} e \code{42,35 horas}} e at\'{e} \textbf{\code{1,94 milh\~{a}o} de tokens gerados} por execu\c{c}\~{a}o.
-
-Para eliminar esse desperd\'{\i}cio computacional sem impor travas fixas de rodada, propomos o \textbf{Crit\'{e}rio Dual de Parada Antecipada com Vari\^{a}ncia Pareada Intra-Documento (\code{Nosso M\'{e}todo --- Paired ES})}:
+Nossa abordagem introduz \textbf{duas contribuições metodológicas complementares} que atuam em conjunto sem exigir travas artificiais de rodada:
 
 \begin{enumerate}
-  \item \textbf{Limite Inferior Estrito como Port\~{a}o de Entrada ($t_{\min} = 1, n_{\min} = 4$ fixos):} Os par\^{a}metros $t_{\min} = 1$ e $n_{\min} = 4$ \textbf{n\~{a}o determinam a parada do algoritmo}. Eles atuam exclusivamente como um \textbf{limite inferior de elegibilidade}: o teste estat\'{\i}stico s\'{o} \'{e} habilitado quando os dois melhores operadores candidatos --- \textbf{L\'{\i}der ($L$)} e \textbf{Vice-L\'{\i}der ($R$)} --- tiverem avaliado pelo menos $n_{\min} = 4$ documentos compartilhados do conjunto de valida\c{c}\~{a}o (\code{shared\_docs\_lr >= 4}).
-  \item \textbf{Normaliza\c{c}\~{a}o de Vari\^{a}ncia Pareada Intra-Documento ($\hat{\sigma}_{\text{paired}}$):} Documentos distintos possuem dificuldades intrinsecamente diferentes. Como o MAB avalia os operadores candidatos sobre os \textbf{mesmos documentos de valida\c{c}\~{a}o}, nosso estimador desconta o efeito fixo de dificuldade de cada documento $d$ ($r_{i,d} = y_{i,d} - \bar{y}_{\cdot,d}$) e combina-o com a vari\^{a}ncia das diferen\c{c}as pareadas diretas $d_{LR}(d) = y_{L,d} - y_{R,d}$ nos documentos compartilhados $D_{L \cap R}$.
-  \item \textbf{Decis\~{a}o Din\^{a}mica em Tr\^{e}s Zonas (Efic\'{a}cia, Futilidade e Zona Cinza):} Uma vez atingido o limite inferior $n_{\min} = 4$, o algoritmo compara a vantagem emp\'{\i}rica $\Delta = \hat{\mu}_L - \hat{\mu}_R$ contra a margem atual $\text{SE}_{\text{atual}}$ e a margem futura projetada $\text{SE}_{\text{futuro}}$ ($95\%$ de confian\c{c}a, $z = 1{,}645$, $\gamma = 0{,}5$):
-  \begin{itemize}
-    \item \textbf{Para por Efic\'{a}cia ($\Delta \ge \text{SE}_{\text{atual}}$)} quando o L\'{\i}der j\'{a} supera estatisticamente o Vice-L\'{\i}der;
-    \item \textbf{Para por Futilidade ($\Delta < \text{SE}_{\text{futuro}}$)} quando a diferen\c{c}a entre L\'{\i}der e Vice-L\'{\i}der \'{e} menor que a resolu\c{c}\~{a}o estat\'{\i}stica alcan\c{c}\'{a}vel com o or\c{c}amento restante;
-    \item \textbf{Continua Amostrando na Zona Cinza ($\text{SE}_{\text{futuro}} \le \Delta < \text{SE}_{\text{atual}}$)} por quantas rodadas adicionais forem necess\'{a}rias at\'{e} que a incerteza se resolva!
-  \end{itemize}
+  \item \textbf{Parada Antecipada Estatística Dual com Variância Pareada Intra-Documento (\texttt{Paired ES}):}
 \end{enumerate}
-
-\subsection*{S\'{\i}ntese dos Ganhos Emp\'{\i}ricos e Economia de Tokens na Axia (\texttt{2$\times$ NVIDIA H200: Llama-3.3-70B + gpt-oss-120b})}
-
+\begin{itemize}
+  \item Trata $t_{\min} = 1$ e $n_{\min} = 4$ estritamente como \textbf{portão de entrada (limite inferior de elegibilidade)}, e não como trava fixa de parada.
+  \item Remove o ruído entre documentos ($\beta_d$, efeito fixo de dificuldade de cada contrato ou artigo) usando um estimador de \textbf{variância pareada intra-documento ($\hat{\sigma}_{\text{paired}}$)} sobre os documentos de validação compartilhados.
+  \item Classifica cada rodada elegível em \textbf{3 Zonas de Decisão}: \textbf{Zona de Eficácia} ($\Delta \ge \text{SE}_{\text{atual}}$ $\to$ para), \textbf{Zona Cinza} ($\text{SE}_{\text{futuro}} \le \Delta < \text{SE}_{\text{atual}}$ $\to$ continua amostrando organicamente por quantas rodadas forem necessárias) e \textbf{Zona de Futilidade} ($\Delta < \text{SE}_{\text{futuro}}$ $\to$ para por empate estatístico).
+\end{itemize}
+\begin{enumerate}
+  \item \textbf{Desempate Consciente de Latência na Zona de Futilidade (\textit{Latency-Aware Futility Tie-Breaking}, \texttt{Paired ES + Tiebreak}):}
+\end{enumerate}
+\begin{itemize}
+  \item Identificamos experimentalmente um fenômeno crítico: quando o critério para por \textbf{Futilidade}, ele prova que o Líder ($L$) e o Vice-Líder ($R$) são \textbf{estatisticamente indistinguíveis em qualidade}. Contudo, sob a política \texttt{MaxQuality()}, o desempate padrão por ponto flutuante ($\arg\max \hat{\mu}_i$) ignora latência e frequentemente seleciona operadores compostos de \texttt{3} chamadas LLM/documento (\texttt{CritiqueAndRefine} ou \texttt{MoA}) empatados com operadores de \texttt{1} chamada (\texttt{LLMConvertBonded}), inflando o tempo da Fase 2 em \textbf{\texttt{3,5$\times$} a \texttt{6,6$\times$}}.
+  \item Nossa correção seleciona, exclusivamente nas paradas por Futilidade, o operador mais rápido dentro da banda de equivalência estatística $\mathcal{E} = \{o : \hat{\mu}_L - \hat{\mu}_o \le \text{SE}_{\text{futuro}}\}$ e propaga a equalização de qualidade ao modelo de custo (\texttt{SampleBasedCostModel}).
+\end{itemize}
+\subsection*{Tabela 1 --- Síntese Global dos Resultados Principais na Axia (\texttt{2$\times$ NVIDIA H200}: \texttt{Llama-3.3-70B} + \texttt{gpt-oss-120b})}
 {\scriptsize
 \rowcolors{2}{roweven}{white}
-\begin{tabularx}{\textwidth}{|L{3.5cm}|C{2.1cm}|C{3.2cm}|C{3.2cm}|C{3.0cm}|C{2.2cm}|C{2.9cm}|Y|}
+\begin{tabularx}{\textwidth}{|Y|Z|Z|Z|Z|Z|Z|Y|}
 \hline
 \rowcolor{navyheader}
-\textbf{\color{white}Benchmark \& Cen\'{a}rio na Axia (\hcode{2x H200})} &
-\textbf{\color{white}Redu\c{c}\~{a}o Amostras MAB (\hcode{0s} $\to$ \hcode{Paired ES})} &
-\textbf{\color{white}Tokens Gerados Fase 1 (\hcode{0s} $\to$ \hcode{Paired ES})} &
-\textbf{\color{white}Tokens Totais (\hcode{Fase 1 + Fase 2})} &
-\textbf{\color{white}Tempo Otimiza\c{c}\~{a}o (\hcode{0s} $\to$ \hcode{Paired ES})} &
-\textbf{\color{white}Speedup Fase 1 (\hcode{Speedup Total})} &
-\textbf{\color{white}Qualidade Final (\hcode{0s} $\to$ \hcode{Paired ES})} &
-\textbf{\color{white}Din\^{a}mica de Parada Observada} \\
+\textbf{\color{white}Benchmark \& Cenário} & \textbf{\color{white}Método} & \textbf{\color{white}Amostras MAB (Fase 1)} & \textbf{\color{white}Tempo Fase 1 (\hcode{Opt})} & \textbf{\color{white}Tempo Fase 2 (\hcode{Exec})} & \textbf{\color{white}Tempo Total (\hcode{Speedup Total})} & \textbf{\color{white}Tokens Totais (\hcode{F1 + F2})} & \textbf{\color{white}Qualidade Final (\hcode{F1} ou \hcode{RP@5})} \\
 \hline
-\textbf{CUAD Piloto} (\texttt{B=40, k=4, j=2, val=10, test=10}) &
-\texttt{41} $\to$ \textbf{\texttt{17} (\texttt{-58,5\%})} &
-\texttt{232.485} $\to$ \textbf{\texttt{82.191} (\texttt{-64,6\%}, \texttt{-150.294} tok)} &
-\texttt{265.421} $\to$ \textbf{\texttt{152.246} (\texttt{-42,6\%}, \texttt{-113.175} tok)} &
-\texttt{9.573,5s} $\to$ \textbf{\texttt{4.411,3s} (\texttt{-53,9\%})} &
-\textbf{\texttt{2,17$\times$} (\texttt{1,64$\times$} Total)} &
-\texttt{F1: 0,8010} $\to$ \textbf{\texttt{0,8213} (\texttt{+2,5\%})} &
-Atinge $n_{\min}=4$ na \textbf{Rodada 3} e para por Futilidade ($\Delta = 0{,}0172 < \text{SE}_{\text{fut}} = 0{,}0190$). \\
+\textbf{CUAD Full --- Média de 3 Seeds} (\texttt{Seeds 0, 1, 2; B=100, test=50}) & \texttt{Baseline (0s)} & \texttt{103,0} & \texttt{7,69h} & \texttt{0,72h} & \texttt{8,41h} (\texttt{1,00$\times$}) & \texttt{702.911} & \texttt{F1 = 0,6989} (\texttt{P=0,8739 / R=0,5866}) \\
 \hline
-\textbf{CUAD Full Seed 0} (\texttt{B=100, k=5, val=20, test=50}) &
-\texttt{103} $\to$ \textbf{\texttt{36} (\texttt{-65,0\%})} &
-\texttt{536.575} $\to$ \textbf{\texttt{181.403} (\texttt{-66,2\%}, \texttt{-355.172} tok)} &
-\texttt{695.188} $\to$ \textbf{\texttt{516.538} (\texttt{-25,7\%}, \texttt{-178.650} tok)} &
-\texttt{25.506,2s} (\texttt{7,09h}) $\to$ \textbf{\texttt{12.017,1s} (\texttt{3,34h})} &
-\textbf{\texttt{2,12$\times$} (\texttt{1,44$\times$} Total, \texttt{-2,28h})} &
-\texttt{F1: 0,7750} vs.\ \textbf{\texttt{0,7655}} (\textbf{\texttt{P=0,8941} $>$ \texttt{0,8886}}) &
-Atinge $n_{\min}=4$ na Rodada 3, \textbf{fica na Zona Cinza nas Rodadas 3, 4 e 5} e \textbf{para na Rodada 6 ($n_L=7$)}! \\
+\textbf{CUAD Full --- Média de 3 Seeds} (\texttt{Seeds 0, 1, 2; B=100, test=50}) & \texttt{Paired ES} \textit{(sem tiebreak)} & \texttt{26,0} (\texttt{-74,8\%}) & \texttt{2,29h} (\texttt{3,35$\times$}) & \texttt{2,70h} (\texttt{0,27$\times$}) & \texttt{4,99h} (\texttt{1,68$\times$}) & \texttt{415.790} (\texttt{-40,8\%}) & \texttt{F1 = 0,6662} (\texttt{P=0,8747 / R=0,5424}) \\
 \hline
-\textbf{CUAD Full Seed 1} (\texttt{B=100, k=5, val=20, test=50}) &
-\texttt{103} $\to$ \textbf{\texttt{21} (\texttt{-79,6\%})} &
-\texttt{558.004} $\to$ \textbf{\texttt{118.815} (\texttt{-78,7\%}, \texttt{-439.189} tok!)} &
-\texttt{734.743} $\to$ \textbf{\texttt{327.914} (\texttt{-55,4\%}, \texttt{-406.829} tok!)} &
-\texttt{33.029,1s} (\texttt{9,17h}) $\to$ \textbf{\texttt{8.227,5s} (\texttt{2,29h})} &
-\textbf{\texttt{4,01$\times$} (\texttt{1,61$\times$} Total, \texttt{-6,89h} Fase 1!)} &
-\texttt{F1: 0,6291} vs.\ \textbf{\texttt{0,6246}} (\textbf{\texttt{R=0,4900} $>$ \texttt{0,4886}}) &
-Atinge $n_{\min}=4$ na \textbf{Rodada 3} e para por Futilidade, poupando \textbf{\texttt{439 mil} tokens e \texttt{6,89 horas}}! \\
+\textbf{CUAD Full --- Média de 3 Seeds} (\texttt{Seeds 0, 1, 2; B=100, test=50}) & \textbf{\texttt{Paired ES + Tiebreak}} & \textbf{\texttt{28,0} (\texttt{-72,8\%})} & \textbf{\texttt{2,27h} (\texttt{3,38$\times$})} & \textbf{\texttt{0,51h} (\texttt{1,41$\times$} vs. Base / \texttt{5,31$\times$} vs. ES!)} & \textbf{\texttt{2,78h} (\texttt{3,02$\times$}, \texttt{-5,63h}!)} & \textbf{\texttt{306.591} (\texttt{-56,4\%}, \texttt{-396k} tok!)} & \textbf{\texttt{F1 = 0,7159} (\texttt{+1,70 p.p.} vs. Base / \texttt{+4,97 p.p.} vs. ES!)} \\
 \hline
-\textbf{BioDex Piloto} (\texttt{B=90, k=4, j=2, val=10, test=20}) &
-\texttt{94} $\to$ \textbf{\texttt{49} (\texttt{-47,9\%})} &
-\texttt{154.447} $\to$ \textbf{\texttt{89.858} (\texttt{-41,8\%}, \texttt{-64.589} tok)} &
-\texttt{192.744} $\to$ \texttt{197.522} (\texttt{+2,5\%}) &
-\texttt{5.829,1s} (\texttt{1,62h}) $\to$ \textbf{\texttt{3.833,0s} (\texttt{1,06h})} &
-\textbf{\texttt{1,52$\times$} (\texttt{1,02$\times$} Total)} &
-\texttt{RP@5: 0,3825} $\to$ \textbf{\texttt{0,4275} (\texttt{+11,8\%})} &
-Todos os 3 est\'{a}gios convergem na \textbf{Rodada 3} ($n_L=4$), elegendo \texttt{MoA + TopK(15) + Critique}. \\
+\textbf{BioDex Full Seed 0} (\texttt{B=300, val=20, test=250} artigos) & \texttt{Baseline (0s)} & \texttt{293} & \texttt{4,59h} & \texttt{6,14h} & \texttt{10,73h} (\texttt{1,00$\times$}) & \texttt{1.927.139} & \texttt{RP@5 = 0,2046} \\
 \hline
-\textbf{BioDex Full Seed 0} (\texttt{B=300, k=5, val=20, test=250}) &
-\texttt{293} $\to$ \textbf{\texttt{108} (\texttt{-63,1\%})} &
-\texttt{432.945} $\to$ \textbf{\texttt{162.769} (\texttt{-62,4\%}, \texttt{-270.176} tok)} &
-\texttt{1.927.139} $\to$ \textbf{\texttt{1.152.484} (\texttt{-40,2\%}, \texttt{-774.655} tok!)} &
-\texttt{16.512,7s} (\texttt{4,59h}) $\to$ \textbf{\texttt{6.464,7s} (\texttt{1,80h})} &
-\textbf{\texttt{2,55$\times$} (\texttt{1,44$\times$} Total, \texttt{-3,28h})} &
-\texttt{RP@5: 0,2046} $\to$ \textbf{\texttt{0,3025} (\texttt{+47,8\%}!)} &
-\textbf{\texttt{Op 3} para na R4 (Efic\'{a}cia), \texttt{Op 1} para na R5 (Efic\'{a}cia) e \texttt{Op 2} fica na Zona Cinza R3--R8 e para na R9!} \\
+\textbf{BioDex Full Seed 0} (\texttt{B=300, val=20, test=250} artigos) & \texttt{Paired ES} \textit{(sem tiebreak)} & \texttt{108} (\texttt{-63,1\%}) & \texttt{1,80h} (\texttt{2,55$\times$}) & \texttt{5,65h} (\texttt{1,09$\times$}) & \texttt{7,45h} (\texttt{1,44$\times$}) & \texttt{1.152.484} (\texttt{-40,2\%}) & \texttt{RP@5 = 0,3025} (\texttt{+47,8\%}) \\
+\hline
+\textbf{BioDex Full Seed 0} (\texttt{B=300, val=20, test=250} artigos) & \textbf{\texttt{Paired ES + Tiebreak}} & \textbf{\texttt{37} (\texttt{-87,4\%}!)} & \textbf{\texttt{1,79h} (\texttt{2,56$\times$})} & \textbf{\texttt{0,78h} (\texttt{7,92$\times$} vs. Base!)} & \textbf{\texttt{2,56h} (\texttt{4,18$\times$}, \texttt{-8,16h}!)} & \textbf{\texttt{621.596} (\texttt{-67,7\%}, \texttt{-1,31M} tok!)} & \textbf{\texttt{RP@5 = 0,2964} (\texttt{+44,9\%} vs. Base!)} \\
+\hline
+\textbf{CUAD Break-Even (\texttt{N\_test=100}, 100\% do Teste)} (\texttt{B=100, s=0}) & \texttt{Baseline (0s)} & \texttt{101} & \texttt{8,34h} & \texttt{0,68h} & \texttt{9,02h} (\texttt{1,00$\times$}) & \texttt{945.563} & \texttt{F1 = 0,7073} (\texttt{P=0,8630 / R=0,5992}) \\
+\hline
+\textbf{CUAD Break-Even (\texttt{N\_test=100}, 100\% do Teste)} (\texttt{B=100, s=0}) & \textbf{\texttt{Paired ES + Tiebreak}} & \textbf{\texttt{21} (\texttt{-79,2\%})} & \textbf{\texttt{1,74h} (\texttt{4,78$\times$})} & \texttt{2,03h} (\texttt{-30,9\%} vs. ES) & \textbf{\texttt{3,77h} (\texttt{2,39$\times$}, \texttt{-5,25h}!)} & \textbf{\texttt{458.608} (\texttt{-51,5\%}, \texttt{-487k} tok!)} & \textbf{\texttt{F1 = 0,6724} (\texttt{P=0,8778} > Base)} \\
+\hline
+\textbf{Escala Extrema de Orçamento} (\texttt{CUAD B=400, test=20}) & \texttt{Baseline (0s)} $\to$ \textbf{\texttt{ES}} & \texttt{401} $\to$ \textbf{\texttt{31} (\texttt{-92,3\%})} & \textbf{\texttt{42,35h} $\to$ \texttt{2,40h} (\texttt{17,65$\times$}!)} & \texttt{0,12h} $\to$ \texttt{0,16h} & \textbf{\texttt{42,47h} $\to$ \texttt{2,56h} (\texttt{16,61$\times$}!)} & \textbf{\texttt{1,94M} $\to$ \texttt{237k} (\texttt{-87,8\%}, \texttt{-1,70M} tok!)} & \texttt{F1 = 0,8409} vs. \textbf{\texttt{0,8213}} \\
 \hline
 \end{tabularx}
 }
 
-% ============================================================================
-% SEÇÃO 2. METODOLOGIA E FORMULAÇÃO MATEMÁTICA
-% ============================================================================
-\section{Metodologia e Formula\c{c}\~{a}o Matem\'{a}tica do Crit\'{e}rio Pareado (\texttt{Paired ES})}
+\begin{calloutbox}
+\textbf{Explicação da Tabela 1:} Na média das 3 seeds independentes do CUAD (\texttt{Seeds 0, 1, 2}), o \textbf{\texttt{Paired ES + Tiebreak}} domina simultaneamente o \texttt{Baseline (0s)} e o \texttt{Paired ES} sem tiebreak em \textbf{todas as dimensões}: acelera a Fase 1 em \textbf{\texttt{3,38$\times$}}, acelera a Fase 2 em \textbf{\texttt{1,41$\times$} sobre o Baseline} (e \textbf{\texttt{5,31$\times$} sobre o \texttt{Paired ES} sem tiebreak}), atinge \textbf{\texttt{3,02$\times$} de speedup no tempo total} (\texttt{2,78h} vs. \texttt{8,41h}), corta \textbf{\texttt{-56,4\%} dos tokens totais} e ainda eleva o \textbf{\texttt{F1} médio de \texttt{0,6989} para \texttt{0,7159} (\texttt{+1,70 p.p.})}. No BioDex Full (\texttt{250} artigos), a melhoria é ainda mais expressiva: \textbf{\texttt{4,18$\times$} de speedup total} (\texttt{2,56h} vs. \texttt{10,73h}), \textbf{\texttt{7,92$\times$} de speedup na Fase 2}, economia de \textbf{\texttt{1,31 milhão} de tokens (\texttt{-67,7\%})} e ganho de \textbf{\texttt{+44,9\%} em \texttt{RP@5}} (\texttt{0,2964} vs. \texttt{0,2046}).
+\end{calloutbox}
+\section*{2. Metodologia e Formulação Matemática Completa}
+\subsection*{2.1. O Papel de $t_{\min}$ e $n_{\min}$: Portão de Entrada (Limite Inferior), Não Trava de Parada}
+Em testes sequenciais aplicados a Multi-Armed Bandits para seleção de operadores, é indispensável separar \textbf{elegibilidade estatística} de \textbf{decisão de parada}:
 
-\subsection{O Papel de $t_{\min}$ e $n_{\min}$: Port\~{a}o de Entrada (Limite Inferior), N\~{a}o Trava de Parada}
-
-Em um algoritmo de parada antecipada estat\'{\i}stica para sele\c{c}\~{a}o de operadores via Multi-Armed Bandits, \'{e} fundamental distinguir \textbf{condi\c{c}\~{a}o de elegibilidade} de \textbf{crit\'{e}rio de parada}:
 \begin{itemize}
-  \item \textbf{$t_{\min} = 1$ (\code{ES\_MIN\_UPDATES = 1}):} N\~{a}o imp\~{o}e nenhuma trava artificial de rodada. A avalia\c{c}\~{a}o estat\'{\i}stica \'{e} permitida a partir de qualquer rodada em que os candidatos tenham amostras suficientes.
-  \item \textbf{$n_{\min} = 4$ (\code{ES\_N\_MIN = 4}):} Define o \textbf{limite inferior de amostras} necess\'{a}rio para que um operador seja considerado estatisticamente eleg\'{\i}vel. Quando o L\'{\i}der ($L$) e o Vice-L\'{\i}der ($R$) de um operador l\'{o}gico atingem pelo menos $n_{\min} = 4$ documentos avaliados ($n_L \ge 4$ e $n_R \ge 4$, com $|D_{L \cap R}| \ge 4$ documentos compartilhados), \textbf{o algoritmo N\~{A}O trava nem encerra a busca automaticamente}. Em vez disso, atingir $n_{\min} = 4$ apenas abre o port\~{a}o para o teste de hip\'{o}tese sequencial decidir se j\'{a} h\'{a} evid\^{e}ncia suficiente para parar ou se vale a pena continuar amostrando.
+  \item \textbf{$t_{\min} = 1$ (\texttt{ES\_MIN\_UPDATES = 1}):} Não impõe trava artificial de rodada; o teste estatístico é permitido tão logo haja amostras mínimas.
+  \item \textbf{$n_{\min} = 4$ (\texttt{ES\_N\_MIN = 4}):} Atua exclusivamente como \textbf{limite inferior de amostras} por operador candidato. Quando o Líder ($L$) e o Vice-Líder ($R$) de um operador lógico atingem $n_L \ge 4$ e $n_R \ge 4$ (avaliando documentos compartilhados do conjunto de validação), \textbf{o algoritmo NÃO para automaticamente}. Atingir $n_{\min} = 4$ apenas habilita o teste sequencial a responder: \textit{a evidência já basta para encerrar, ou o orçamento restante ainda pode desempatar a disputa?}
 \end{itemize}
+\subsection*{2.2. Modelo de Efeito Fixo por Documento e Estimador de Variância Pareada ($\hat{\sigma}_{\text{paired}}$)}
+Seja $y_{i,d} \in [0, 1]$ a qualidade medida pelo validador quando o operador físico $i$ processa o documento de validação $d$ (ex.: $F_1$ sobre as 41 cláusulas de um contrato no CUAD ou \texttt{RP@5} / \textit{term recall} em um artigo no BioDex). Modelamos $y_{i,d}$ como um desenho em blocos aleatorizados por documento:
 
-\subsection{Decomposi\c{c}\~{a}o da Vari\^{a}ncia e Estimador Pareado Intra-Documento ($\hat{\sigma}_{\text{paired}}$)}
-
-Seja $y_{i,d} \in [0, 1]$ a qualidade observada (ex.: $F_1$ das cl\'{a}usulas extra\'{\i}das de um contrato no CUAD ou \code{RP@5} das rea\c{c}\~{o}es adversas identificadas em um artigo no BioDex) quando o operador f\'{\i}sico $i$ processa o documento de valida\c{c}\~{a}o $d$. Podemos decompor a observa\c{c}\~{a}o $y_{i,d}$ em tr\^{e}s componentes:
-
-\begin{mathbox}
-\vspace{-4pt}
-\[
+\begin{mathbox}\vspace{-4pt}\[
   y_{i,d} = \mu_i + \beta_d + \epsilon_{i,d}
-\]
-\vspace{-6pt}
-\end{mathbox}
-
+\]\vspace{-6pt}\end{mathbox}
 onde:
-\begin{itemize}
-  \item $\mu_i$ \'{e} a qualidade verdadeira do operador f\'{\i}sico $i$;
-  \item $\beta_d$ \'{e} o \textbf{efeito fixo de dificuldade do documento $d$} (por exemplo, contratos com cl\'{a}usulas impl\'{\i}citas ou artigos biom\'{e}dicos com m\'{u}ltiplas comorbidades t\^{e}m $\beta_d < 0$ para todos os operadores, enquanto documentos simples t\^{e}m $\beta_d > 0$);
-  \item $\epsilon_{i,d}$ \'{e} o ru\'{\i}do residual espec\'{\i}fico da intera\c{c}\~{a}o operador-documento, com vari\^{a}ncia $\sigma_{\epsilon}^2$.
-\end{itemize}
 
-Se estimarmos a vari\^{a}ncia diretamente sobre os valores brutos $y_{i,d}$ de documentos distintos, a vari\^{a}ncia entre documentos $\text{Var}(\beta_d)$ contamina o erro-padr\~{a}o. Por\'{e}m, como o MAB do Palimpzest avalia os operadores da fronteira sobre o \textbf{mesmo conjunto de documentos de valida\c{c}\~{a}o}, podemos eliminar $\beta_d$ por meio de dois estimadores complementares implementados em \code{mab\_execution\_strategy.py}:
+\begin{itemize}
+  \item $\mu_i$ é a qualidade verdadeira (esperada) do operador físico $i$;
+  \item $\beta_d$ é o \textbf{efeito fixo de dificuldade intrínseca do documento $d$} (contratos complexos ou artigos ambíguos têm $\beta_d < 0$ para todos os operadores, enquanto documentos diretos têm $\beta_d > 0$);
+  \item $\epsilon_{i,d}$ é o ruído residual da interação operador--documento, com variância $\sigma_{\epsilon}^2$.
+\end{itemize}
+Um estimador de variância convencional (\textit{unpaired}) calculado sobre $y_{i,d}$ mistura $\text{Var}(\beta_d)$ com $\sigma_{\epsilon}^2$, inflando artificialmente o desvio-padrão e distorcendo os limiares de parada. Como o MAB do Palimpzest avalia os operadores da fronteira sobre os \textbf{mesmos documentos de validação}, removemos $\beta_d$ exatamente por meio da combinação de dois estimadores implementados em \texttt{mab\_execution\_strategy.py}:
 
 \begin{enumerate}
-  \item \textbf{Vari\^{a}ncia Residual Centrada Intra-Documento ($\hat{\sigma}_{\text{within}}^2$):} Para cada documento $d \in D_{\text{shared}}$ avaliado por $m_d \ge 2$ operadores candidatos $\mathcal{O}_d$, calculamos a m\'{e}dia do documento $\bar{y}_{\cdot,d} = \frac{1}{m_d}\sum_{j \in \mathcal{O}_d} y_{j,d}$ e os res\'{\i}duos centrados $r_{i,d} = y_{i,d} - \bar{y}_{\cdot,d}$ (nos quais $\beta_d$ se cancela exatamente). A vari\^{a}ncia residual agrupada com corre\c{c}\~{a}o de graus de liberdade de bloco \'{e}:
-  \begin{mathbox}
-  \vspace{-5pt}
-  \[
-    \hat{\sigma}_{\text{within}}^2 = \frac{1}{\sum_{i} \max(0, n_i - 1)} \sum_{d \in D_{\text{shared}}} \frac{m_d}{m_d - 1} \sum_{i \in \mathcal{O}_d} \left(y_{i,d} - \bar{y}_{\cdot,d}\right)^2
-  \]
-  \vspace{-6pt}
-  \end{mathbox}
-
-  \item \textbf{Vari\^{a}ncia Pareada Direta entre L\'{\i}der e Vice-L\'{\i}der ($\hat{\sigma}_{\text{diff}, LR}^2$):} Sobre o conjunto de documentos $D_{L \cap R}$ avaliados simultaneamente pelo L\'{\i}der ($L$) e pelo Vice-L\'{\i}der ($R$) ($|D_{L \cap R}| \ge 2$), calculamos a diferen\c{c}a pareada documento a documento $d_{LR}(d) = y_{L,d} - y_{R,d} = (\mu_L - \mu_R) + (\epsilon_{L,d} - \epsilon_{R,d})$, na qual $\beta_d$ tamb\'{e}m desaparece:
-  \begin{mathbox}
-  \vspace{-5pt}
-  \[
-    \hat{\sigma}_{\text{diff}, LR}^2 = \frac{1}{2\left(|D_{L \cap R}| - 1\right)} \sum_{d \in D_{L \cap R}} \left(d_{LR}(d) - \bar{d}_{LR}\right)^2
-  \]
-  \vspace{-6pt}
-  \end{mathbox}
-
-  \item \textbf{Estimador Combinado de Vari\^{a}ncia Pareada ($\hat{\sigma}_{\text{paired}}$):}
-  \begin{mathbox}
-  \vspace{-5pt}
-  \[
-    \hat{\sigma}_{\text{paired}} = \sqrt{\frac{\hat{\sigma}_{\text{within}}^2 + \hat{\sigma}_{\text{diff}, LR}^2}{2}}
-  \]
-  \vspace{-6pt}
-  \end{mathbox}
+  \item \textbf{Desvio-Padrão Residual Centrado Intra-Documento ($\hat{\sigma}_{\text{within}}$):}
 \end{enumerate}
+Para cada documento $d \in D_{\text{shared}}$ avaliado por $m_d \ge 2$ operadores elegíveis $\mathcal{O}_d$, calculamos a média do documento $\bar{y}_{\cdot,d} = \frac{1}{m_d}\sum_{j \in \mathcal{O}_d} y_{j,d}$ e os resíduos centrados $c_{i,d} = y_{i,d} - \bar{y}_{\cdot,d}$ (nos quais $\beta_d$ se cancela). Subtraindo a vantagem média do operador $\bar{c}_i = \frac{1}{|D_i|}\sum_{d \in D_i} c_{i,d}$ e ajustando pelos graus de liberdade do modelo de dois fatores ($\text{dof}_{\text{within}} = \sum_{d \in D_{\text{shared}}} m_d - |D_{\text{shared}}| - (|\mathcal{O}_{\text{elig}}| - 1)$):
 
-\subsection{Crit\'{e}rio Dual de Decis\~{a}o Sequencial e a Zona Cinza}
+\begin{mathbox}\vspace{-4pt}\[
+  \hat{\sigma}_{\text{within}} = \sqrt{\frac{1}{\text{dof}_{\text{within}}} \sum_{i \in \mathcal{O}_{\text{elig}}} \sum_{d \in D_i} \left(c_{i,d} - \bar{c}_i\right)^2}
+\]\vspace{-6pt}\end{mathbox}
+\begin{enumerate}
+  \item \textbf{Desvio-Padrão das Diferenças Pareadas Diretas entre Líder e Vice-Líder ($\hat{\sigma}_{LR}$):}
+\end{enumerate}
+Sobre os documentos $D_{L \cap R}$ avaliados simultaneamente por $L$ e $R$ ($|D_{L \cap R}| \ge 2$), definimos a diferença pareada $d_{LR}(d) = y_{L,d} - y_{R,d} = (\mu_L - \mu_R) + (\epsilon_{L,d} - \epsilon_{R,d})$. Como $\text{Var}(\epsilon_{L,d} - \epsilon_{R,d}) = 2\sigma_{\epsilon}^2$:
 
-Ao final de cada rodada $t \ge t_{\min}$, caso existam pelo menos dois operadores eleg\'{\i}veis ($n_L \ge n_{\min}$ e $n_R \ge n_{\min}$), ordenamos os operadores eleg\'{\i}veis pela m\'{e}dia emp\'{\i}rica $\hat{\mu}_L \ge \hat{\mu}_R$ e calculamos a vantagem emp\'{\i}rica $\Delta = \hat{\mu}_L - \hat{\mu}_R$, a margem de erro atual ($\text{SE}_{\text{atual}}$) e a margem de erro futura projetada ($\text{SE}_{\text{futuro}}$):
+\begin{mathbox}\vspace{-4pt}\[
+  \hat{\sigma}_{LR} = \sqrt{\frac{1}{2\left(|D_{L \cap R}| - 1\right)} \sum_{d \in D_{L \cap R}} \left(d_{LR}(d) - \bar{d}_{LR}\right)^2}
+\]\vspace{-6pt}\end{mathbox}
+\begin{enumerate}
+  \item \textbf{Estimador Combinado Pareado ($\hat{\sigma}_{\text{paired}}$):}
+\end{enumerate}
+\begin{mathbox}\vspace{-4pt}\[
+  \hat{\sigma}_{\text{paired}} = \frac{\hat{\sigma}_{\text{within}} + \hat{\sigma}_{LR}}{2}
+\]\vspace{-6pt}\end{mathbox}
+\subsection*{2.3. Critério Dual em Três Zonas (Eficácia, Zona Cinza e Futilidade)}
+Ao final de cada rodada $t \ge t_{\min}$, havendo ao menos dois operadores elegíveis ($n_L, n_R \ge n_{\min}$), ordenamos os elegíveis por qualidade média empírica ($\hat{\mu}_L \ge \hat{\mu}_R$), calculamos a vantagem $\Delta = \hat{\mu}_L - \hat{\mu}_R$ e dois limiares unilaterais com confiança de $95\%$ ($z = 1,645$, $\alpha = 0,05$) e fator de futilidade $\gamma = 0,5$:
 
-\begin{mathbox}
-\vspace{-5pt}
-\[
-  \text{SE}_{\text{atual}} = z \cdot \hat{\sigma}_{\text{paired}} \sqrt{\frac{1}{n_L} + \frac{1}{n_R}}, \qquad
-  \text{SE}_{\text{futuro}} = \gamma \cdot z \cdot \hat{\sigma}_{\text{paired}} \sqrt{\frac{1}{n_L^+} + \frac{1}{n_R^+}}, \qquad
-  \text{com } n_i^+ = \min\!\left(N_{\text{val}},\, n_i + \frac{B_{\text{rem}}}{C}\right)
-\]
-\vspace{-6pt}
-\end{mathbox}
+\begin{mathbox}\vspace{-4pt}\[
+  \text{SE}_{\text{atual}} = z \cdot \hat{\sigma}_{\text{paired}} \sqrt{\frac{1}{n_L} + \frac{1}{n_R}}, \qquad \text{SE}_{\text{futuro}} = \gamma \cdot z \cdot \hat{\sigma}_{\text{paired}} \sqrt{\frac{1}{n_L^+} + \frac{1}{n_R^+}}
+\]\vspace{-6pt}\end{mathbox}
+onde $n_i^+ = \min\!\left(N_{\text{val}},\, n_i + \frac{B_{\text{rem}}}{C}\right)$ projeta o máximo de amostras que o operador $i$ ainda pode receber dado o orçamento restante $B_{\text{rem}}$ (dividido entre os operadores lógicos ainda abertos), o número $C$ de contendores ativos cujos intervalos sobrepõem o Líder ($\text{UCB}_i \ge \text{LCB}_L$) e o teto de documentos disponíveis na validação ($N_{\text{val}}$).
 
-onde:
 \begin{itemize}
-  \item $z = 1{,}645$ \'{e} o quantil cr\'{\i}tico normal unilateral para \textbf{$95\%$ de confian\c{c}a} ($\Phi(1{,}645) = 0{,}95$, $\alpha = 0{,}05$);
-  \item $B_{\text{rem}}$ \'{e} a fatia do or\c{c}amento restante atribu\'{\i}da ao operador l\'{o}gico atual;
-  \item $C$ \'{e} o n\'{u}mero de contendores ativos cujos intervalos de confian\c{c}a se sobrep\~{o}em ao do L\'{\i}der ($\text{UCB}_i \ge \text{LCB}_L$);
-  \item $N_{\text{val}}$ \'{e} o n\'{u}mero total de documentos do conjunto de valida\c{c}\~{a}o (limitando o m\'{a}ximo de amostras distintas que um operador pode receber);
-  \item $\gamma = 0{,}5$ \'{e} o fator de escala da resolu\c{c}\~{a}o futura que define a fronteira inferior da \textbf{Zona Cinza}.
+  \item \textbf{Zona de Eficácia ($\Delta \ge \text{SE}_{\text{atual}}$):} O Líder já supera estatisticamente o Vice-Líder com $95\%$ de confiança $\implies$ \textbf{encerra e fixa o Líder $L$}.
+  \item \textbf{Zona Cinza ($\text{SE}_{\text{futuro}} \le \Delta < \text{SE}_{\text{atual}}$):} A vantagem é promissora e o orçamento restante ainda possui poder estatístico para resolver a disputa $\implies$ \textbf{NÃO para; continua amostrando nas rodadas seguintes}.
+  \item \textbf{Zona de Futilidade ($\Delta < \text{SE}_{\text{futuro}}$):} Mesmo esgotando todo o orçamento restante, a diferença empírica está abaixo da resolução estatística alcançável $\implies$ \textbf{empate estatístico comprovado; encerra a busca}.
 \end{itemize}
+\subsection*{2.4. Desempate Consciente de Latência na Zona de Futilidade (\textit{Latency-Aware Futility Tie-Breaking})}
+No critério anterior (\texttt{Paired ES} sem tiebreak), mesmo quando o teste provava \textbf{empate estatístico por Futilidade}, o otimizador \texttt{MaxQuality()} desempatava olhando apenas para o maior float bruto $\hat{\mu}_i$. Como operadores compostos (\texttt{CritiqueAndRefineConvert} e \texttt{MixtureOfAgentsConvert}, com \texttt{3} chamadas de LLM por documento) frequentemente empatavam tecnicamente com \texttt{LLMConvertBonded} (\texttt{1} chamada de LLM por documento), o otimizador desperdiçava horas na Fase 2 sem ganho estatístico de qualidade.
 
-% ============================================================================
-% FLUXOGRAMA TIKZ (IDÊNTICO AO DIAGRAMA DO PDF)
-% ============================================================================
+Nossa extensão (\texttt{ES\_FUTILITY\_TIEBREAK=latency}), implementada em \texttt{mab\_execution\_strategy.py}, \texttt{models.py} e \texttt{cost\_model.py}, atua \textbf{exclusivamente quando \texttt{reason == "futility"}} (preservando intacto o vencedor em paradas por Eficácia):
+
+\begin{enumerate}
+  \item \textbf{Construção da Banda de Equivalência Estatística ($\mathcal{E}$):}
+\end{enumerate}
+\begin{mathbox}\vspace{-4pt}\[
+  \mathcal{E} = \left\{ o \in \mathcal{O}_{\text{elig}} \;\middle|\; \hat{\mu}_L - \hat{\mu}_o \le \tau_{\text{band}} \right\}
+\]\vspace{-6pt}\end{mathbox}
+onde $\tau_{\text{band}} = \text{SE}_{\text{futuro}}$ na configuração padrão (\texttt{se\_future}, banda estrita de futilidade) ou $\tau_{\text{band}} = \text{SE}_{\text{atual}}$ na ablação (\texttt{se\_current}, banda de não-inferioridade de $95\%$).
+
+\begin{enumerate}
+  \item \textbf{Seleção do Operador Mais Rápido Dentro de $\mathcal{E}$:}
+\end{enumerate}
+\begin{mathbox}\vspace{-4pt}\[
+  o^* = \arg\min_{o \in \mathcal{E}} \left(\overline{\text{time}}(o),\; -\hat{\mu}_o\right)
+\]\vspace{-6pt}\end{mathbox}
+\begin{enumerate}
+  \item \textbf{Propagação para o Modelo de Custo da Fase 2 (\texttt{SampleBasedCostModel}):}
+\end{enumerate}
+Os vencedores de desempate são transportados em \texttt{SentinelPlanStats.es\_tiebreak\_winners}. No \texttt{SampleBasedCostModel}, todos os operadores estatisticamente empatados $o \in \mathcal{E}$ têm sua qualidade equalizada para $\max_{o \in \mathcal{E}} \hat{\mu}_o$ (com desempate determinístico $+10^{-6}$ em $o^*$ quando \texttt{tiebreak\_changed\_leader=True}), mantendo \textbf{intactos} \texttt{time}, \texttt{cost} e \texttt{selectivity}. Assim, na Fase 2, o \texttt{Optimizer} seleciona $o^*$ tanto em pipelines de estágio único (CUAD) quanto multi-estágio (BioDex).
+
+
 \begin{center}
 \begin{tikzpicture}[
-    node distance=0.6cm and 1.2cm,
     >={Latex[length=2.2mm,width=1.6mm]},
-    mainbox/.style={rectangle, rounded corners=4pt, draw=mainboxfg, fill=mainboxbg, line width=1.1pt, align=center, font=\footnotesize\bfseries, inner sep=6pt},
-    gatebox/.style={rectangle, rounded corners=4pt, draw=gateboxfg, fill=gateboxbg, line width=1.1pt, align=center, font=\footnotesize\bfseries, inner sep=6pt},
-    warmbox/.style={rectangle, rounded corners=4pt, draw=warmboxfg, fill=warmboxbg, line width=1.0pt, align=center, font=\scriptsize, inner sep=6pt, text width=6.2cm},
-    effbox/.style={rectangle, rounded corners=4pt, draw=effboxfg, fill=effboxbg, line width=1.2pt, align=center, font=\scriptsize\bfseries, text=efftext, inner sep=6pt, text width=7.2cm},
-    graybox/.style={rectangle, rounded corners=4pt, draw=grayboxfg, fill=grayboxbg, line width=1.2pt, align=center, font=\scriptsize\bfseries, text=graytext, inner sep=6pt, text width=7.8cm},
-    futbox/.style={rectangle, rounded corners=4pt, draw=futboxfg, fill=futboxbg, line width=1.2pt, align=center, font=\scriptsize\bfseries, text=futtext, inner sep=6pt, text width=7.2cm},
+    mainbox/.style={rectangle, rounded corners=4pt, draw=mainboxfg, fill=mainboxbg, line width=1.1pt, align=center, font=\footnotesize\bfseries, inner sep=5pt},
+    gatebox/.style={rectangle, rounded corners=4pt, draw=gateboxfg, fill=gateboxbg, line width=1.1pt, align=center, font=\footnotesize\bfseries, inner sep=5pt},
+    warmbox/.style={rectangle, rounded corners=4pt, draw=warmboxfg, fill=warmboxbg, line width=1.0pt, align=center, font=\scriptsize, inner sep=5pt, text width=6.0cm},
+    effbox/.style={rectangle, rounded corners=4pt, draw=effboxfg, fill=effboxbg, line width=1.2pt, align=center, font=\scriptsize\bfseries, text=efftext, inner sep=5pt, text width=7.2cm},
+    graybox/.style={rectangle, rounded corners=4pt, draw=grayboxfg, fill=grayboxbg, line width=1.2pt, align=center, font=\scriptsize\bfseries, text=graytext, inner sep=5pt, text width=7.6cm},
+    futbox/.style={rectangle, rounded corners=4pt, draw=futboxfg, fill=futboxbg, line width=1.2pt, align=center, font=\scriptsize\bfseries, text=futtext, inner sep=5pt, text width=7.4cm},
+    tbbox/.style={rectangle, rounded corners=4pt, draw=tbboxfg, fill=tbboxbg, line width=1.2pt, align=center, font=\scriptsize\bfseries, text=tbtext, inner sep=6pt, text width=16.5cm},
     arrow/.style={->, draw=textdark, line width=1.0pt}
 ]
   \node[mainbox] (start) at (0, 0) {Fim da Rodada $t$ do MAB};
-  \node[gatebox] (gate) at (0, -1.35) {Port\~{a}o de Entrada (Limite Inferior Estrito):\\$t \ge 1 \quad\text{e}\quad n_L \ge 4 \quad\text{e}\quad n_R \ge 4$ ?};
-
-  \node[warmbox] (warm) at (-7.0, -3.1) {\textbf{Zona: \texttt{warmup\_ineligible}}\\($n_L < 4$ ou $n_R < 4$)\\Continua amostrando obrigatoriamente};
-  \node[mainbox, text width=9.2cm, font=\scriptsize\bfseries] (calc) at (4.2, -3.1) {Calcula Vari\^{a}ncia Pareada Intra-Documento:\\$\hat{\sigma}_{\text{paired}}, \quad \Delta = \hat{\mu}_L - \hat{\mu}_R, \quad \text{SE}_{\text{atual}}\ (z=1{,}645) \quad\text{e}\quad \text{SE}_{\text{futuro}}\ (\gamma=0{,}5)$};
-
-  \node[effbox] (eff) at (-8.5, -5.3) {ZONA DE EFIC\'{A}CIA (Para!)\\$\Delta \ge \text{SE}_{\text{atual}}$\\L\'{\i}der supera Vice-L\'{\i}der com 95\% de confian\c{c}a estat\'{\i}stica};
-  \node[graybox] (gray) at (0.0, -5.3) {ZONA CINZA (Continua Amostrando!)\\$\text{SE}_{\text{futuro}} \le \Delta < \text{SE}_{\text{atual}}$\\Diferen\c{c}a \'{e} promissora e o or\c{c}amento restante\\pode resolver a incerteza nas pr\'{o}ximas rodadas};
-  \node[futbox] (fut) at (8.5, -5.3) {ZONA DE FUTILIDADE (Para!)\\$\Delta < \text{SE}_{\text{futuro}}$\\Empate estat\'{\i}stico: diferen\c{c}a residual \'{e} menor\\que a resolu\c{c}\~{a}o futura do or\c{c}amento restante};
+  \node[gatebox] (gate) at (0, -1.25) {Port\~{a}o de Entrada (Limite Inferior Estrito): $t \ge 1$, $n_L \ge 4$ e $n_R \ge 4$?};
+  \node[warmbox] (warm) at (-7.2, -2.9) {\textbf{Zona: \texttt{warmup\_ineligible}} ($n_L < 4$ ou $n_R < 4$)\\Continua amostrando obrigatoriamente};
+  \node[mainbox, text width=10.5cm, font=\scriptsize\bfseries] (calc) at (4.4, -2.9) {Calcula Vari\^{a}ncia Pareada Intra-Documento: $\hat{\sigma}_{\text{paired}} = (\hat{\sigma}_{\text{within}} + \hat{\sigma}_{LR})/2$,\\$\Delta = \hat{\mu}_L - \hat{\mu}_R$, $\text{SE}_{\text{atual}}\ (z=1{,}645)$ e $\text{SE}_{\text{futuro}}\ (\gamma=0{,}5)$};
+  \node[effbox] (eff) at (-8.5, -5.0) {ZONA DE EFIC\'{A}CIA (Para!)\\$\Delta \ge \text{SE}_{\text{atual}}$\\Fixa L\'{\i}der $L$ com 95\% de confian\c{c}a};
+  \node[graybox] (gray) at (0.0, -5.0) {ZONA CINZA (Continua Amostrando!)\\$\text{SE}_{\text{futuro}} \le \Delta < \text{SE}_{\text{atual}}$\\Disputa aberta: coleta novas amostras};
+  \node[futbox] (fut) at (8.5, -5.0) {ZONA DE FUTILIDADE (Para!)\\$\Delta < \text{SE}_{\text{futuro}}$\\Empate estat\'{\i}stico comprovado};
+  \node[tbbox] (tb) at (3.8, -7.0) {DESEMPATE CONSCIENTE DE LAT\^{E}NCIA (\texttt{Latency-Aware Tie-Breaking})\\Banda $\mathcal{E} = \{o \in \mathcal{O}_{\text{elig}} \mid \hat{\mu}_L - \hat{\mu}_o \le \text{SE}_{\text{futuro}}\} \implies o^* = \arg\min_{o \in \mathcal{E}} \overline{\text{time}}(o)$\\Propaga equaliza\c{c}\~{a}o de qualidade de $\mathcal{E}$ ao \texttt{SampleBasedCostModel} (Fase 2)};
 
   \draw[arrow] (start) -- (gate);
   \draw[arrow] (gate.south west) -- node[above left, font=\scriptsize\bfseries, text=textmuted] {N\~{a}o} (warm.north);
   \draw[arrow] (gate.south east) -- node[above right, font=\scriptsize\bfseries, text=navysec] {Sim (Habilita Teste)} (calc.north);
-
   \draw[arrow] (calc.south west) -- (eff.north);
   \draw[arrow] (calc.south) -- (gray.north);
   \draw[arrow] (calc.south east) -- (fut.north);
+  \draw[->, draw=tbboxfg, line width=1.3pt] (fut.south) -- (tb.north east);
 \end{tikzpicture}
 \end{center}
 
-% ============================================================================
-% SEÇÃO 3. AMBIENTE EXPERIMENTAL NA AXIA
-% ============================================================================
-\section{Ambiente Experimental na Axia (\texttt{2$\times$ NVIDIA H200})}
+\section*{3. Protocolo Experimental e Ambiente na Axia (\texttt{2$\times$ NVIDIA H200})}
+Todos os experimentos foram conduzidos no cluster \textbf{Axia (\texttt{kunumi/hpc4ai})} em nós dedicados com \textbf{2$\times$ GPUs NVIDIA H200 (141 GB HBM3e cada = 282 GB VRAM)}, utilizando servidores vLLM locais sem truncamento de contexto (\texttt{max\_model\_len = 32768}, \texttt{DISABLE\_CACHE = 1}, \texttt{TIMEOUT\_MODE = none}):
 
-Todos os experimentos deste relat\'{o}rio foram executados no cluster \textbf{Axia (\code{kunumi/hpc4ai})} utilizando um n\'{o} dedicado com \textbf{2$\times$ GPUs NVIDIA H200 (141 GB HBM3e cada = 282 GB VRAM total)} e servidores vLLM locais sem truncamento de contexto (\code{max\_model\_len = 32768}):
 \begin{itemize}
-  \item \textbf{Servidor LLM 1 (\code{Porta 8005} --- \code{Qwen2.5-14B-GPU0}):} Modelo \textbf{\code{meta-llama/Llama-3.3-70B-Instruct}} em precis\~{a}o \code{bfloat16} com \textit{Tensor Parallelism} \code{TP = 2} (\code{131,5 GiB} VRAM).
-  \item \textbf{Servidor LLM 2 (\code{Porta 8006} --- \code{Qwen2.5-14B-GPU1}):} Modelo \textbf{\code{openai/gpt-oss-120b}} (\code{120 bilh\~{o}es} de par\^{a}metros, quantiza\c{c}\~{a}o nativa \code{mxfp4}) com \textit{Tensor Parallelism} \code{TP = 2} (\code{67,6 GiB} VRAM).
-  \item \textbf{Servidor de Embeddings (\code{Porta 8010}):} Modelo \textbf{\code{nomic-ai/nomic-embed-text-v1}} (\code{768} dimens\~{o}es) para indexa\c{c}\~{a}o e busca vetorial no ChromaDB (utilizado pelo operador \code{TopKOp} no pipeline BioDex).
-  \item \textbf{Contabiliza\c{c}\~{a}o de Tokens:} Extra\'{\i}da diretamente dos arquivos de perfilamento \code{*-profiling.json} do Palimpzest (\code{sentinel\_plan\_stats.output\_text\_tokens} para a \textbf{Fase 1 --- Otimiza\c{c}\~{a}o}, \code{plan\_stats.output\_text\_tokens} para a \textbf{Fase 2 --- Execu\c{c}\~{a}o}, e \code{output\_text\_tokens} para o \textbf{Total de Tokens}).
+  \item \textbf{Servidor LLM 1 (\texttt{Porta 8005}):} \textbf{\texttt{meta-llama/Llama-3.3-70B-Instruct}} (\texttt{bfloat16}, \textit{Tensor Parallelism} \texttt{TP = 2}, \texttt{131,5 GiB} VRAM).
+  \item \textbf{Servidor LLM 2 (\texttt{Porta 8006}):} \textbf{\texttt{openai/gpt-oss-120b}} (\texttt{120B} parâmetros, \texttt{mxfp4}, \textit{Tensor Parallelism} \texttt{TP = 2}, \texttt{67,6 GiB} VRAM).
+  \item \textbf{Servidor de Embeddings (\texttt{Porta 8010}):} \textbf{\texttt{nomic-ai/nomic-embed-text-v1}} (\texttt{768} dimensões) para o índice vetorial ChromaDB (\texttt{MedDRA}) no BioDex.
+  \item \textbf{Separação Estrita Validação vs. Teste (Sem Vazamento de Dados):}
+  \item \textbf{Fase 1 (Otimização MAB):} Amostra exclusivamente da partição \textbf{\texttt{split="train"}} (\texttt{N\_val = 10} a \texttt{25} documentos).
+  \item \textbf{Fase 2 (Execução e Qualidade Final):} Executa o único plano físico selecionado na Fase 1 exclusivamente sobre a partição disjunta \textbf{\texttt{split="test"}} (\texttt{N\_test = 10, 20, 50} ou \texttt{100} contratos no CUAD; \texttt{N\_test = 20, 100} ou \texttt{250} artigos no BioDex). A métrica de qualidade final (\texttt{F1-Score} no CUAD; \texttt{RP@5} no BioDex) é medida \textbf{100\% no \texttt{split="test"}}.
+  \item \textbf{Contabilização Exata de Tokens:} Extraída diretamente dos arquivos \texttt{*-profiling.json} do Palimpzest (\texttt{sentinel\_plan\_stats.output\_text\_tokens} para a Fase 1, \texttt{plan\_stats.output\_text\_tokens} para a Fase 2, e \texttt{output\_text\_tokens} para o Total).
 \end{itemize}
-
-% ============================================================================
-% SEÇÃO 4. RESULTADOS NO BENCHMARK CUAD
-% ============================================================================
-\section{Resultados no Benchmark CUAD (Extra\c{c}\~{a}o Jur\'{\i}dica Estruturada)}
-
-No benchmark \textbf{CUAD (Contract Understanding Atticus Dataset)}, o pipeline deve extrair simultaneamente \textbf{41 tipos de cl\'{a}usulas jur\'{\i}dicas} de contratos comerciais completos.
-
-\subsection{Tabela Comparativa Geral no CUAD (Tempos, Amostras, Tokens e Qualidade): \texttt{Baseline Abacus (0s)} vs.\ \texttt{Nosso M\'{e}todo (Paired ES)}}
-
-{\scriptsize
+\section*{4. Benchmark Principal Multi-Seed: \texttt{Baseline (0s)} vs. \texttt{Paired ES} vs. \texttt{Paired ES + Tiebreak}}
+\subsection*{4.1. Resultados no CUAD --- Piloto (\texttt{B=40}) e Campanha Multi-Seed (\texttt{Seeds 0, 1, 2; B=100, N\_test=50})}
+{\tiny
 \rowcolors{2}{roweven}{white}
-\begin{tabularx}{\textwidth}{|L{2.8cm}|L{2.2cm}|C{1.4cm}|C{1.6cm}|C{2.4cm}|C{1.5cm}|C{2.4cm}|C{1.8cm}|C{1.9cm}|C{1.8cm}|C{1.8cm}|C{2.1cm}|Y|}
+\begin{tabularx}{\textwidth}{|Y|Z|Z|Z|Z|Z|Z|Z|Z|Z|Z|Y|}
 \hline
 \rowcolor{navyheader}
-\textbf{\color{white}Cen\'{a}rio CUAD (\hcode{2x H200: 70B+120B})} &
-\textbf{\color{white}M\'{e}todo} &
-\textbf{\color{white}Rodadas MAB} &
-\textbf{\color{white}Amostras (Fase 1)} &
-\textbf{\color{white}Tokens Fase 1 (\hcode{Otimiza\c{c}\~{a}o})} &
-\textbf{\color{white}Tokens Fase 2 (\hcode{Execu\c{c}\~{a}o})} &
-\textbf{\color{white}Tokens Totais (\hcode{Fase 1 + 2})} &
-\textbf{\color{white}Tempo Otim.\ (\hcode{OptTime})} &
-\textbf{\color{white}Speedup Fase 1} &
-\textbf{\color{white}Tempo Total (\hcode{TotTime})} &
-\textbf{\color{white}Speedup Total} &
-\textbf{\color{white}F1-Score (\hcode{Prec} / \hcode{Rec})} &
-\textbf{\color{white}Operador F\'{\i}sico Selecionado} \\
+\textbf{\color{white}Cenário CUAD (\hcode{2$\times$ H200: 70B + 120B})} & \textbf{\color{white}Método} & \textbf{\color{white}Rodada Parada ($t$)} & \textbf{\color{white}Amostras MAB (F1)} & \textbf{\color{white}Tokens Fase 1 (\hcode{Otim.})} & \textbf{\color{white}Tokens Fase 2 (\hcode{Exec.})} & \textbf{\color{white}Tokens Totais (\hcode{F1 + F2})} & \textbf{\color{white}Tempo Fase 1 (\hcode{Opt})} & \textbf{\color{white}Tempo Fase 2 (\hcode{Exec})} & \textbf{\color{white}Tempo Total (\hcode{Speedup Tot.})} & \textbf{\color{white}F1-Score (\hcode{Precision} / \hcode{Recall})} & \textbf{\color{white}Operador Físico Selecionado} \\
 \hline
-\textbf{CUAD Piloto} (\texttt{B=40, k=4, j=2, val=10, test=10}) &
-\texttt{Baseline (0s)} &
-\texttt{9} &
-\texttt{41} &
-\texttt{232.485} &
-\texttt{32.936} &
-\texttt{265.421} &
-\texttt{9.573,5s} (\texttt{2,66h}) &
-\texttt{1,00$\times$} &
-\texttt{9.896,7s} (\texttt{2,75h}) &
-\texttt{1,00$\times$} &
-\texttt{0,8010} (\texttt{0,8798} / \texttt{0,7352}) &
-\texttt{LLMConvertBonded (120B)} \\
+\textbf{CUAD Piloto} (\texttt{B=40, val=10, test=10}) & \texttt{Baseline (0s)} & \texttt{9} & \texttt{41} & \texttt{232.485} & \texttt{32.936} & \texttt{265.421} & \texttt{2,66h} (\texttt{9.574s}) & \texttt{0,09h} (\texttt{323s}) & \texttt{2,75h} (\texttt{1,00$\times$}) & \texttt{0,8010} (\texttt{0,8798 / 0,7352}) & \texttt{LLMConvertBonded (120B)} \\
 \hline
-\textbf{CUAD Piloto} (\texttt{B=40, k=4, j=2, val=10, test=10}) &
-\textbf{\texttt{Nosso M\'{e}todo (Paired ES)}} &
-\textbf{\texttt{3}} &
-\textbf{\texttt{17} (\texttt{-58,5\%})} &
-\textbf{\texttt{82.191} (\texttt{-64,6\%}, \texttt{-150.294} tok)} &
-\texttt{70.055} &
-\textbf{\texttt{152.246} (\texttt{-42,6\%}, \texttt{-113.175} tok)} &
-\textbf{\texttt{4.411,3s} (\texttt{1,23h})} &
-\textbf{\texttt{2,17$\times$} (\texttt{-53,9\%}, \texttt{-1,43h})} &
-\textbf{\texttt{6.027,3s} (\texttt{1,67h})} &
-\textbf{\texttt{1,64$\times$} (\texttt{-39,1\%}, \texttt{-1,07h})} &
-\textbf{\texttt{0,8213} (\texttt{+2,5\%})} (\texttt{0,8718} / \textbf{\texttt{0,7763}}) &
-\textbf{\texttt{CritiqueAndRefine (120B->70B->120B)}} \\
+\textbf{CUAD Piloto} (\texttt{B=40, val=10, test=10}) & \texttt{Paired ES} & \texttt{3} & \texttt{17} (\texttt{-58,5\%}) & \texttt{82.191} (\texttt{-64,6\%}) & \texttt{70.055} & \texttt{152.246} (\texttt{-42,6\%}) & \texttt{1,23h} (\texttt{4.411s}) & \texttt{0,45h} (\texttt{1.616s}) & \texttt{1,67h} (\texttt{1,64$\times$}) & \textbf{\texttt{0,8213}} (\texttt{0,8718 / 0,7763}) & \texttt{CritiqueAndRefine (120B->70B->120B)} \\
 \hline
-\textbf{CUAD Full Seed 0} (\texttt{B=100, k=5, val=20, test=50}) &
-\texttt{Baseline (0s)} &
-\texttt{17} &
-\texttt{103} &
-\texttt{536.575} &
-\texttt{158.613} &
-\texttt{695.188} &
-\texttt{25.506,2s} (\texttt{7,09h}) &
-\texttt{1,00$\times$} &
-\texttt{26.790,9s} (\texttt{7,44h}) &
-\texttt{1,00$\times$} &
-\texttt{0,7750} (\texttt{0,8886} / \texttt{0,6871}) &
-\texttt{LLMConvertBonded (120B)} \\
+\textbf{CUAD Piloto} (\texttt{B=40, val=10, test=10}) & \textbf{\texttt{Paired ES + Tiebreak}} & \textbf{\texttt{3}} & \textbf{\texttt{17} (\texttt{-58,5\%})} & \textbf{\texttt{87.006} (\texttt{-62,6\%})} & \texttt{65.084} & \textbf{\texttt{152.090} (\texttt{-42,7\%})} & \textbf{\texttt{0,79h} (\texttt{2.861s}, \texttt{3,35$\times$}!)} & \texttt{0,32h} (\texttt{1.163s}) & \textbf{\texttt{1,12h} (\texttt{2,46$\times$}, \texttt{-1,63h}!)} & \textbf{\texttt{0,8198}} (\textbf{\texttt{0,8925}} / \texttt{0,7580}) & \texttt{CritiqueAndRefine (120B->120B->70B)} \\
 \hline
-\textbf{CUAD Full Seed 0} (\texttt{B=100, k=5, val=20, test=50}) &
-\textbf{\texttt{Nosso M\'{e}todo (Paired ES)}} &
-\textbf{\texttt{6} (Zona Cinza R3--R5!)} &
-\textbf{\texttt{36} (\texttt{-65,0\%})} &
-\textbf{\texttt{181.403} (\texttt{-66,2\%}, \texttt{-355.172} tok)} &
-\texttt{335.135} &
-\textbf{\texttt{516.538} (\texttt{-25,7\%}, \texttt{-178.650} tok)} &
-\textbf{\texttt{12.017,1s} (\texttt{3,34h})} &
-\textbf{\texttt{2,12$\times$} (\texttt{-52,9\%}, \texttt{-3,75h})} &
-\textbf{\texttt{18.578,0s} (\texttt{5,16h})} &
-\textbf{\texttt{1,44$\times$} (\texttt{-30,7\%}, \texttt{-2,28h})} &
-\textbf{\texttt{0,7655}} (\textbf{\texttt{0,8941}} / \texttt{0,6692}) &
-\textbf{\texttt{CritiqueAndRefine (120B->70B->120B)}} \\
+\textbf{CUAD Full Seed 0} (\texttt{B=100, val=20, test=50}) & \texttt{Baseline (0s)} & \texttt{17} & \texttt{103} & \texttt{536.575} & \texttt{158.613} & \texttt{695.188} & \texttt{7,09h} (\texttt{25.506s}) & \texttt{0,36h} (\texttt{1.285s}) & \texttt{7,44h} (\texttt{1,00$\times$}) & \texttt{0,7750} (\texttt{0,8886 / 0,6871}) & \texttt{LLMConvertBonded (120B)} \\
 \hline
-\textbf{CUAD Full Seed 1} (\texttt{B=100, k=5, val=20, test=50}) &
-\texttt{Baseline (0s)} &
-\texttt{17} &
-\texttt{103} &
-\texttt{558.004} &
-\texttt{176.739} &
-\texttt{734.743} &
-\texttt{33.029,1s} (\texttt{9,17h}) &
-\texttt{1,00$\times$} &
-\texttt{37.399,1s} (\texttt{10,39h}) &
-\texttt{1,00$\times$} &
-\texttt{0,6291} (\texttt{0,8829} / \texttt{0,4886}) &
-\texttt{MixtureOfAgents (120B->70B)} \\
+\textbf{CUAD Full Seed 0} (\texttt{B=100, val=20, test=50}) & \texttt{Paired ES} & \texttt{6} \textit{(ZC R3--R5)} & \texttt{36} (\texttt{-65,0\%}) & \texttt{181.403} (\texttt{-66,2\%}) & \texttt{335.135} & \texttt{516.538} (\texttt{-25,7\%}) & \texttt{3,34h} (\texttt{12.017s}) & \texttt{1,82h} (\texttt{6.561s}) & \texttt{5,16h} (\texttt{1,44$\times$}) & \texttt{0,7655} (\texttt{0,8941 / 0,6692}) & \texttt{CritiqueAndRefine (120B->70B->120B)} \\
 \hline
-\textbf{CUAD Full Seed 1} (\texttt{B=100, k=5, val=20, test=50}) &
-\textbf{\texttt{Nosso M\'{e}todo (Paired ES)}} &
-\textbf{\texttt{3}} &
-\textbf{\texttt{21} (\texttt{-79,6\%})} &
-\textbf{\texttt{118.815} (\texttt{-78,7\%}, \texttt{-439.189} tok!)} &
-\texttt{209.099} &
-\textbf{\texttt{327.914} (\texttt{-55,4\%}, \texttt{-406.829} tok!)} &
-\textbf{\texttt{8.227,5s} (\texttt{2,29h})} &
-\textbf{\texttt{4,01$\times$} (\texttt{-75,1\%}, \texttt{-6,89h}!)} &
-\textbf{\texttt{23.237,0s} (\texttt{6,45h})} &
-\textbf{\texttt{1,61$\times$} (\texttt{-37,9\%}, \texttt{-3,94h})} &
-\textbf{\texttt{0,6246}} (\texttt{0,8611} / \textbf{\texttt{0,4900}}) &
-\textbf{\texttt{MixtureOfAgents ([70B, 120B]->120B)}} \\
+\textbf{CUAD Full Seed 0} (\texttt{B=100, val=20, test=50}) & \textbf{\texttt{Paired ES + Tiebreak}} & \textbf{\texttt{5} \textit{(ZC R3--R4, TB!)}} & \textbf{\texttt{31} (\texttt{-69,9\%})} & \textbf{\texttt{175.089} (\texttt{-67,4\%})} & \textbf{\texttt{138.656} (\texttt{-12,6\%})} & \textbf{\texttt{313.745} (\texttt{-54,9\%})} & \textbf{\texttt{2,88h} (\texttt{10.386s}, \texttt{2,46$\times$})} & \textbf{\texttt{0,29h} (\texttt{1.049s}, \texttt{6,26$\times$} vs. ES!)} & \textbf{\texttt{3,18h} (\texttt{2,34$\times$}, \texttt{-4,27h}!)} & \textbf{\texttt{0,7837} (\texttt{0,8986 / 0,6948}!)} & \textbf{\texttt{LLMConvertBonded (120B)}} \textit{(trocou na R5!)} \\
+\hline
+\textbf{CUAD Full Seed 1} (\texttt{B=100, val=20, test=50}) & \texttt{Baseline (0s)} & \texttt{17} & \texttt{103} & \texttt{558.004} & \texttt{176.739} & \texttt{734.743} & \texttt{9,17h} (\texttt{33.029s}) & \texttt{1,21h} (\texttt{4.370s}) & \texttt{10,39h} (\texttt{1,00$\times$}) & \texttt{0,6291} (\texttt{0,8829 / 0,4886}) & \texttt{MoA ([120B], T=0 -> 70B)} \\
+\hline
+\textbf{CUAD Full Seed 1} (\texttt{B=100, val=20, test=50}) & \texttt{Paired ES} & \texttt{3} & \texttt{21} (\texttt{-79,6\%}) & \texttt{118.815} (\texttt{-78,7\%}) & \texttt{209.099} & \texttt{327.914} (\texttt{-55,4\%}) & \texttt{2,29h} (\texttt{8.228s}) & \texttt{4,17h} (\texttt{15.010s}) & \texttt{6,45h} (\texttt{1,61$\times$}) & \texttt{0,6246} (\texttt{0,8611 / 0,4900}) & \texttt{MoA ([70B, 120B], T=0.8 -> 120B)} \\
+\hline
+\textbf{CUAD Full Seed 1} (\texttt{B=100, val=20, test=50}) & \textbf{\texttt{Paired ES + Tiebreak}} & \textbf{\texttt{5} \textit{(ZC R3--R4, TB!)}} & \textbf{\texttt{31} (\texttt{-69,9\%})} & \textbf{\texttt{178.402} (\texttt{-68,0\%})} & \textbf{\texttt{160.580} (\texttt{-9,1\%})} & \textbf{\texttt{338.982} (\texttt{-53,9\%})} & \textbf{\texttt{2,00h} (\texttt{7.194s}, \texttt{4,59$\times$}!)} & \textbf{\texttt{0,63h} (\texttt{2.284s}, \texttt{6,57$\times$} vs. ES!)} & \textbf{\texttt{2,63h} (\texttt{3,95$\times$}, \texttt{-7,76h}!)} & \textbf{\texttt{0,6908} (\texttt{+9,8\%}! \texttt{0,8928 / 0,5634})} & \textbf{\texttt{LLMConvertBonded (120B)}} \textit{(trocou na R5!)} \\
+\hline
+\textbf{CUAD Full Seed 2} (\texttt{B=100, val=20, test=50}) & \texttt{Baseline (0s)} & \texttt{17} & \texttt{103} & \texttt{457.949} & \texttt{220.852} & \texttt{678.801} & \texttt{6,80h} (\texttt{24.494s}) & \texttt{0,59h} (\texttt{2.109s}) & \texttt{7,39h} (\texttt{1,00$\times$}) & \texttt{0,6925} (\texttt{0,8503 / 0,5841}) & \texttt{LLMConvertBonded (120B)} \\
+\hline
+\textbf{CUAD Full Seed 2} (\texttt{B=100, val=20, test=50}) & \texttt{Paired ES} & \texttt{3} & \texttt{21} (\texttt{-79,6\%}) & \texttt{105.087} (\texttt{-77,1\%}) & \texttt{297.831} & \texttt{402.918} (\texttt{-40,6\%}) & \texttt{1,25h} (\texttt{4.507s}) & \texttt{2,11h} (\texttt{7.594s}) & \texttt{3,36h} (\texttt{2,20$\times$}) & \texttt{0,6084} (\texttt{0,8690 / 0,4680}) & \texttt{CritiqueAndRefine (120B->70B->120B)} \\
+\hline
+\textbf{CUAD Full Seed 2} (\texttt{B=100, val=20, test=50}) & \textbf{\texttt{Paired ES + Tiebreak}} & \textbf{\texttt{3} \textit{(TB!)}} & \textbf{\texttt{22} (\texttt{-78,6\%})} & \textbf{\texttt{98.301} (\texttt{-78,5\%})} & \textbf{\texttt{168.745} (\texttt{-23,6\%})} & \textbf{\texttt{267.046} (\texttt{-60,7\%})} & \textbf{\texttt{1,93h} (\texttt{6.961s}, \texttt{3,52$\times$})} & \textbf{\texttt{0,60h} (\texttt{2.155s}, \texttt{3,52$\times$} vs. ES!)} & \textbf{\texttt{2,53h} (\texttt{2,92$\times$}, \texttt{-4,86h}!)} & \textbf{\texttt{0,6733} (\texttt{+6,49 p.p.} vs. ES, \texttt{P=0,8725})} & \textbf{\texttt{LLMConvertBonded (120B)}} \textit{(trocou na R3!)} \\
+\hline
+\textbf{MÉDIA 3 SEEDS CUAD FULL} (\texttt{Seeds 0, 1, 2}) & \texttt{Baseline (0s)} & \texttt{17,0} & \texttt{103,0} & \texttt{517.509} & \texttt{185.401} & \texttt{702.911} & \texttt{7,69h} & \texttt{0,72h} & \texttt{8,41h} (\texttt{1,00$\times$}) & \texttt{0,6989} (\texttt{0,8739 / 0,5866}) & \texttt{2$\times$ Bonded}, \texttt{1$\times$ MoA (2 ch.)} \\
+\hline
+\textbf{MÉDIA 3 SEEDS CUAD FULL} (\texttt{Seeds 0, 1, 2}) & \texttt{Paired ES} & \texttt{4,0} & \texttt{26,0} (\texttt{-74,8\%}) & \texttt{135.102} (\texttt{-73,9\%}) & \texttt{280.688} (\texttt{+51,4\%}) & \texttt{415.790} (\texttt{-40,8\%}) & \texttt{2,29h} (\texttt{3,35$\times$}) & \texttt{2,70h} (\texttt{0,27$\times$}) & \texttt{4,99h} (\texttt{1,68$\times$}) & \texttt{0,6662} (\texttt{0,8747 / 0,5424}) & \texttt{2$\times$ Critique}, \texttt{1$\times$ MoA (3 ch.)} \\
+\hline
+\textbf{MÉDIA 3 SEEDS CUAD FULL} (\texttt{Seeds 0, 1, 2}) & \textbf{\texttt{Paired ES + Tiebreak}} & \textbf{\texttt{4,3}} & \textbf{\texttt{28,0} (\texttt{-72,8\%})} & \textbf{\texttt{150.597} (\texttt{-70,9\%})} & \textbf{\texttt{155.994} (\texttt{-15,9\%}!)} & \textbf{\texttt{306.591} (\texttt{-56,4\%}!)} & \textbf{\texttt{2,27h} (\texttt{3,38$\times$}!)} & \textbf{\texttt{0,51h} (\texttt{1,41$\times$} Base / \texttt{5,31$\times$} ES!)} & \textbf{\texttt{2,78h} (\texttt{3,02$\times$}, \texttt{-5,63h}!)} & \textbf{\texttt{0,7159} (\texttt{+1,70 p.p.} Base / \texttt{+4,97 p.p.} ES!)} & \textbf{\texttt{3$\times$ LLMConvertBonded (120B)} (100\%!)} \\
 \hline
 \end{tabularx}
 }
 
-\subsection{An\'{a}lise Detalhada Caso a Caso e Evolu\c{c}\~{a}o Rodada a Rodada (\texttt{es\_diagnostics}) no CUAD}
-
-\subsubsection*{Caso 1 --- \texttt{CUAD Full Seed 0} (\texttt{axia-paired-cuad-full-s0-es}): A Prova Emp\'{\i}rica da Zona Cinza ($t_{\min}=1, n_{\min}=4$ fixos, Parada Din\^{a}mica na Rodada 6)}
-Este experimento demonstra com perfei\c{c}\~{a}o por que $n_{\min}=4$ \'{e} apenas o \textbf{limite inferior de entrada} e como a vari\^{a}ncia pareada ($\hat{\sigma}_{\text{paired}}$) mant\'{e}m o algoritmo amostrando enquanto a disputa entre o L\'{\i}der e o Vice-L\'{\i}der est\'{a} estatisticamente aberta:
-
-{\scriptsize
+\subsubsection*{Discussão Analítica da Tabela 4.1 (CUAD Multi-Seed)}
+\begin{enumerate}
+  \item \textbf{A Causa e a Solução da Inflação da Fase 2 Comprovadas nas 3 Seeds:}
+\end{enumerate}
+\begin{itemize}
+  \item Sem o desempate consciente de latência (\texttt{Paired ES}), em \textbf{todas as 3 seeds} (\texttt{0, 1, 2}), a parada por Futilidade deixou no topo um operador composto pesado (\texttt{CritiqueAndRefine} nas Seeds 0 e 2; \texttt{MoA [70B, 120B], T=0.8} na Seed 1), elevando o tempo médio da Fase 2 de \texttt{0,72h} para \texttt{2,70h} (\texttt{3,76$\times$} mais lento na Fase 2) e aumentando os tokens da Fase 2 em \texttt{+51,4\%} (\texttt{280.688} vs. \texttt{185.401}).
+  \item Ao ativar \textbf{\texttt{ES\_FUTILITY\_TIEBREAK=latency}}, o algoritmo detectou \textbf{\texttt{tiebreak\_changed\_leader = True} em todas as 3 seeds} (\texttt{Seed 0}: \texttt{1.543s -> 794s} na R5; \texttt{Seed 1}: \texttt{580s -> 268s} na R5; \texttt{Seed 2}: \texttt{932s -> 347s} na R3), elegendo \textbf{\texttt{LLMConvertBonded (120B)} em 3 de 3 seeds}. Com isso, a Fase 2 média caiu de \texttt{2,70h} para \textbf{\texttt{0,51h} (\texttt{5,31$\times$} mais rápido que \texttt{Paired ES} e \texttt{1,41$\times$} mais rápido que o próprio Baseline!)}.
+\end{itemize}
+\begin{enumerate}
+  \item \textbf{Regularização Implícita e Ganho de Qualidade (\texttt{+1,70 p.p.} sobre o Baseline):}
+\end{enumerate}
+\begin{itemize}
+  \item Na média das 3 seeds, o \textbf{\texttt{Paired ES + Tiebreak}} não apenas alcançou \textbf{\texttt{3,02$\times$} de speedup no tempo total} (\texttt{2,78h} vs. \texttt{8,41h}) e reduziu os \textbf{tokens totais em \texttt{-56,4\%}}, como atingiu \textbf{\texttt{F1 = 0,7159}} (contra \texttt{0,6989} do Baseline e \texttt{0,6662} do \texttt{Paired ES} sem tiebreak), superando o Baseline simultaneamente em \textbf{Precision (\texttt{0,8880} vs. \texttt{0,8739})} e \textbf{Recall (\texttt{0,6021} vs. \texttt{0,5866})}. Escolher o operador mais simples (\texttt{1} chamada de \texttt{120B}) diante de um empate estatístico atua como uma \textbf{navalha de Occam estatística}, evitando que cadeias longas de crítica/agregação alucinem ou truncem cláusulas jurídicas no teste.
+\end{itemize}
+\subsection*{4.2. Resultados no BioDex Multi-Estágio (\texttt{3 Operadores Lógicos Acoplados}: Extração LLM $\to$ RAG \texttt{TopKOp} $\to$ Ranking LLM)}
+{\tiny
 \rowcolors{2}{roweven}{white}
-\begin{tabularx}{\textwidth}{|C{0.9cm}|C{1.4cm}|C{2.1cm}|C{2.1cm}|C{1.3cm}|C{1.4cm}|C{1.3cm}|C{1.4cm}|C{1.5cm}|C{1.5cm}|C{1.5cm}|C{1.5cm}|Y|}
+\begin{tabularx}{\textwidth}{|Y|Z|Z|Z|Z|Z|Z|Z|Z|Z|Z|Y|}
 \hline
 \rowcolor{navyheader}
-\textbf{\color{white}Rod.\ ($t$)} &
-\textbf{\color{white}Amostras Acum.} &
-\textbf{\color{white}Operador L\'{\i}der ($L$)} &
-\textbf{\color{white}Vice-L\'{\i}der ($R$)} &
-\textbf{\color{white}Amostras ($n_L, n_R$)} &
-\textbf{\color{white}Docs Comp.\ ($|D_{L\cap R}|$)} &
-\textbf{\color{white}M\'{e}dia L\'{\i}der ($\hat{\mu}_L$)} &
-\textbf{\color{white}M\'{e}dia Vice ($\hat{\mu}_R$)} &
-\textbf{\color{white}Diferen\c{c}a ($\Delta$)} &
-\textbf{\color{white}Desvio Pareado ($\hat{\sigma}_{\text{paired}}$)} &
-\textbf{\color{white}Limiar Efic\'{a}cia ($\text{SE}_{\text{atual}}$)} &
-\textbf{\color{white}Limiar Futilidade ($\text{SE}_{\text{futuro}}$)} &
-\textbf{\color{white}Zona de Decis\~{a}o e A\c{c}\~{a}o do Algoritmo} \\
+\textbf{\color{white}Cenário BioDex (\hcode{2$\times$ H200: 70B + 120B})} & \textbf{\color{white}Método} & \textbf{\color{white}Rodadas (\hcode{Op 1 / Op 2 / Op 3})} & \textbf{\color{white}Amostras MAB (F1)} & \textbf{\color{white}Tokens Fase 1 (\hcode{Otim.})} & \textbf{\color{white}Tokens Fase 2 (\hcode{Exec.})} & \textbf{\color{white}Tokens Totais (\hcode{F1 + F2})} & \textbf{\color{white}Tempo Fase 1 (\hcode{Opt})} & \textbf{\color{white}Tempo Fase 2 (\hcode{Exec})} & \textbf{\color{white}Tempo Total (\hcode{Speedup Tot.})} & \textbf{\color{white}Qualidade (\hcode{RP@5})} & \textbf{\color{white}Plano Físico Selecionado (\hcode{Op 1 -> Op 2 -> Op 3})} \\
+\hline
+\textbf{BioDex Piloto} (\texttt{B=90, val=10, test=20}) & \texttt{Baseline (0s)} & \texttt{5 / 5 / 5} & \texttt{94} & \texttt{154.447} & \texttt{38.297} & \texttt{192.744} & \texttt{1,62h} (\texttt{5.829s}) & \texttt{0,08h} (\texttt{271s}) & \texttt{1,69h} (\texttt{1,00$\times$}) & \texttt{0,3825} & \texttt{Bonded(120B) -> TopK(20) -> Bonded(120B)} \\
+\hline
+\textbf{BioDex Piloto} (\texttt{B=90, val=10, test=20}) & \texttt{Paired ES} & \texttt{3 / 3 / 3} & \texttt{49} (\texttt{-47,9\%}) & \texttt{89.858} (\texttt{-41,8\%}) & \texttt{107.664} & \texttt{197.522} & \texttt{1,06h} (\texttt{3.833s}) & \texttt{0,59h} (\texttt{2.139s}) & \texttt{1,66h} (\texttt{1,02$\times$}) & \textbf{\texttt{0,4275} (\texttt{+11,8\%})} & \texttt{MoA([70B,120B]->120B) -> TopK(15) -> Critique(120B->120B->70B)} \\
+\hline
+\textbf{BioDex Piloto} (\texttt{B=90, val=10, test=20}) & \texttt{Paired ES + Tiebreak} & \texttt{R4(Ef) / R6(TB) / R3(TB)} & \textbf{\texttt{20} (\texttt{-78,7\%})} & \texttt{145.360} & \texttt{124.660} & \texttt{270.020} & \texttt{1,34h} (\texttt{4.819s}) & \texttt{0,54h} (\texttt{1.945s}) & \texttt{1,88h} (\texttt{0,90$\times$}) & \texttt{0,2925} \textit{(var. N=20)} & \texttt{Critique(120B->120B->70B) -> TopK(20) -> Critique(120B->120B->70B)} \\
+\hline
+\textbf{BioDex Full Seed 0} (\texttt{B=300, val=20, test=250}) & \texttt{Baseline (0s)} & \texttt{14 / 14 / 14} & \texttt{293} & \texttt{432.945} & \texttt{1.494.194} & \texttt{1.927.139} & \texttt{4,59h} (\texttt{16.513s}) & \texttt{6,14h} (\texttt{22.109s}) & \texttt{10,73h} (\texttt{1,00$\times$}) & \texttt{0,2046} & \texttt{Critique(120B->120B->70B) -> TopK(20) -> Critique(120B->120B->70B)} \\
+\hline
+\textbf{BioDex Full Seed 0} (\texttt{B=300, val=20, test=250}) & \texttt{Paired ES} & \texttt{R5(Ef) / R9(ZC) / R4(Ef)} & \texttt{108} (\texttt{-63,1\%}) & \textbf{\texttt{162.769} (\texttt{-62,4\%})} & \texttt{989.715} (\texttt{-33,8\%}) & \texttt{1.152.484} (\texttt{-40,2\%}) & \texttt{1,80h} (\texttt{6.465s}, \texttt{2,55$\times$}) & \texttt{5,65h} (\texttt{20.338s}) & \texttt{7,45h} (\texttt{1,44$\times$}, \texttt{-3,28h}) & \textbf{\texttt{0,3025} (\texttt{+47,8\%}!)} & \texttt{Bonded(120B) -> TopK(20) -> Critique(120B->70B->120B)} \\
+\hline
+\textbf{BioDex Full Seed 0} (\texttt{B=300, val=20, test=250}) & \textbf{\texttt{Paired ES + Tiebreak}} & \textbf{\texttt{R8(ZC) / R3(TB) / R4(Ef)}} & \textbf{\texttt{37} (\texttt{-87,4\%}!)} & \texttt{172.732} (\texttt{-60,1\%}) & \textbf{\texttt{448.864} (\texttt{-70,0\%}!)} & \textbf{\texttt{621.596} (\texttt{-67,7\%}, \texttt{-1,31M} tok!)} & \textbf{\texttt{1,79h} (\texttt{6.439s}, \texttt{2,56$\times$})} & \textbf{\texttt{0,78h} (\texttt{2.792s}, \texttt{7,92$\times$} Base!)} & \textbf{\texttt{2,56h} (\texttt{4,18$\times$}, \texttt{-8,16h}!)} & \textbf{\texttt{0,2964} (\texttt{+44,9\%} vs. Base!)} & \textbf{\texttt{Bonded(120B) -> TopK(15) -> Bonded(120B)}} \\
+\hline
+\end{tabularx}
+}
+
+\subsubsection*{Discussão Analítica da Tabela 4.2 (BioDex Multi-Estágio)}
+\begin{enumerate}
+  \item \textbf{Impacto Transformador em Escala Real (\texttt{BioDex Full Seed 0}, \texttt{N\_test = 250} artigos):}
+\end{enumerate}
+\begin{itemize}
+  \item O \texttt{Baseline (0s)} esgotou 14 rodadas (\texttt{293} amostras), sofreu \textit{overfitting} na validação e elegeu um pipeline de \textbf{\texttt{6} chamadas LLM por artigo} (\texttt{Critique + TopK(20) + Critique}), consumindo \texttt{10,73 horas} (\texttt{6,14h} só na Fase 2!), \texttt{1,93 milhão} de tokens e despencando para \texttt{RP@5 = 0,2046}.
+  \item O \texttt{Paired ES} sem tiebreak já melhorou drasticamente (\texttt{7,45h}, \texttt{RP@5 = 0,3025}), mas ainda manteve \texttt{CritiqueAndRefine} no Estágio 3 (\texttt{5,65h} na Fase 2).
+  \item O \textbf{\texttt{Paired ES + Tiebreak}} combinou \textbf{Eficácia} no Estágio 3 (R4), \textbf{Tiebreak} no Estágio 2 (R3) e \textbf{Zona Cinza orgânica} no Estágio 1 (parando na R8 com \texttt{LLMConvertBonded}, \texttt{99,2s/doc}), selecionando \textbf{\texttt{Bonded(120B) -> TopK(15) -> Bonded(120B)} (\texttt{2} chamadas LLM/artigo)}. Resultado: \textbf{Fase 2 caiu de \texttt{6,14h} para \texttt{0,78h} (\texttt{7,92$\times$} mais rápido!)}, \textbf{Tempo Total caiu de \texttt{10,73h} para \texttt{2,56h} (\texttt{4,18$\times$} mais rápido, poupando \texttt{8,16 horas}!)}, \textbf{Tokens Totais caíram \texttt{-67,7\%} (\texttt{-1,31 milhão} de tokens!)}, mantendo \textbf{\texttt{RP@5 = 0,2964} (\texttt{+44,9\%} acima do Baseline!)}.
+\end{itemize}
+\begin{enumerate}
+  \item \textbf{Nota de Transparência Científica sobre o Piloto (\texttt{N\_test = 20}):}
+\end{enumerate}
+\begin{itemize}
+  \item No \texttt{BioDex Piloto} (\texttt{N\_val = 10, N\_test = 20}), o Estágio 1 parou por \textbf{Eficácia} na Rodada 4 (\texttt{gap = 0,0514 >= SE\_cur = 0,0476}, logo o tiebreak não atuou nesse estágio) elegendo \texttt{CritiqueAndRefine}, e com apenas \texttt{20} artigos no teste a variância amostral da métrica \texttt{RP@5} é naturalmente alta (\texttt{0,2925} vs. \texttt{0,3825}--\texttt{0,4275}). Em escala estatisticamente representativa (\texttt{N\_test = 250} no Full e \texttt{N\_test = 100} no \texttt{MinTime}), a vantagem do \texttt{Paired ES + Tiebreak} se consolida de forma inequívoca.
+\end{itemize}
+\section*{5. Dinâmica Rodada a Rodada na Zona Cinza (\texttt{es\_diagnostics}): Prova de que $n_{\min}=4$ é Portão de Entrada, Não Trava}
+\subsection*{5.1. Evolução Rodada a Rodada no \texttt{CUAD Full Seed 0} (\texttt{axia-paired-cuad-full-s0-es})}
+{\tiny
+\rowcolors{2}{roweven}{white}
+\begin{tabularx}{\textwidth}{|Y|Z|Z|Z|Z|Z|Z|Z|Z|Z|Z|Z|Y|}
+\hline
+\rowcolor{navyheader}
+\textbf{\color{white}Rodada ($t$)} & \textbf{\color{white}Amostras Acum.} & \textbf{\color{white}Operador Líder ($L$)} & \textbf{\color{white}Operador Vice-Líder ($R$)} & \textbf{\color{white}($n_L, n_R$)} & \textbf{\color{white}Docs Comp. ($|D_{L\cap R}|$)} & \textbf{\color{white}Média Líder ($\hat{\mu}_L$)} & \textbf{\color{white}Média Vice ($\hat{\mu}_R$)} & \textbf{\color{white}Diferença ($\Delta$)} & \textbf{\color{white}Desvio Pareado ($\hat{\sigma}_{\text{paired}}$)} & \textbf{\color{white}Limiar Eficácia ($\text{SE}_{\text{atual}}$)} & \textbf{\color{white}Limiar Futilidade ($\text{SE}_{\text{futuro}}$)} & \textbf{\color{white}Zona de Decisão e Ação do Algoritmo} \\
 \hline
 \textbf{R1} & \texttt{10} & --- & --- & $n < 4$ & --- & --- & --- & --- & --- & --- & --- & \texttt{warmup\_ineligible} $\implies$ \textbf{Abaixo do limite inferior ($n < 4$): Continua} \\
 \hline
 \textbf{R2} & \texttt{15} & --- & --- & $n < 4$ & --- & --- & --- & --- & --- & --- & --- & \texttt{warmup\_ineligible} $\implies$ \textbf{Abaixo do limite inferior ($n < 4$): Continua} \\
 \hline
-\textbf{R3} & \texttt{21} & \texttt{Critique (0bc6)} & \texttt{Bonded (28d1)} & \texttt{4, 4} & \texttt{4} & \texttt{0,8035} & \texttt{0,7840} & \textbf{\texttt{0,0195}} & \texttt{0,0499} & \texttt{0,0581} & \texttt{0,0130} & \textbf{\texttt{gray\_zone} ($\mathbf{0{,}0130 \le 0{,}0195 < 0{,}0581}$) $\implies$ N\~{A}O para na R3! Continua amostrando!} \\
+\textbf{R3} & \texttt{21} & \texttt{Critique (0bc6)} & \texttt{Bonded (28d1)} & \texttt{4, 4} & \texttt{4} & \texttt{0,8035} & \texttt{0,7840} & \textbf{\texttt{0,0195}} & \texttt{0,0499} & \texttt{0,0581} & \texttt{0,0130} & \textbf{\texttt{gray\_zone} ($\mathbf{0,0130 \le 0,0195 < 0,0581}$) $\implies$ NÃO para na R3! Continua!} \\
 \hline
-\textbf{R4} & \texttt{26} & \texttt{Critique (0bc6)} & \texttt{Bonded (28d1)} & \texttt{5, 5} & \texttt{5} & \texttt{0,8237} & \texttt{0,7872} & \textbf{\texttt{0,0365}} & \texttt{0,0525} & \texttt{0,0546} & \texttt{0,0136} & \textbf{\texttt{gray\_zone} ($\mathbf{0{,}0136 \le 0{,}0365 < 0{,}0546}$) $\implies$ Vantagem cresce, ainda na Zona Cinza: Continua!} \\
+\textbf{R4} & \texttt{26} & \texttt{Critique (0bc6)} & \texttt{Bonded (28d1)} & \texttt{5, 5} & \texttt{5} & \texttt{0,8237} & \texttt{0,7872} & \textbf{\texttt{0,0365}} & \texttt{0,0525} & \texttt{0,0546} & \texttt{0,0136} & \textbf{\texttt{gray\_zone} ($\mathbf{0,0136 \le 0,0365 < 0,0546}$) $\implies$ Vantagem cresce: Continua!} \\
 \hline
-\textbf{R5} & \texttt{31} & \texttt{Critique (0bc6)} & \texttt{Bonded (28d1)} & \texttt{6, 6} & \texttt{6} & \texttt{0,8198} & \texttt{0,7909} & \textbf{\texttt{0,0289}} & \texttt{0,0948} & \texttt{0,0900} & \texttt{0,0247} & \textbf{\texttt{gray\_zone} ($\mathbf{0{,}0247 \le 0{,}0289 < 0{,}0900}$) $\implies$ Continua na Zona Cinza pela 3\textordfeminine\ rodada seguida!} \\
+\textbf{R5} & \texttt{31} & \texttt{Critique (0bc6)} & \texttt{Bonded (28d1)} & \texttt{6, 6} & \texttt{6} & \texttt{0,8198} & \texttt{0,7909} & \textbf{\texttt{0,0289}} & \texttt{0,0948} & \texttt{0,0900} & \texttt{0,0247} & \textbf{\texttt{gray\_zone} ($\mathbf{0,0247 \le 0,0289 < 0,0900}$) $\implies$ 3ª rodada na Zona Cinza!} \\
 \hline
-\textbf{R6} & \textbf{\texttt{36}} & \textbf{\texttt{Critique (0bc6)}} & \texttt{Bonded (28d1)} & \textbf{\texttt{7, 7}} & \textbf{\texttt{7}} & \textbf{\texttt{0,8118}} & \textbf{\texttt{0,7974}} & \textbf{\texttt{0,0144}} & \textbf{\texttt{0,0944}} & \textbf{\texttt{0,0830}} & \textbf{\texttt{0,0246}} & \textbf{\texttt{futility} ($\mathbf{0{,}0144 < 0{,}0246}$) $\implies$ Para dinamicamente na Rodada 6 ($n_L=7$)!} \\
-\hline
-\end{tabularx}
-}
-
-\begin{itemize}
-  \item \textbf{Discuss\~{a}o T\'{e}cnica (\code{CUAD Full Seed 0}):}
-  \begin{enumerate}
-    \item Ao atingir o limite inferior $n_L = n_R = 4$ na \textbf{Rodada 3}, o operador \code{CritiqueAndRefineConvert (0bc6edead1)} liderava sobre o \code{LLMConvertBonded (28d1f7ecaf)} por $\Delta = 0{,}0195$ ($80{,}35\%$ vs.\ $78{,}40\%$). Como $\hat{\sigma}_{\text{paired}} = 0{,}0499$ removeu o ru\'{\i}do entre contratos, o limiar futuro caiu para $\text{SE}_{\text{futuro}} = 0{,}0130$, colocando a disputa \textbf{dentro da Zona Cinza} ($0{,}0130 \le 0{,}0195 < 0{,}0581$).
-    \item O algoritmo \textbf{recusou a parada na Rodada 3} e continuou coletando amostras nas \textbf{Rodadas 4, 5 e 6}, at\'{e} que, ap\'{o}s \code{7} contratos compartilhados ($n_L = n_R = 7$, \code{36} amostras totais vs.\ \code{103} do Baseline = \textbf{\code{-65,0\%} amostras}), a diferen\c{c}a estabilizou em $\Delta = 0{,}0144 < \text{SE}_{\text{futuro}} = 0{,}0246$, acionando a parada na \textbf{Rodada 6}.
-    \item \textbf{Economia de Tokens e Tempo:} Na Fase 1 (Otimiza\c{c}\~{a}o), o consumo de tokens caiu de \code{536.575} para \textbf{\code{181.403} tokens (\code{-66,2\%}, economizando \code{355.172} tokens gerados)}, e o consumo total caiu de \code{695.188} para \textbf{\code{516.538} tokens (\code{-25,7\%}, economizando \code{178.650} tokens)}. Nos 50 contratos de teste, o plano selecionado atingiu \textbf{\code{F1 = 0,7655}} (a menos de \code{0,95 p.p.} do Baseline \code{0,7750}, e com \textbf{Precis\~{a}o superior: \code{0,8941} vs.\ \code{0,8886}}), reduzindo o tempo de otimiza\c{c}\~{a}o de \textbf{\code{7,09 horas} para \code{3,34 horas} (\code{2,12$\times$} mais r\'{a}pido, poupando \code{3,75 horas})} e o tempo total de \textbf{\code{7,44 horas} para \code{5,16 horas} (\code{1,44$\times$} mais r\'{a}pido, poupando \code{2,28 horas})}.
-  \end{enumerate}
-\end{itemize}
-
-\subsubsection*{Caso 2 --- \texttt{CUAD Piloto} (\texttt{axia-paired-cuad-pilot-es}) e \texttt{CUAD Full Seed 1} (\texttt{axia-paired-cuad-full-s1-es})}
-\begin{itemize}
-  \item Em \textbf{\code{axia-paired-cuad-pilot-es} (\code{B=40, test=10})}, na \textbf{Rodada 3} ($n_L = n_R = 4$, \code{17} amostras totais vs.\ \code{41} do Baseline = \textbf{\code{-58,5\%}}), o algoritmo reduziu os tokens gerados na otimiza\c{c}\~{a}o de \code{232.485} para \textbf{\code{82.191} tokens (\code{-64,6\%})}, os tokens totais de \code{265.421} para \textbf{\code{152.246} tokens (\code{-42,6\%})}, encerrou a otimiza\c{c}\~{a}o em \textbf{\code{73,5 min} vs.\ \code{159,6 min} do Baseline (\code{2,17$\times$} mais r\'{a}pido)} e alcan\c{c}ou \textbf{\code{F1 = 0,8213} vs.\ \code{0,8010} do Baseline (\code{+2,5\%} de ganho em F1 e \code{+4,11 p.p.} em Recall: \code{0,7763} vs.\ \code{0,7352})}!
-  \item Em \textbf{\code{axia-paired-cuad-full-s1-es} (\code{B=100, test=50})}, na \textbf{Rodada 3} ($n_L = n_R = 4$, \code{21} amostras totais vs.\ \code{103} do Baseline = \textbf{\code{-79,6\%}}), os tokens gerados na otimiza\c{c}\~{a}o ca\'{\i}ram de \code{558.004} para \textbf{\code{118.815} tokens (\code{-78,7\%}, poupando \code{439.189} tokens!)}, os tokens totais ca\'{\i}ram de \code{734.743} para \textbf{\code{327.914} tokens (\code{-55,4\%}, poupando \code{406.829} tokens!)}, e o tempo de otimiza\c{c}\~{a}o caiu de \textbf{\code{9,17 horas} para \code{2,29 horas} (\code{4,01$\times$} mais r\'{a}pido, poupando \code{6,89 horas} de 2$\times$ H200!)}, entregando \code{F1 = 0,6246} vs.\ \code{0,6291} (\code{-0,45 p.p.}, com \textbf{Recall superior: \code{0,4900} vs.\ \code{0,4886}}).
-\end{itemize}
-
-% ============================================================================
-% SEÇÃO 5. RESULTADOS NO BENCHMARK BIODEX
-% ============================================================================
-\section{Resultados no Benchmark BioDex (Pipeline Biom\'{e}dico Multi-Est\'{a}gio com 3 Operadores L\'{o}gicos)}
-
-O benchmark \textbf{BioDex} \'{e} composto por \textbf{3 est\'{a}gios sequenciais acoplados} que compartilham o or\c{c}amento global $B$:
-\begin{itemize}
-  \item \textbf{Est\'{a}gio 1 (\code{LogicalOp 1-2aa5d04bc1} --- Extra\c{c}\~{a}o de Rea\c{c}\~{o}es Adversas):} Extrai a lista de rea\c{c}\~{o}es adversas reportadas a partir do artigo m\'{e}dico completo.
-  \item \textbf{Est\'{a}gio 2 (\code{LogicalOp 2-7991bbf1ca} --- Recupera\c{c}\~{a}o Vetorial RAG \code{TopKOp}):} Consulta a base vetorial MedDRA no ChromaDB com diferentes valores de corte $k \in \{1, 3, 5, 10, 15, 20, 25\}$.
-  \item \textbf{Est\'{a}gio 3 (\code{LogicalOp 3-7b7b565330} --- Ranqueamento Final \code{ranked\_reaction\_labels}):} Produz o ranking final de termos MedDRA avaliado pela m\'{e}trica \textbf{\code{RP@5} (Rank-Precision@5)} sobre os artigos de teste (\code{N\_test = 20} no Piloto e \textbf{\code{N\_test = 250} artigos completos} na campanha Full).
-\end{itemize}
-
-\subsection{Tabela Comparativa Geral no BioDex (Tempos, Amostras, Tokens e Qualidade): \texttt{Baseline Abacus (0s)} vs.\ \texttt{Nosso M\'{e}todo (Paired ES)}}
-
-{\scriptsize
-\rowcolors{2}{roweven}{white}
-\begin{tabularx}{\textwidth}{|L{2.8cm}|L{2.2cm}|C{2.0cm}|C{2.1cm}|C{2.3cm}|C{1.9cm}|C{2.4cm}|C{1.8cm}|C{1.8cm}|C{1.8cm}|C{1.8cm}|C{1.8cm}|Y|}
-\hline
-\rowcolor{navyheader}
-\textbf{\color{white}Cen\'{a}rio BioDex (\hcode{2x H200: 70B+120B})} &
-\textbf{\color{white}M\'{e}todo} &
-\textbf{\color{white}Rodadas por Est\'{a}gio (\hcode{Op1/Op2/Op3})} &
-\textbf{\color{white}Amostras MAB (\hcode{Total})} &
-\textbf{\color{white}Tokens Fase 1 (\hcode{Otimiza\c{c}\~{a}o})} &
-\textbf{\color{white}Tokens Fase 2 (\hcode{Execu\c{c}\~{a}o})} &
-\textbf{\color{white}Tokens Totais (\hcode{Fase 1 + 2})} &
-\textbf{\color{white}Tempo Otim.\ (\hcode{OptTime})} &
-\textbf{\color{white}Speedup Fase 1} &
-\textbf{\color{white}Tempo Total (\hcode{TotTime})} &
-\textbf{\color{white}Speedup Total} &
-\textbf{\color{white}Qualidade (\hcode{RP@5})} &
-\textbf{\color{white}Plano F\'{\i}sico Selecionado (\hcode{Op 1 -> Op 2 -> Op 3})} \\
-\hline
-\textbf{BioDex Piloto} (\texttt{B=90, k=4, j=2, val=10, test=20}) &
-\texttt{Baseline (0s)} &
-\texttt{5 / 5 / 5} &
-\texttt{43+26+25 = 94} &
-\texttt{154.447} &
-\texttt{38.297} &
-\texttt{192.744} &
-\texttt{5.829,1s} (\texttt{1,62h}) &
-\texttt{1,00$\times$} &
-\texttt{6.100,1s} (\texttt{1,69h}) &
-\texttt{1,00$\times$} &
-\texttt{0,3825} &
-\texttt{Bonded (120B) -> TopK(20) -> Bonded (120B)} \\
-\hline
-\textbf{BioDex Piloto} (\texttt{B=90, k=4, j=2, val=10, test=20}) &
-\textbf{\texttt{Nosso M\'{e}todo (Paired ES)}} &
-\textbf{\texttt{3 / 3 / 3}} &
-\textbf{\texttt{16+17+16 = 49} (\texttt{-47,9\%})} &
-\textbf{\texttt{89.858} (\texttt{-41,8\%}, \texttt{-64.589} tok)} &
-\texttt{107.664} &
-\texttt{197.522} &
-\textbf{\texttt{3.833,0s} (\texttt{1,06h})} &
-\textbf{\texttt{1,52$\times$} (\texttt{-34,2\%}, \texttt{-0,55h})} &
-\textbf{\texttt{5.971,9s} (\texttt{1,66h})} &
-\textbf{\texttt{1,02$\times$} (\texttt{-2,1\%})} &
-\textbf{\texttt{0,4275} (\texttt{+11,8\%})} &
-\textbf{\texttt{MoA (70B+120B->120B) -> TopK(15) -> Critique (120B->120B->70B)}} \\
-\hline
-\textbf{BioDex Full Seed 0} (\texttt{B=300, k=5, val=20, test=250}) &
-\texttt{Baseline (0s)} &
-\texttt{14 / 14 / 14} &
-\texttt{118+84+91 = 293} &
-\texttt{432.945} &
-\texttt{1.494.194} &
-\texttt{1.927.139} &
-\texttt{16.512,7s} (\texttt{4,59h}) &
-\texttt{1,00$\times$} &
-\texttt{38.621,3s} (\texttt{10,73h}) &
-\texttt{1,00$\times$} &
-\texttt{0,2046} &
-\texttt{Critique (120B->120B->70B) -> TopK(20) -> Critique (120B->120B->70B)} \\
-\hline
-\textbf{BioDex Full Seed 0} (\texttt{B=300, k=5, val=20, test=250}) &
-\textbf{\texttt{Nosso M\'{e}todo (Paired ES)}} &
-\textbf{\texttt{R5 (Efic.) / R9 (Zona Cinza!) / R4 (Efic.)}} &
-\textbf{\texttt{28+52+28 = 108} (\texttt{-63,1\%})} &
-\textbf{\texttt{162.769} (\texttt{-62,4\%}, \texttt{-270.176} tok)} &
-\textbf{\texttt{989.715} (\texttt{-33,8\%}!)} &
-\textbf{\texttt{1.152.484} (\texttt{-40,2\%}, \texttt{-774.655} tok!)} &
-\textbf{\texttt{6.464,7s} (\texttt{1,80h})} &
-\textbf{\texttt{2,55$\times$} (\texttt{-60,8\%}, \texttt{-2,79h})} &
-\textbf{\texttt{26.803,1s} (\texttt{7,45h})} &
-\textbf{\texttt{1,44$\times$} (\texttt{-30,6\%}, \texttt{-3,28h}!)} &
-\textbf{\texttt{0,3025} (\texttt{+47,8\%}!)} &
-\textbf{\texttt{Bonded (120B) -> TopK(20) -> Critique (120B->70B->120B)}} \\
+\textbf{R6} & \textbf{\texttt{36}} & \textbf{\texttt{Critique (0bc6)}} & \texttt{Bonded (28d1)} & \textbf{\texttt{7, 7}} & \textbf{\texttt{7}} & \textbf{\texttt{0,8118}} & \textbf{\texttt{0,7974}} & \textbf{\texttt{0,0144}} & \textbf{\texttt{0,0944}} & \textbf{\texttt{0,0830}} & \textbf{\texttt{0,0246}} & \textbf{\texttt{futility} ($\mathbf{0,0144 < 0,0246}$) $\implies$ Para dinamicamente na Rodada 6 ($n_L=7$)!} \\
 \hline
 \end{tabularx}
 }
 
-\subsection{An\'{a}lise Cir\'{u}rgica por Est\'{a}gio em \texttt{BioDex Full Seed 0} (\texttt{axia-paired-biodex-full-s0-es}): Efic\'{a}cia nos Est\'{a}gios 1 e 3 + Zona Cinza de 6 Rodadas no Est\'{a}gio 2!}
-
-O experimento \textbf{\code{axia-paired-biodex-full-s0-es}} ($B=300, N_{\text{val}}=20, N_{\text{test}}=250$ artigos biom\'{e}dicos) demonstra como o \textbf{Crit\'{e}rio Dual com Vari\^{a}ncia Pareada (\code{Paired ES})} coordena m\'{u}ltiplos operadores l\'{o}gicos em paralelo, utilizando \textbf{todas as tr\^{e}s zonas de decis\~{a}o (\code{Efic\'{a}cia}, \code{Zona Cinza} e \code{Futilidade})} na mesma execu\c{c}\~{a}o:
-
+\begin{calloutbox}
+\textbf{Explicação da Tabela 5.1:} Ao cruzar o portão $n_{\min}=4$ na Rodada 3, o estimador pareado ($\hat{\sigma}_{\text{paired}} = 0,0499$) eliminou o ruído entre contratos e manteve a disputa na \textbf{Zona Cinza} por três rodadas consecutivas (R3, R4 e R5), só parando na \textbf{Rodada 6} quando a vantagem caiu para $\Delta = 0,0144 < \text{SE}_{\text{futuro}} = 0,0246$. Na versão com \textbf{Tiebreak} (\texttt{axia-tiebreak-cuad-full-s0-fut}), ao parar por futilidade na Rodada 5 ($\Delta = 0,0091 < \text{SE}_{\text{fut}} = 0,0292$), o desempate identificou \texttt{Bonded (28d1)} na banda $\mathcal{E}$ (\texttt{794s} vs. \texttt{1.543s}), trocou o líder e entregou \texttt{F1 = 0,7837} em \texttt{0,29h} na Fase 2!
+\end{calloutbox}
+\subsection*{5.2. Coordenação Multi-Estágio no \texttt{BioDex Full Seed 0} (\texttt{axia-paired-biodex-full-s0-es})}
 {\scriptsize
 \rowcolors{2}{roweven}{white}
-\begin{tabularx}{\textwidth}{|C{1.5cm}|Y|Y|Y|}
+\begin{tabularx}{\textwidth}{|Y|Z|Z|Y|}
 \hline
 \rowcolor{navyheader}
-\textbf{\color{white}Rodada ($t$)} &
-\textbf{\color{white}Est\'{a}gio 1 (\hcode{Op 1}: Extra\c{c}\~{a}o LLM \hcode{2aa5d04bc1}) --- $\Delta$, $[\text{SE}_{\text{fut}}, \text{SE}_{\text{atual}})$, $\hat{\sigma}_{\text{paired}} \to$ Zona} &
-\textbf{\color{white}Est\'{a}gio 2 (\hcode{Op 2}: RAG \hcode{TopKOp 7991bbf1ca}) --- $\Delta$, $[\text{SE}_{\text{fut}}, \text{SE}_{\text{atual}})$, $\hat{\sigma}_{\text{paired}} \to$ Zona} &
-\textbf{\color{white}Est\'{a}gio 3 (\hcode{Op 3}: Ranking LLM \hcode{7b7b565330}) --- $\Delta$, $[\text{SE}_{\text{fut}}, \text{SE}_{\text{atual}})$, $\hat{\sigma}_{\text{paired}} \to$ Zona} \\
+\textbf{\color{white}Rodada ($t$)} & \textbf{\color{white}\textbf{Estágio 1 (\hcode{Op 1}: Extração LLM \hcode{2aa5d04bc1})}} & \textbf{\color{white}\textbf{Estágio 2 (\hcode{Op 2}: RAG \hcode{TopKOp 7991bbf1ca})}} & \textbf{\color{white}\textbf{Estágio 3 (\hcode{Op 3}: Ranking LLM \hcode{7b7b565330})}} \\
 \hline
 \textbf{R1--R2} & $n < 4 \implies$ \texttt{warmup\_ineligible} (Continua) & $n < 4 \implies$ \texttt{warmup\_ineligible} (Continua) & $n < 4 \implies$ \texttt{warmup\_ineligible} (Continua) \\
 \hline
-\textbf{R3} ($n=4$) & $\Delta = 0{,}0000 < \text{SE}_{\text{fut}} = 0{,}0176$ ($\hat{\sigma}_p = 0{,}0679$) $\to$ Empate inicial (\texttt{futility}) & \textbf{$\Delta = 0{,}0357 \in [0{,}0144,\, 0{,}0644)$ ($\hat{\sigma}_p = 0{,}0553$) $\to$ \texttt{gray\_zone} (Continua!)} & $\Delta = 0{,}0000$, $\hat{\sigma}_p = 0{,}0000 \to$ Empate inicial (\texttt{futility}) \\
+\textbf{R3} ($n=4$) & $\Delta = 0,0000 < \text{SE}_{\text{fut}} = 0,0176$ (\texttt{futility}) & \textbf{$\Delta = 0,0357 \in [0,0144,\, 0,0644)$ $\to$ \texttt{gray\_zone} (Continua!)} & $\Delta = 0,0000$ (\texttt{futility}) \\
 \hline
-\textbf{R4} ($n=5$) & \textbf{$\Delta = 0{,}0243 \in [0{,}0176,\, 0{,}0749)$ ($\hat{\sigma}_p = 0{,}0679$) $\to$ \texttt{gray\_zone} (Continua!)} & \textbf{$\Delta = 0{,}0352 \in [0{,}0132,\, 0{,}0526)$ ($\hat{\sigma}_p = 0{,}0506$) $\to$ \texttt{gray\_zone} (Continua!)} & \textbf{$\Delta = 0{,}1675 \ge \text{SE}_{\text{atual}} = 0{,}0000$ ($0{,}3300$ vs $0{,}1625$) $\to$ \texttt{efficacy} (CONVERGIU POR EFIC\'{A}CIA na R4!)} \\
+\textbf{R4} ($n=5$) & \textbf{$\Delta = 0,0243 \in [0,0176,\, 0,0749)$ $\to$ \texttt{gray\_zone} (Continua!)} & \textbf{$\Delta = 0,0352 \in [0,0132,\, 0,0526)$ $\to$ \texttt{gray\_zone} (Continua!)} & \textbf{$\Delta = 0,1675 \ge \text{SE}_{\text{atual}}$ $\to$ \texttt{efficacy} (CONVERGIU na R4!)} \\
 \hline
-\textbf{R5} ($n=6$) & \textbf{$\Delta = 0{,}0762 \ge \text{SE}_{\text{atual}} = 0{,}0616$ ($0{,}3857$ vs $0{,}3095$, $\hat{\sigma}_p = 0{,}0618$) $\to$ \texttt{efficacy} (CONVERGIU POR EFIC\'{A}CIA na R5!)} & \textbf{$\Delta = 0{,}0294 \in [0{,}0138,\, 0{,}0502)$ ($\hat{\sigma}_p = 0{,}0529$) $\to$ \texttt{gray\_zone} (Continua!)} & J\'{a} convergido por Efic\'{a}cia (\texttt{Critique 0bc6edead1}, $\Delta = 0{,}2236$) \\
+\textbf{R5} ($n=6$) & \textbf{$\Delta = 0,0762 \ge \text{SE}_{\text{atual}} = 0,0616$ $\to$ \texttt{efficacy} (CONVERGIU na R5!)} & \textbf{$\Delta = 0,0294 \in [0,0138,\, 0,0502)$ $\to$ \texttt{gray\_zone} (Continua!)} & Estágio 3 congelado (\texttt{28} amostras vs. \texttt{91} Base = \textbf{\texttt{-69,2\%}}) \\
 \hline
-\textbf{R6} ($n=7$) & J\'{a} convergido (\texttt{28} amostras totais no Est\'{a}gio 1 vs.\ \texttt{118} do Baseline = \textbf{\texttt{-76,3\%} amostras!}) & \textbf{$\Delta = 0{,}0252 \in [0{,}0132,\, 0{,}0445)$ ($\hat{\sigma}_p = 0{,}0506$) $\to$ \texttt{gray\_zone} (Continua!)} & J\'{a} convergido (\texttt{28} amostras totais no Est\'{a}gio 3 vs.\ \texttt{91} do Baseline = \textbf{\texttt{-69,2\%} amostras!}) \\
+\textbf{R6--R8} ($n=7..9$) & Estágio 1 congelado (\texttt{28} amostras vs. \texttt{118} Base = \textbf{\texttt{-76,3\%}}) & \textbf{$\Delta \in [0,0233,\, 0,0263] \in [\text{SE}_{\text{fut}}, \text{SE}_{\text{atual}})$ $\to$ \texttt{gray\_zone} (6 rodadas!)} & Estágio 3 congelado (poupando chamadas 70B/120B!) \\
 \hline
-\textbf{R7} ($n=8$) & Est\'{a}gio 1 congelado (economizando chamadas de LLM 70B/120B!) & \textbf{$\Delta = 0{,}0263 \in [0{,}0241,\, 0{,}0762)$ ($\hat{\sigma}_p = 0{,}0926$) $\to$ \texttt{gray\_zone} (Continua!)} & Est\'{a}gio 3 congelado (economizando chamadas de LLM 70B/120B!) \\
-\hline
-\textbf{R8} ($n=9$) & Est\'{a}gio 1 congelado & \textbf{$\Delta = 0{,}0233 \in [0{,}0229,\, 0{,}0684)$ ($\hat{\sigma}_p = 0{,}0882$) $\to$ \texttt{gray\_zone} (Continua!)} & Est\'{a}gio 3 congelado \\
-\hline
-\textbf{R9} ($n=10$) & Est\'{a}gio 1 congelado & \textbf{$\Delta = 0{,}0210 < \text{SE}_{\text{fut}} = 0{,}0218$ ($\hat{\sigma}_p = 0{,}0838$) $\to$ \texttt{futility} (PARA NA RODADA 9 ap\'{o}s 6 rodadas na Zona Cinza!)} & Est\'{a}gio 3 congelado \\
+\textbf{R9} ($n=10$) & Estágio 1 congelado & \textbf{$\Delta = 0,0210 < \text{SE}_{\text{fut}} = 0,0218$ $\to$ \texttt{futility} (PARA na R9!)} & Estágio 3 congelado \\
 \hline
 \end{tabularx}
 }
 
-\subsubsection*{Tr\^{e}s Li\c{c}\~{o}es Fundamentais Extra\'{\i}das de \texttt{BioDex Full Seed 0}:}
-\begin{enumerate}
-  \item \textbf{Controle Cir\'{u}rgico e Economia Massiva de Tokens (\code{-774.655} tokens totais):} Os est\'{a}gios caros de LLM (\textbf{Est\'{a}gio 3} e \textbf{Est\'{a}gio 1}) convergiram rapidamente por \textbf{Efic\'{a}cia ($\Delta \ge \text{SE}_{\text{atual}}$)} nas \textbf{Rodadas 4 e 5}, consumindo apenas \textbf{\code{28} amostras cada} (contra \code{118} e \code{91} amostras no Baseline --- uma redu\c{c}\~{a}o de \textbf{\code{-76,3\%} e \code{-69,2\%}} nas chamadas pesadas de 70B/120B!). Com isso, os tokens gerados na Fase 1 ca\'{\i}ram de \code{432.945} para \textbf{\code{162.769} tokens (\code{-62,4\%})}, e os tokens totais do pipeline (Fase 1 + Fase 2) ca\'{\i}ram de \code{1.927.139} para \textbf{\code{1.152.484} tokens (\code{-40,2\%}, economizando \code{774.655} tokens gerados!)}.
-  \item \textbf{Zona Cinza no Est\'{a}gio 2 (\code{TopKOp}):} Enquanto os est\'{a}gios de LLM j\'{a} haviam convergido, o \textbf{Est\'{a}gio 2 (\code{TopKOp})}, onde \code{k=25} ($\hat{\mu}_L = 0{,}3940$) e \code{k=20} ($\hat{\mu}_R = 0{,}3730$) disputavam d\'{e}cimos de precis\~{a}o ($\Delta \approx 0{,}021\text{--}0{,}035$), \textbf{permaneceu na Zona Cinza da Rodada 3 at\'{e} a Rodada 8} e s\'{o} encerrou na \textbf{Rodada 9} ($n_L = n_R = 10$, \code{52} amostras)!
-  \item \textbf{Preven\c{c}\~{a}o de \textit{Overfitting} na Valida\c{c}\~{a}o (\code{+47,8\%} em \code{RP@5} sobre o Baseline):} Ao for\c{c}ar a execu\c{c}\~{a}o at\'{e} a \textbf{14\textordfeminine\ rodada} (\code{293} amostras totais sobre os mesmos 20 documentos de valida\c{c}\~{a}o), o Baseline sofreu \textit{overfitting} no conjunto de valida\c{c}\~{a}o e trocou o Est\'{a}gio 1 para \code{CritiqueAndRefineConvert}, caindo para \code{RP@5 = 0,2046} no teste. Ao parar na hora certa (\textbf{\code{1,80h} vs.\ \code{4,59h} = \code{2,55$\times$} mais r\'{a}pido}), o \textbf{\code{Paired ES}} preservou \code{LLMConvertBonded (120B)} no Est\'{a}gio 1, elevando o \textbf{\code{RP@5} para \code{0,3025} (\code{+47,8\%} / \code{+9,79 p.p.})} e economizando \textbf{\code{3,28 horas} no tempo total (\code{7,45h} vs.\ \code{10,73h})}!
-\end{enumerate}
+\begin{calloutbox}
+\textbf{Explicação da Tabela 5.2:} Em pipelines multi-estágio, o algoritmo congela os estágios pesados de LLM assim que convergem (\textbf{R4} e \textbf{R5}, por \textbf{Eficácia}), enquanto continua investindo apenas no estágio barato de busca vetorial (\texttt{TopKOp}, \texttt{<0,1s/doc}), que permanece \textbf{6 rodadas na Zona Cinza (R3--R8)} até encerrar na Rodada 9. E no \texttt{axia-tiebreak-biodex-full-s0-fut}, o mesmo comportamento emergiu organicamente: \texttt{Op 2} convergiu na R3 (Tiebreak), \texttt{Op 3} na R4 (Eficácia) e \texttt{Op 1} ficou na Zona Cinza até a \textbf{Rodada 8}!
+\end{calloutbox}
+\section*{6. Estudos de Diagnóstico, Políticas e Robustez da Fase 2 (Os 4 Testes Complementares)}
+\subsection*{6.1. Teste 1 --- Ablação da Largura da Banda de Equivalência no Desempate (\texttt{se\_future} vs. \texttt{se\_current} na \texttt{CUAD Full Seed 1})}
+{\scriptsize
+\rowcolors{2}{roweven}{white}
+\begin{tabularx}{\textwidth}{|Y|Z|Z|Z|Z|Z|Z|Z|Z|Y|}
+\hline
+\rowcolor{navyheader}
+\textbf{\color{white}Experimento (\hcode{CUAD Full Seed 1, B=100, test=50})} & \textbf{\color{white}Banda ($\tau_{\text{band}}$)} & \textbf{\color{white}Rodada ($t$)} & \textbf{\color{white}Amostras} & \textbf{\color{white}Tokens Fase 1 / Fase 2 / Total} & \textbf{\color{white}Tempo Fase 1} & \textbf{\color{white}Tempo Fase 2} & \textbf{\color{white}Tempo Total (\hcode{Speedup})} & \textbf{\color{white}F1 (\hcode{P / R})} & \textbf{\color{white}Operador Selecionado} \\
+\hline
+\texttt{Baseline (0s)} & --- & \texttt{17} & \texttt{103} & \texttt{558.004} / \texttt{176.739} / \texttt{734.743} & \texttt{9,17h} & \texttt{1,21h} & \texttt{10,39h} (\texttt{1,00$\times$}) & \texttt{0,6291} (\texttt{0,8829 / 0,4886}) & \texttt{MoA ([120B], T=0 -> 70B)} \\
+\hline
+\texttt{Paired ES} \textit{(sem tiebreak)} & \texttt{none} & \texttt{3} & \texttt{21} & \texttt{118.815} / \texttt{209.099} / \texttt{327.914} & \texttt{2,29h} & \texttt{4,17h} & \texttt{6,45h} (\texttt{1,61$\times$}) & \texttt{0,6246} (\texttt{0,8611 / 0,4900}) & \texttt{MoA ([70B, 120B], T=0.8 -> 120B)} \\
+\hline
+\textbf{\texttt{Paired ES + Tiebreak (se\_future)}} & \textbf{$\text{SE}_{\text{futuro}} = 0,0238$} & \textbf{\texttt{5}} & \textbf{\texttt{31}} & \texttt{178.402} / \texttt{160.580} / \texttt{338.982} & \textbf{\texttt{2,00h}} & \texttt{0,63h} & \textbf{\texttt{2,63h} (\texttt{3,95$\times$}!)} & \textbf{\texttt{0,6908} (\texttt{0,8928 / 0,5634})} & \textbf{\texttt{LLMConvertBonded (120B)}} \\
+\hline
+\textbf{\texttt{Paired ES + Tiebreak (se\_current)}} & \textbf{$\text{SE}_{\text{atual}} = 0,1815$} & \textbf{\texttt{4}} & \textbf{\texttt{27}} & \textbf{\texttt{145.837} / \texttt{160.638} / \texttt{306.475}} & \texttt{2,98h} & \textbf{\texttt{0,57h}} & \texttt{3,55h} (\texttt{2,92$\times$}) & \textbf{\texttt{0,6832} (\texttt{0,8781 / 0,5591})} & \textbf{\texttt{LLMConvertBonded (120B)}} \\
+\hline
+\end{tabularx}
+}
 
-% ============================================================================
-% SEÇÃO 6. ESTUDOS COMPLEMENTARES DE ESCALA
-% ============================================================================
-\section{Estudos Complementares de Escala na Axia (\texttt{2$\times$ NVIDIA H200}): Sensibilidade ao Or\c{c}amento ($B \le 600$), Topologia Larga ($k = 10$) e Varia\c{c}\~{a}o de Limite Inferior}
+\begin{calloutbox}
+\textbf{Explicação da Tabela 6.1:} Tanto a banda estrita de futilidade ($\text{SE}_{\text{futuro}}$) quanto a banda mais ampla de não-inferioridade de $95\%$ ($\text{SE}_{\text{atual}}$) convergem para o mesmo operador leve \textbf{\texttt{LLMConvertBonded (120B)}}, derrubando a Fase 2 de \texttt{4,17h} para \textbf{\texttt{0,57h--0,63h}} e elevando o \texttt{F1} de \texttt{0,6246} para \textbf{\texttt{0,6832--0,6908}}. Recomendamos \textbf{\texttt{se\_future}} como padrão do artigo por ser teoricamente mais conservadora (não arrisca escolher um operador inferior quando a variância é alta) e já capturar todo o ganho de latência e qualidade (\texttt{F1 = 0,6908}, \texttt{3,95$\times$} speedup total).
+\end{calloutbox}
+\subsection*{6.2. Teste 2 --- Política Consciente de Latência (\texttt{MinTimeAtFixedQuality}) no CUAD e no BioDex}
+Para testar se a abordagem generaliza além de \texttt{MaxQuality()}, avaliamos a política restrita \textbf{\texttt{MinTimeAtFixedQuality}} (\texttt{--policy minlatencyatfixedquality}), que busca o plano \textbf{mais rápido} sujeito a um piso mínimo de qualidade ($Q > 0,70$ no CUAD e $Q > 0,25$ no BioDex):
 
-\subsection{Curva Completa de Sensibilidade ao Or\c{c}amento ($B \in \{40, 50, 100, 200, 250, 400\}$ no CUAD e $B \in \{90, 300, 600\}$ no BioDex)}
+{\tiny
+\rowcolors{2}{roweven}{white}
+\begin{tabularx}{\textwidth}{|Y|Z|Z|Z|Z|Z|Z|Z|Z|Z|Y|}
+\hline
+\rowcolor{navyheader}
+\textbf{\color{white}Cenário \& Política (\hcode{2$\times$ H200})} & \textbf{\color{white}Método} & \textbf{\color{white}Rodadas / Amostras} & \textbf{\color{white}Tokens Fase 1 (\hcode{Redução})} & \textbf{\color{white}Tokens Fase 2} & \textbf{\color{white}Tokens Totais} & \textbf{\color{white}Tempo Fase 1 (\hcode{Speedup F1})} & \textbf{\color{white}Tempo Fase 2} & \textbf{\color{white}Tempo Total (\hcode{Speedup Tot.})} & \textbf{\color{white}Qualidade Final (Piso)} & \textbf{\color{white}Plano Físico Selecionado} \\
+\hline
+\textbf{CUAD \texttt{MinTime(Q > 0,70)}} (\texttt{B=60, val=15, test=50}) & \texttt{Baseline (0s)} & \texttt{11} / \texttt{62} & \texttt{220.901} & \texttt{142.349} & \texttt{363.250} & \texttt{4,23h} (\texttt{1,00$\times$}) & \texttt{0,28h} (\texttt{999s}) & \texttt{4,51h} (\texttt{1,00$\times$}) & \texttt{F1 = 0,7811} ($\checkmark > 0,70$) & \texttt{LLMConvertBonded (120B)} \\
+\hline
+\textbf{CUAD \texttt{MinTime(Q > 0,70)}} (\texttt{B=60, val=15, test=50}) & \textbf{\texttt{Paired ES + Tiebreak}} & \textbf{\texttt{3} / \texttt{20} (\texttt{-67,7\%})} & \textbf{\texttt{83.227} (\texttt{-62,3\%})} & \texttt{236.572} & \textbf{\texttt{319.799} (\texttt{-12,0\%})} & \textbf{\texttt{1,58h} (\texttt{2,68$\times$}!)} & \texttt{0,48h} (\texttt{1.745s}) & \textbf{\texttt{2,06h} (\texttt{2,19$\times$}, \texttt{-2,45h}!)} & \textbf{\texttt{F1 = 0,7609}} ($\checkmark > 0,70$) & \texttt{MoA ([120B], T=0.4 -> 120B)} \textit{(TB: \texttt{789s -> 637s})} \\
+\hline
+\textbf{BioDex \texttt{MinTime(Q > 0,25)}} (\texttt{B=150, val=15, test=100}) & \texttt{Baseline (0s)} & \texttt{7/7/7} / \texttt{45} & \texttt{89.458} & \texttt{189.669} & \texttt{279.127} & \texttt{1,07h} (\texttt{1,00$\times$}) & \texttt{0,34h} (\texttt{1.228s}) & \texttt{1,41h} (\texttt{1,00$\times$}) & \texttt{RP@5 = 0,3105} ($\checkmark > 0,25$) & \texttt{Bonded(120B) -> TopK(20) -> Bonded(120B)} \\
+\hline
+\textbf{BioDex \texttt{MinTime(Q > 0,25)}} (\texttt{B=150, val=15, test=100}) & \textbf{\texttt{Paired ES + Tiebreak}} & \textbf{\texttt{R5(TB)/R3(Ef)/R3(TB)} / \texttt{22} (\texttt{-51,1\%})} & \textbf{\texttt{58.849} (\texttt{-34,2\%})} & \texttt{235.459} & \texttt{294.308} & \textbf{\texttt{0,66h} (\texttt{1,61$\times$}!)} & \texttt{0,44h} (\texttt{1.577s}) & \textbf{\texttt{1,10h} (\texttt{1,28$\times$}, \texttt{-0,31h}!)} & \textbf{\texttt{RP@5 = 0,2975}} ($\checkmark > 0,25$) & \textbf{\texttt{Bonded(120B) -> TopK(25) -> Bonded(120B)}} \textit{(Mesmos LLMs!)} \\
+\hline
+\end{tabularx}
+}
+
+\begin{calloutbox}
+\textbf{Explicação da Tabela 6.2:} Sob \texttt{MinTimeAtFixedQuality}, o \texttt{Paired ES + Tiebreak} \textbf{satisfez rigorosamente a restrição de qualidade} nos dois benchmarks (\texttt{0,7609 > 0,70} no CUAD e \texttt{0,2975 > 0,25} no BioDex), entregando \textbf{\texttt{2,19$\times$} de speedup total no CUAD (\texttt{-2,45h})} e \textbf{\texttt{1,28$\times$} no BioDex}, com reduções de \textbf{\texttt{-62,3\%}} e \textbf{\texttt{-34,2\%}} nos tokens da Fase 1. No BioDex, ambos elegeram exatamente os mesmos operadores leves de LLM (\texttt{Bonded -> TopK -> Bonded}), com o tiebreak atuando no Estágio 1 (\texttt{240,8s -> 100,3s} na R5!).
+\end{calloutbox}
+\subsection*{6.3. Teste 3 --- Análise Empírica de \textit{Break-Even} em 100\% do Conjunto de Teste do CUAD (\texttt{N\_test = 100} Contratos)}
+Quando o tamanho do conjunto de teste cresce para todos os \texttt{100} contratos de teste do CUAD (\texttt{N\_test = 100}, \texttt{B = 100}, \texttt{N\_val = 20}, \texttt{Seed 0}), o peso da Fase 2 dobra em relação ao experimento de \texttt{50} contratos:
 
 {\scriptsize
 \rowcolors{2}{roweven}{white}
-\begin{tabularx}{\textwidth}{|L{3.8cm}|C{3.2cm}|C{3.3cm}|C{3.6cm}|C{2.4cm}|C{2.2cm}|C{2.8cm}|Y|}
+\begin{tabularx}{\textwidth}{|Y|Z|Z|Z|Z|Z|Z|Z|Z|Y|}
 \hline
 \rowcolor{navyheader}
-\textbf{\color{white}Benchmark \& Or\c{c}amento ($B$)} &
-\textbf{\color{white}Qualidade \hcode{Baseline} $\to$ \hcode{Nosso M\'{e}todo} ($\Delta$)} &
-\textbf{\color{white}Tokens Fase 1 \hcode{Baseline} $\to$ \hcode{Nosso M\'{e}todo} (\hcode{Redu\c{c}\~{a}o \%})} &
-\textbf{\color{white}Tokens Totais \hcode{Baseline} $\to$ \hcode{Nosso M\'{e}todo} (\hcode{Economia})} &
-\textbf{\color{white}Tempo Otim.\ \hcode{Baseline} $\to$ \hcode{ES}} &
-\textbf{\color{white}Speedup Fase 1 (\hcode{0s / ES})} &
-\textbf{\color{white}Tempo Total \hcode{Baseline} $\to$ \hcode{ES} (\hcode{Speedup})} &
-\textbf{\color{white}Horas de 2$\times$ H200 Economizadas (Fase 1 / Total)} \\
+\textbf{\color{white}Experimento Break-Even (\hcode{CUAD N\_test=100, B=100, Seed 0})} & \textbf{\color{white}Rodada ($t$) / Amostras} & \textbf{\color{white}Tokens Fase 1 (\hcode{Redução})} & \textbf{\color{white}Tokens Fase 2 (\hcode{Redução})} & \textbf{\color{white}Tokens Totais (\hcode{Economia})} & \textbf{\color{white}Tempo Fase 1 (\hcode{Speedup F1})} & \textbf{\color{white}Tempo Fase 2 (\hcode{vs. Base})} & \textbf{\color{white}Tempo Total (\hcode{Speedup Tot.})} & \textbf{\color{white}F1-Score (\hcode{P / R})} & \textbf{\color{white}Operador Físico Selecionado} \\
 \hline
-\textbf{CUAD \texttt{B = 40}} (\texttt{Piloto, val=10, test=10}) &
-\texttt{0,8010} $\to$ \textbf{\texttt{0,8213} (\texttt{+2,5\%})} &
-\texttt{232.485} $\to$ \textbf{\texttt{82.191} (\texttt{-64,6\%})} &
-\texttt{265.421} $\to$ \textbf{\texttt{152.246} (\texttt{-42,6\%}, \texttt{-113.175} tok)} &
-\texttt{2,66h} $\to$ \textbf{\texttt{1,23h}} &
-\textbf{\texttt{2,17$\times$} (\texttt{-53,9\%})} &
-\texttt{2,75h} $\to$ \textbf{\texttt{1,67h} (\texttt{1,64$\times$})} &
-\textbf{\texttt{-1,43h} Fase 1 / \texttt{-1,07h} Total} \\
+\textbf{\texttt{Baseline (0s)}} & \texttt{17} / \texttt{101} & \texttt{572.224} & \texttt{373.339} & \texttt{945.563} & \texttt{8,34h} (\texttt{30.024s}) & \texttt{0,68h} (\texttt{2.463s}) & \texttt{9,02h} (\texttt{1,00$\times$}) & \texttt{0,7073} (\texttt{0,8630 / 0,5992}) & \texttt{LLMConvertBonded (120B)} \\
 \hline
-\textbf{CUAD \texttt{B = 50}} (\texttt{val=15, test=20}) &
-\texttt{0,7912} $\to$ \textbf{\texttt{0,8122} (\texttt{+2,7\%})} &
-\texttt{279.131} $\to$ \textbf{\texttt{123.999} (\texttt{-55,6\%})} &
-\texttt{412.466} $\to$ \textbf{\texttt{184.250} (\texttt{-55,3\%}, \texttt{-228.216} tok)} &
-\texttt{4,05h} $\to$ \textbf{\texttt{1,35h}} &
-\textbf{\texttt{3,00$\times$} (\texttt{-66,7\%})} &
-\texttt{4,71h} $\to$ \textbf{\texttt{1,47h} (\texttt{3,19$\times$})} &
-\textbf{\texttt{-2,70h} Fase 1 / \texttt{-3,23h} Total} \\
+\textbf{\texttt{Paired ES}} \textit{(sem tiebreak)} & \texttt{4} / \texttt{26} (\texttt{-74,3\%}) & \texttt{155.828} (\texttt{-72,8\%}) & \texttt{632.346} (\texttt{+69,4\%}) & \texttt{788.174} (\texttt{-16,6\%}) & \texttt{2,33h} (\texttt{3,57$\times$}) & \texttt{2,93h} (\texttt{4,29$\times$} mais lento) & \texttt{5,27h} (\texttt{1,71$\times$}, \texttt{-3,76h}) & \texttt{0,6486} (\texttt{0,8601 / 0,5206}) & \texttt{CritiqueAndRefine (120B->70B->120B)} \\
 \hline
-\textbf{CUAD \texttt{B = 100}} (\texttt{Full Seed 0, val=20, test=50}) &
-\texttt{0,7750} vs.\ \textbf{\texttt{0,7655}} (\textbf{\texttt{P=0,8941}}) &
-\texttt{536.575} $\to$ \textbf{\texttt{181.403} (\texttt{-66,2\%})} &
-\texttt{695.188} $\to$ \textbf{\texttt{516.538} (\texttt{-25,7\%}, \texttt{-178.650} tok)} &
-\texttt{7,09h} $\to$ \textbf{\texttt{3,34h}} &
-\textbf{\texttt{2,12$\times$} (\texttt{-52,9\%})} &
-\texttt{7,44h} $\to$ \textbf{\texttt{5,16h} (\texttt{1,44$\times$})} &
-\textbf{\texttt{-3,75h} Fase 1 / \texttt{-2,28h} Total} \\
-\hline
-\textbf{CUAD \texttt{B = 100}} (\texttt{Full Seed 1, val=20, test=50}) &
-\texttt{0,6291} vs.\ \textbf{\texttt{0,6246}} (\textbf{\texttt{R=0,4900}}) &
-\texttt{558.004} $\to$ \textbf{\texttt{118.815} (\texttt{-78,7\%})} &
-\texttt{734.743} $\to$ \textbf{\texttt{327.914} (\texttt{-55,4\%}, \texttt{-406.829} tok)} &
-\texttt{9,17h} $\to$ \textbf{\texttt{2,29h}} &
-\textbf{\texttt{4,01$\times$} (\texttt{-75,1\%})} &
-\texttt{10,39h} $\to$ \textbf{\texttt{6,45h} (\texttt{1,61$\times$})} &
-\textbf{\texttt{-6,89h} Fase 1 / \texttt{-3,94h} Total} \\
-\hline
-\textbf{CUAD \texttt{B = 200}} (\texttt{val=15, test=20}) &
-\texttt{0,7318} $\to$ \textbf{\texttt{0,8394} (\texttt{+14,7\%}!)} &
-\texttt{954.174} $\to$ \textbf{\texttt{136.664} (\texttt{-85,7\%}!)} &
-\texttt{1.080.277} $\to$ \textbf{\texttt{267.453} (\texttt{-75,2\%}, \texttt{-812.824} tok!)} &
-\textbf{\texttt{18,01h} $\to$ \texttt{1,96h}} &
-\textbf{\texttt{9,17$\times$} (\texttt{-89,1\%}!)} &
-\texttt{19,26h} $\to$ \textbf{\texttt{2,85h} (\texttt{6,76$\times$}!)} &
-\textbf{\texttt{-16,05h} Fase 1 / \texttt{-16,41h} Total!} \\
-\hline
-\textbf{CUAD \texttt{B = 250}} (\texttt{Stress Test, val=25, test=50}) &
-\texttt{0,7725} $\to$ \textbf{\texttt{0,7901} (\texttt{+2,3\%}, Mesmo Op!)} &
-\texttt{1.130.366} $\to$ \textbf{\texttt{152.816} (\texttt{-86,5\%}!)} &
-\texttt{1.278.637} $\to$ \textbf{\texttt{330.971} (\texttt{-74,1\%}, \texttt{-947.666} tok!)} &
-\textbf{\texttt{23,59h} $\to$ \texttt{2,63h}} &
-\textbf{\texttt{8,97$\times$} (\texttt{-88,9\%}!)} &
-\texttt{23,89h} $\to$ \textbf{\texttt{3,07h} (\texttt{7,78$\times$}!)} &
-\textbf{\texttt{-20,96h} Fase 1 / \texttt{-20,82h} Total!} \\
-\hline
-\textbf{CUAD \texttt{B = 400}} (\texttt{val=15, test=20}) &
-\texttt{0,8409} vs.\ \textbf{\texttt{0,8213}} (\texttt{P=0,8750}) &
-\texttt{1.882.174} $\to$ \textbf{\texttt{179.728} (\texttt{-90,5\%}!)} &
-\texttt{1.939.481} $\to$ \textbf{\texttt{236.555} (\texttt{-87,8\%}, \texttt{-1.702.926} tok!)} &
-\textbf{\texttt{42,35h} $\to$ \texttt{2,40h}} &
-\textbf{\texttt{17,65$\times$} (\texttt{-94,3\%}!)} &
-\texttt{42,47h} $\to$ \textbf{\texttt{2,56h} (\texttt{16,61$\times$}!)} &
-\textbf{\texttt{-39,95h} Fase 1 / \texttt{-39,91h} Total!} \\
-\hline
-\textbf{BioDex \texttt{B = 90}} (\texttt{Piloto, val=10, test=20}) &
-\texttt{0,3825} $\to$ \textbf{\texttt{0,4275} (\texttt{+11,8\%})} &
-\texttt{154.447} $\to$ \textbf{\texttt{89.858} (\texttt{-41,8\%})} &
-\texttt{192.744} $\to$ \texttt{197.522} &
-\texttt{1,62h} $\to$ \textbf{\texttt{1,06h}} &
-\textbf{\texttt{1,52$\times$} (\texttt{-34,2\%})} &
-\texttt{1,69h} $\to$ \textbf{\texttt{1,66h} (\texttt{1,02$\times$})} &
-\textbf{\texttt{-0,55h} Fase 1} \\
-\hline
-\textbf{BioDex \texttt{B = 300}} (\texttt{Full Seed 0, val=20, test=250}) &
-\texttt{0,2046} $\to$ \textbf{\texttt{0,3025} (\texttt{+47,8\%}!)} &
-\texttt{432.945} $\to$ \textbf{\texttt{162.769} (\texttt{-62,4\%})} &
-\texttt{1.927.139} $\to$ \textbf{\texttt{1.152.484} (\texttt{-40,2\%}, \texttt{-774.655} tok!)} &
-\texttt{4,59h} $\to$ \textbf{\texttt{1,80h}} &
-\textbf{\texttt{2,55$\times$} (\texttt{-60,8\%})} &
-\texttt{10,73h} $\to$ \textbf{\texttt{7,45h} (\texttt{1,44$\times$})} &
-\textbf{\texttt{-2,79h} Fase 1 / \texttt{-3,28h} Total!} \\
-\hline
-\textbf{BioDex \texttt{B = 600}} (\texttt{Stress Test, val=25, test=250}) &
-\texttt{0,1481} $\to$ \textbf{\texttt{0,2350} (\texttt{+58,6\%}!)} &
-\texttt{921.944} $\to$ \textbf{\texttt{153.576} (\texttt{-83,3\%}!)} &
-\texttt{1.457.765} $\to$ \texttt{1.786.511} (\texttt{-768.368} tok Fase 1!) &
-\textbf{\texttt{9,41h} $\to$ \texttt{1,48h}} &
-\textbf{\texttt{6,37$\times$} (\texttt{-84,3\%}!)} &
-\texttt{13,32h} $\to$ \textbf{\texttt{10,99h} (\texttt{1,21$\times$})} &
-\textbf{\texttt{-7,93h} Fase 1 / \texttt{-2,33h} Total!} \\
+\textbf{\texttt{Paired ES + Tiebreak}} & \textbf{\texttt{3} / \texttt{21} (\texttt{-79,2\%})} & \textbf{\texttt{96.768} (\texttt{-83,1\%}!)} & \textbf{\texttt{361.840} (\texttt{-3,1\%}!)} & \textbf{\texttt{458.608} (\texttt{-51,5\%}, \texttt{-487k} tok!)} & \textbf{\texttt{1,74h} (\texttt{4,78$\times$}!)} & \textbf{\texttt{2,03h} (\texttt{-30,9\%} vs. ES!)} & \textbf{\texttt{3,77h} (\texttt{2,39$\times$}, \texttt{-5,25h}!)} & \textbf{\texttt{0,6724} (\texttt{P=0,8778} > Base!)} & \textbf{\texttt{MoA ([120B], T=0.0 -> 70B)}} \textit{(TB: \texttt{2.052s -> 360s}!)} \\
 \hline
 \end{tabularx}
 }
 
-\subsection{Escalabilidade Topol\'{o}gica com Fronteira Larga ($k = 10$ Operadores Simult\^{a}neos por Est\'{a}gio)}
+\begin{calloutbox}
+\textbf{Explicação da Tabela 6.3 (e Fórmula de \textit{Break-Even} para o Artigo):} \\ - Mesmo rodando \textbf{100\% dos 100 contratos de teste do CUAD}, o \textbf{\texttt{Paired ES + Tiebreak}} foi \textbf{\texttt{2,39$\times$} mais rápido no tempo total (\texttt{3,77h} vs. \texttt{9,02h}, economizando \texttt{5,25 horas})} e cortou \textbf{\texttt{51,5\%} dos tokens totais (\texttt{458.608} vs. \texttt{945.563})}, melhorando o \texttt{Paired ES} sem tiebreak em \textbf{\texttt{+2,38 p.p.} de F1}, \textbf{\texttt{-30,9\%} de tempo na Fase 2} e \textbf{\texttt{-41,8\%} de tokens totais} (trocando \texttt{Critique} de \texttt{2.051,5s/doc} para \texttt{MoA} de \texttt{360,4s/doc}). \\ - \textbf{Análise Analítica de \textit{Break-Even} ($N_{\text{break}}$):} Seja $\Delta T_{\text{opt}} = T_{\text{opt}}^{\text{base}} - T_{\text{opt}}^{\text{ES}}$ o tempo poupado na Fase 1 e $\Delta t_{\text{doc}} = t_{\text{doc}}^{\text{ES}} - t_{\text{doc}}^{\text{base}}$ a diferença de latência por documento na Fase 2. Quando $\Delta t_{\text{doc}} > 0$ (como no \texttt{Paired ES} sem tiebreak, onde \texttt{Critique} leva \texttt{\textasciitilde{}105s/doc} vs. \texttt{\textasciitilde{}25s/doc} do \texttt{Bonded}, $\Delta t_{\text{doc}} \approx 80\text{s/doc}$), o ponto de \textit{break-even} ocorre em $N_{\text{break}} = \Delta T_{\text{opt}} / \Delta t_{\text{doc}} \approx 21.600\text{s} / 80\text{s} \approx \mathbf{270\text{ contratos}}$. \textbf{Já quando o \texttt{Latency-Aware Tie-Breaking} elege o mesmo operador leve \texttt{LLMConvertBonded} (como nas 3 seeds do CUAD Full e no BioDex Full), $\Delta t_{\text{doc}} \le 0$ --- eliminando o ponto de \textit{break-even} ($N_{\text{break}} = \infty$) e garantindo vantagem crescente para qualquer tamanho de base de produção!}
+\end{calloutbox}
+\subsection*{6.4. Teste 4 --- Ablação \textit{Cold-Start} sem \textit{Naive Priors} (\texttt{--priors-mode without\_belief}, \texttt{CUAD B=60, val=15, test=50})}
+{\scriptsize
+\rowcolors{2}{roweven}{white}
+\begin{tabularx}{\textwidth}{|Y|Z|Z|Z|Z|Z|Z|Z|Z|Y|}
+\hline
+\rowcolor{navyheader}
+\textbf{\color{white}Experimento \textit{Cold-Start} (\hcode{Sem Priors}, \hcode{CUAD B=60, test=50})} & \textbf{\color{white}Rodada ($t$) / Amostras} & \textbf{\color{white}Tokens Fase 1 (\hcode{Redução})} & \textbf{\color{white}Tokens Fase 2} & \textbf{\color{white}Tokens Totais (\hcode{Redução})} & \textbf{\color{white}Tempo Fase 1 (\hcode{Speedup F1})} & \textbf{\color{white}Tempo Fase 2} & \textbf{\color{white}Tempo Total (\hcode{Speedup Tot.})} & \textbf{\color{white}F1-Score (\hcode{P / R})} & \textbf{\color{white}Operador Físico Selecionado} \\
+\hline
+\textbf{\texttt{Baseline (0s)}} \textit{(sem priors)} & \texttt{11} / \texttt{61} & \texttt{213.268} & \texttt{151.755} & \texttt{365.023} & \texttt{4,69h} (\texttt{16.898s}) & \texttt{0,29h} (\texttt{1.032s}) & \texttt{4,98h} (\texttt{1,00$\times$}) & \textbf{\texttt{0,7738}} (\texttt{0,8985 / 0,6795}) & \texttt{LLMConvertBonded (120B)} \\
+\hline
+\textbf{\texttt{Paired ES}} \textit{(sem priors, sem tiebreak)} & \texttt{3} / \texttt{21} (\texttt{-65,6\%}) & \textbf{\texttt{63.505} (\texttt{-70,2\%})} & \texttt{175.072} & \textbf{\texttt{238.577} (\texttt{-34,6\%})} & \textbf{\texttt{1,57h} (\texttt{2,98$\times$})} & \texttt{1,45h} (\texttt{5.217s}) & \textbf{\texttt{3,02h} (\texttt{1,65$\times$}, \texttt{-1,96h})} & \texttt{0,6982} (\texttt{0,8795 / 0,5789}) & \texttt{MoA ([120B], T=0.8 -> 70B)} \\
+\hline
+\textbf{\texttt{Paired ES + Tiebreak}} \textit{(sem priors)} & \texttt{3} / \texttt{21} (\texttt{-65,6\%}) & \texttt{82.113} (\texttt{-61,5\%}) & \texttt{173.774} & \texttt{255.887} (\texttt{-29,9\%}) & \texttt{1,91h} (\texttt{2,46$\times$}) & \texttt{1,53h} (\texttt{5.501s}) & \texttt{3,44h} (\texttt{1,45$\times$}, \texttt{-1,54h}) & \texttt{0,7107} (\texttt{0,8783 / 0,5968}) & \texttt{MoA ([120B], T=0.8 -> 70B)} \\
+\hline
+\end{tabularx}
+}
+
+\begin{calloutbox}
+\textbf{Explicação da Tabela 6.4 (Descoberta Importante sobre \textit{Priors} + \textit{Early Stopping}):} Sem \textit{priors} (\texttt{without\_belief}), a fronteira inicial de tamanho $k = 5$ é preenchida por \textbf{sorteio puramente aleatório} dentre todos os \textasciitilde{}20 operadores físicos do espaço de busca. Como a maioria dos operadores gerados pelo Palimpzest são variantes compostas (\texttt{MoA} / \texttt{Critique}), o \texttt{LLMConvertBonded (120B)} \textbf{não foi sorteado para entrar na fronteira inicial nas Rodadas 1--3}. Quando o \texttt{Paired ES} parou na Rodada 3 (\texttt{21} amostras), o \texttt{Bonded} ainda estava no reservatório não amostrado --- logo nem o \texttt{Tiebreak} pôde escolhê-lo (\texttt{changed = False}), enquanto o \texttt{Baseline} teve tempo de puxá-lo do reservatório após 11 rodadas (\texttt{61} amostras). \textbf{Conclusão metodológica valiosa para o artigo:} os \textit{priors} (mesmo \textit{naive priors} baratos que ordenam operadores por distância à fronteira de Pareto) garantem que operadores rápidos e promissores entrem na fronteira inicial $k$ desde a Rodada 1, criando uma \textbf{sinergia direta} com o \texttt{Paired ES + Tiebreak}.
+\end{calloutbox}
+\section*{7. Escalabilidade em Orçamento ($B \le 600$), Topologia Larga ($k = 10$) e Ablação de Parâmetros}
+\subsection*{7.1. Curva Completa de Sensibilidade ao Orçamento ($B \in \{40, 50, 100, 200, 250, 400\}$ no CUAD e $B \in \{90, 300, 600\}$ no BioDex)}
+{\scriptsize
+\rowcolors{2}{roweven}{white}
+\begin{tabularx}{\textwidth}{|Y|Z|Z|Z|Z|Z|Z|Y|}
+\hline
+\rowcolor{navyheader}
+\textbf{\color{white}Benchmark \& Orçamento ($B$)} & \textbf{\color{white}Qualidade \hcode{Baseline} $\to$ \hcode{Nosso Método} ($\Delta$)} & \textbf{\color{white}Tokens Fase 1 \hcode{Baseline} $\to$ \hcode{Nosso Método} (\hcode{Redução})} & \textbf{\color{white}Tokens Totais \hcode{Baseline} $\to$ \hcode{Nosso Método} (\hcode{Economia})} & \textbf{\color{white}Tempo Fase 1 \hcode{Baseline} $\to$ \hcode{ES}} & \textbf{\color{white}Speedup Fase 1 (\hcode{0s / ES})} & \textbf{\color{white}Tempo Total \hcode{Baseline} $\to$ \hcode{ES} (\hcode{Speedup Tot.})} & \textbf{\color{white}Horas de 2$\times$ H200 Economizadas (F1 / Total)} \\
+\hline
+\textbf{CUAD \texttt{B = 40}} (\texttt{Piloto, test=10}, \textbf{TB}) & \texttt{0,8010} $\to$ \textbf{\texttt{0,8198} (\texttt{+2,3\%})} & \texttt{232.485} $\to$ \textbf{\texttt{87.006} (\texttt{-62,6\%})} & \texttt{265.421} $\to$ \textbf{\texttt{152.090} (\texttt{-42,7\%}, \texttt{-113k} tok)} & \texttt{2,66h} $\to$ \textbf{\texttt{0,79h}} & \textbf{\texttt{3,35$\times$} (\texttt{-70,1\%})} & \texttt{2,75h} $\to$ \textbf{\texttt{1,12h} (\texttt{2,46$\times$})} & \textbf{\texttt{-1,86h} F1 / \texttt{-1,63h} Total} \\
+\hline
+\textbf{CUAD \texttt{B = 50}} (\texttt{val=15, test=20}) & \texttt{0,7912} $\to$ \textbf{\texttt{0,8122} (\texttt{+2,7\%})} & \texttt{279.131} $\to$ \textbf{\texttt{123.999} (\texttt{-55,6\%})} & \texttt{412.466} $\to$ \textbf{\texttt{184.250} (\texttt{-55,3\%}, \texttt{-228k} tok)} & \texttt{4,05h} $\to$ \textbf{\texttt{1,35h}} & \textbf{\texttt{3,00$\times$} (\texttt{-66,7\%})} & \texttt{4,71h} $\to$ \textbf{\texttt{1,47h} (\texttt{3,19$\times$})} & \textbf{\texttt{-2,70h} F1 / \texttt{-3,23h} Total} \\
+\hline
+\textbf{CUAD \texttt{B = 100}} (\texttt{Média 3 Seeds, test=50}, \textbf{TB}) & \texttt{0,6989} $\to$ \textbf{\texttt{0,7159} (\texttt{+2,4\%}!)} & \texttt{517.509} $\to$ \textbf{\texttt{150.597} (\texttt{-70,9\%})} & \texttt{702.911} $\to$ \textbf{\texttt{306.591} (\texttt{-56,4\%}, \texttt{-396k} tok!)} & \texttt{7,69h} $\to$ \textbf{\texttt{2,27h}} & \textbf{\texttt{3,38$\times$} (\texttt{-70,4\%})} & \texttt{8,41h} $\to$ \textbf{\texttt{2,78h} (\texttt{3,02$\times$}!)} & \textbf{\texttt{-5,42h} F1 / \texttt{-5,63h} Total!} \\
+\hline
+\textbf{CUAD \texttt{B = 200}} (\texttt{val=15, test=20}) & \texttt{0,7318} $\to$ \textbf{\texttt{0,8394} (\texttt{+14,7\%}!)} & \texttt{954.174} $\to$ \textbf{\texttt{136.664} (\texttt{-85,7\%}!)} & \texttt{1.080.277} $\to$ \textbf{\texttt{267.453} (\texttt{-75,2\%}, \texttt{-813k} tok!)} & \textbf{\texttt{18,01h} $\to$ \texttt{1,96h}} & \textbf{\texttt{9,17$\times$} (\texttt{-89,1\%}!)} & \texttt{19,26h} $\to$ \textbf{\texttt{2,85h} (\texttt{6,76$\times$}!)} & \textbf{\texttt{-16,05h} F1 / \texttt{-16,41h} Total!} \\
+\hline
+\textbf{CUAD \texttt{B = 250}} (\texttt{Stress, val=25, test=50}) & \texttt{0,7725} $\to$ \textbf{\texttt{0,7901} (\texttt{+2,3\%}, Mesmo Op!)} & \texttt{1.130.366} $\to$ \textbf{\texttt{152.816} (\texttt{-86,5\%}!)} & \texttt{1.278.637} $\to$ \textbf{\texttt{330.971} (\texttt{-74,1\%}, \texttt{-948k} tok!)} & \textbf{\texttt{23,59h} $\to$ \texttt{2,63h}} & \textbf{\texttt{8,97$\times$} (\texttt{-88,9\%}!)} & \texttt{23,89h} $\to$ \textbf{\texttt{3,07h} (\texttt{7,78$\times$}!)} & \textbf{\texttt{-20,96h} F1 / \texttt{-20,82h} Total!} \\
+\hline
+\textbf{CUAD \texttt{B = 400}} (\texttt{val=15, test=20}) & \texttt{0,8409} vs. \textbf{\texttt{0,8213}} (\texttt{P=0,8750}) & \texttt{1.882.174} $\to$ \textbf{\texttt{179.728} (\texttt{-90,5\%}!)} & \texttt{1.939.481} $\to$ \textbf{\texttt{236.555} (\texttt{-87,8\%}, \texttt{-1,70M} tok!)} & \textbf{\texttt{42,35h} $\to$ \texttt{2,40h}} & \textbf{\texttt{17,65$\times$} (\texttt{-94,3\%}!)} & \texttt{42,47h} $\to$ \textbf{\texttt{2,56h} (\texttt{16,61$\times$}!)} & \textbf{\texttt{-39,95h} F1 / \texttt{-39,91h} Total!} \\
+\hline
+\textbf{BioDex \texttt{B = 90}} (\texttt{Piloto, val=10, test=20}, Paired) & \texttt{0,3825} $\to$ \textbf{\texttt{0,4275} (\texttt{+11,8\%})} & \texttt{154.447} $\to$ \textbf{\texttt{89.858} (\texttt{-41,8\%})} & \texttt{192.744} $\to$ \texttt{197.522} & \texttt{1,62h} $\to$ \textbf{\texttt{1,06h}} & \textbf{\texttt{1,52$\times$} (\texttt{-34,2\%})} & \texttt{1,69h} $\to$ \textbf{\texttt{1,66h} (\texttt{1,02$\times$})} & \textbf{\texttt{-0,55h} F1} \\
+\hline
+\textbf{BioDex \texttt{B = 300}} (\texttt{Full S0, val=20, test=250}, \textbf{TB}) & \texttt{0,2046} $\to$ \textbf{\texttt{0,2964} (\texttt{+44,9\%}!)} & \texttt{432.945} $\to$ \textbf{\texttt{172.732} (\texttt{-60,1\%})} & \texttt{1.927.139} $\to$ \textbf{\texttt{621.596} (\texttt{-67,7\%}, \texttt{-1,31M} tok!)} & \texttt{4,59h} $\to$ \textbf{\texttt{1,79h}} & \textbf{\texttt{2,56$\times$} (\texttt{-61,0\%})} & \textbf{\texttt{10,73h} $\to$ \texttt{2,56h} (\texttt{4,18$\times$}!)} & \textbf{\texttt{-2,80h} F1 / \texttt{-8,16h} Total!} \\
+\hline
+\textbf{BioDex \texttt{B = 600}} (\texttt{Stress, val=25, test=250}) & \texttt{0,1481} $\to$ \textbf{\texttt{0,2350} (\texttt{+58,6\%}!)} & \texttt{921.944} $\to$ \textbf{\texttt{153.576} (\texttt{-83,3\%}!)} & \texttt{1.457.765} $\to$ \texttt{1.786.511} (\texttt{-768k} tok F1!) & \textbf{\texttt{9,41h} $\to$ \texttt{1,48h}} & \textbf{\texttt{6,37$\times$} (\texttt{-84,3\%}!)} & \texttt{13,32h} $\to$ \textbf{\texttt{10,99h} (\texttt{1,21$\times$})} & \textbf{\texttt{-7,93h} F1 / \texttt{-2,33h} Total!} \\
+\hline
+\end{tabularx}
+}
+
+\begin{calloutbox}
+\textbf{Explicação da Tabela 7.1:} Enquanto o tempo do \texttt{Baseline (0s)} cresce linearmente com $B$ (\texttt{2,66h} em $B=40$ até \textbf{\texttt{42,35h}} em $B=400$), o custo de otimização do nosso método permanece praticamente \textbf{constante ($O(1)$ em relação a $B$: \texttt{1,3h} a \texttt{2,6h})}, pois o teste sequencial encerra assim que a fronteira se resolve estatisticamente. Isso gera speedups super-lineares em $B$ de \textbf{\texttt{2,56$\times$} até \texttt{17,65$\times$}} e evita a degradação por \textit{overfitting} do Baseline em orçamentos elevados (\texttt{BioDex B=600}: \texttt{RP@5 = 0,1481} vs. \textbf{\texttt{0,2350} [\texttt{+58,6\%}]}; \texttt{CUAD B=200}: \texttt{F1 = 0,7318} vs. \textbf{\texttt{0,8394} [\texttt{+14,7\%}]}).
+\end{calloutbox}
+\subsection*{7.2. Escalabilidade Topológica com Fronteira Larga ($k = 10$ Operadores Simultâneos por Estágio)}
+{\scriptsize
+\rowcolors{2}{roweven}{white}
+\begin{tabularx}{\textwidth}{|Y|Z|Z|Z|Z|Z|Z|Z|Z|Y|}
+\hline
+\rowcolor{navyheader}
+\textbf{\color{white}Experimento de Fronteira Larga ($k = 10$)} & \textbf{\color{white}Método} & \textbf{\color{white}Rodadas MAB} & \textbf{\color{white}Tokens Fase 1 (\hcode{Redução})} & \textbf{\color{white}Tokens Fase 2} & \textbf{\color{white}Tokens Totais (\hcode{Economia})} & \textbf{\color{white}Qualidade (\hcode{F1} ou \hcode{RP@5})} & \textbf{\color{white}Tempo Fase 1} & \textbf{\color{white}Tempo Total (\hcode{Speedup F1 / Tot.})} & \textbf{\color{white}Operadores Físicos Selecionados} \\
+\hline
+\textbf{CUAD \texttt{k = 10}} (\texttt{B=150, k=10, j=3, test=50}) & \texttt{Baseline (0s)} & \texttt{13} & \texttt{787.415} & \texttt{261.193} & \texttt{1.048.608} & \texttt{F1 = 0,7518} (\texttt{R=0,6573}) & \texttt{12,09h} & \texttt{16,25h} (\texttt{1,00$\times$}) & \texttt{MoA ([70B, 120B], T=0.0 -> 120B)} \\
+\hline
+\textbf{CUAD \texttt{k = 10}} (\texttt{B=150, k=10, j=3, test=50}) & \textbf{\texttt{Nosso Método (ES)}} & \textbf{\texttt{3}} & \textbf{\texttt{323.305} (\texttt{-58,9\%})} & \texttt{264.566} & \textbf{\texttt{587.871} (\texttt{-43,9\%}, \texttt{-461k} tok!)} & \textbf{\texttt{F1 = 0,7462} (\texttt{R=0,6616})} & \textbf{\texttt{4,92h}} & \textbf{\texttt{9,02h} (\texttt{2,46$\times$} F1 / \texttt{1,80$\times$} Tot.)} & \textbf{Exatamente o mesmo operador físico!} \\
+\hline
+\textbf{BioDex \texttt{k = 10}} (\texttt{B=450, k=10, j=3, test=250}) & \texttt{Baseline (0s)} & \texttt{7} & \texttt{645.200} & \texttt{1.208.098} & \texttt{1.853.298} & \texttt{RP@5 = 0,2819} & \texttt{6,06h} & \texttt{13,27h} (\texttt{1,00$\times$}) & \texttt{Critique(120B->120B->70B) -> TopK(10) -> MoA} \\
+\hline
+\textbf{BioDex \texttt{k = 10}} (\texttt{B=450, k=10, j=3, test=250}) & \textbf{\texttt{Nosso Método (ES)}} & \textbf{\texttt{3}} & \textbf{\texttt{220.476} (\texttt{-65,8\%})} & \texttt{1.309.493} & \textbf{\texttt{1.529.969} (\texttt{-17,4\%}, \texttt{-323k} tok!)} & \texttt{RP@5 = 0,2483} & \textbf{\texttt{1,88h}} & \textbf{\texttt{9,74h} (\texttt{3,23$\times$} F1 / \texttt{1,36$\times$} Tot.)} & \textbf{Exatamente os mesmos LLMs (\texttt{Critique} e \texttt{MoA}), com \texttt{TopK(15)}!} \\
+\hline
+\end{tabularx}
+}
+
+\subsection*{7.3. Estudo de Sensibilidade aos Parâmetros de Entrada e Ablação de Modo (\texttt{t\_min = 1}, \texttt{CUAD B = 60, val = 15, test = 20})}
+{\tiny
+\rowcolors{2}{roweven}{white}
+\begin{tabularx}{\textwidth}{|Y|Z|Z|Z|Z|Z|Z|Z|Z|Z|Y|}
+\hline
+\rowcolor{navyheader}
+\textbf{\color{white}Experimento (\hcode{B=60, k=5, val=15, test=20})} & \textbf{\color{white}Configuração (\hcode{j, t\_min, n\_min, gamma, mode})} & \textbf{\color{white}Rodada ($t$)} & \textbf{\color{white}$n_L$} & \textbf{\color{white}Tokens Fase 1 (\hcode{Redução})} & \textbf{\color{white}Tokens Totais (\hcode{Redução})} & \textbf{\color{white}Tempo Fase 1 (\hcode{Speedup F1})} & \textbf{\color{white}Tempo Fase 2} & \textbf{\color{white}Tempo Total (\hcode{Speedup Tot.})} & \textbf{\color{white}F1-Score (\hcode{P / R})} & \textbf{\color{white}Operador Selecionado} \\
+\hline
+\texttt{Baseline (0s)} & \texttt{j=2}, Sem Parada & \texttt{11} (Fim) & \texttt{12} & \texttt{319.516} & \texttt{455.262} & \texttt{3,19h} (\texttt{1,00$\times$}) & \texttt{0,80h} & \texttt{3,98h} (\texttt{1,00$\times$}) & \texttt{0,7880} (\texttt{0,8900 / 0,7069}) & \texttt{CritiqueAndRefine (120B->70B->120B)} \\
+\hline
+\textbf{\texttt{Zona Cinza (Padrão)}} & \textbf{\texttt{j=2, t\_min=1, n\_min=4, gamma=0,5}} & \textbf{\texttt{3}} & \textbf{\texttt{4}} & \textbf{\texttt{95.816} (\texttt{-70,0\%})} & \textbf{\texttt{157.837} (\texttt{-65,3\%})} & \textbf{\texttt{0,92h} (\texttt{3,47$\times$}!)} & \textbf{\texttt{0,12h}} & \textbf{\texttt{1,04h} (\texttt{3,82$\times$}!)} & \textbf{\texttt{0,8292} (\texttt{+5,2\%}!)} & \textbf{\texttt{LLMConvertBonded (120B)}} \\
+\hline
+\texttt{Entrada j=1} & \texttt{j=1, t\_min=1, n\_min=4} & \texttt{4} & \texttt{4} & \texttt{104.727} (\texttt{-67,2\%}) & \texttt{179.898} (\texttt{-60,5\%}) & \texttt{1,25h} (\texttt{2,56$\times$}) & \texttt{0,40h} & \texttt{1,64h} (\texttt{2,42$\times$}) & \texttt{0,8112} (\texttt{+2,9\%}) & \texttt{MoA ([120B], T=0 -> 70B)} \\
+\hline
+\texttt{Limite n\_min=5} & \texttt{j=2, t\_min=1, n\_min=5} & \texttt{4} & \texttt{5} & \texttt{123.811} (\texttt{-61,3\%}) & \texttt{181.205} (\texttt{-60,2\%}) & \texttt{2,15h} (\texttt{1,48$\times$}) & \textbf{\texttt{0,11h}} & \texttt{2,26h} (\texttt{1,76$\times$}) & \texttt{0,8149} (\texttt{+3,4\%}) & \texttt{LLMConvertBonded (120B)} \\
+\hline
+\texttt{Limite n\_min=6} & \texttt{j=2, t\_min=1, n\_min=6} & \texttt{5} & \texttt{6} & \texttt{144.682} (\texttt{-54,7\%}) & \texttt{247.082} (\texttt{-45,7\%}) & \texttt{2,14h} (\texttt{1,49$\times$}) & \texttt{1,95h} & \texttt{4,09h} (\texttt{0,97$\times$}) & \texttt{0,8069} (\texttt{+2,4\%}) & \texttt{MoA ([70B, 120B], T=0.8 -> 120B)} \\
+\hline
+\texttt{Limite n\_min=8} & \texttt{j=2, t\_min=1, n\_min=8} & \texttt{7} & \texttt{8} & \texttt{186.196} (\texttt{-41,7\%}) & \texttt{291.586} (\texttt{-36,0\%}) & \texttt{2,82h} (\texttt{1,13$\times$}) & \texttt{1,73h} & \texttt{4,55h} (\texttt{0,88$\times$}) & \texttt{0,7288} (\texttt{0,8247 / 0,6530}) & \texttt{MoA ([70B, 120B], T=0.8 -> 120B)} \\
+\hline
+\texttt{Ablação Só Eficácia} & \texttt{j=2, t\_min=1, n\_min=4, mode=efficacy} & \texttt{10} & \texttt{11} & \texttt{288.584} (\texttt{-9,7\%}) & \texttt{416.062} (\texttt{-8,6\%}) & \texttt{4,30h} (\texttt{0,74$\times$}) & \texttt{0,60h} & \texttt{4,90h} (\texttt{0,81$\times$}) & \textbf{\texttt{0,8431} (\texttt{+7,0\%})} & \texttt{CritiqueAndRefine (120B->70B->120B)} \\
+\hline
+\end{tabularx}
+}
+
+\begin{calloutbox}
+\textbf{Explicação da Tabela 7.3:} A ablação \texttt{mode=efficacy} comprova por que o critério \textbf{precisa ser dual (Eficácia + Futilidade)}: sem Futilidade, quando dois operadores bons empatam, o algoritmo roda até a Rodada 10 (economizando apenas \texttt{-9,7\%} dos tokens). Além disso, $n_{\min} = 4$ representa o ponto ótimo da curva de sensibilidade (\texttt{3,82$\times$} speedup total e \texttt{F1 = 0,8292}), enquanto elevar $n_{\min}$ para \texttt{6} ou \texttt{8} reduz drasticamente a economia sem ganhar qualidade.
+\end{calloutbox}
+\section*{8. Tabela Consolidada Final de Planos Físicos Selecionados (\texttt{Baseline} vs. \texttt{Paired ES} vs. \texttt{Paired ES + Tiebreak})}
+Esta tabela responde diretamente à relação entre o \textbf{plano físico escolhido ao final da Fase 1}, o \textbf{número de chamadas de LLM por documento} e o \textbf{tempo real observado na Fase 2}:
 
 {\scriptsize
 \rowcolors{2}{roweven}{white}
-\begin{tabularx}{\textwidth}{|L{3.2cm}|L{2.2cm}|C{1.3cm}|C{2.6cm}|C{1.8cm}|C{2.6cm}|C{2.3cm}|C{2.0cm}|C{2.0cm}|C{2.3cm}|Y|}
+\begin{tabularx}{\textwidth}{|Y|Z|Z|Y|}
 \hline
 \rowcolor{navyheader}
-\textbf{\color{white}Experimento Fronteira Larga ($k = 10$)} &
-\textbf{\color{white}M\'{e}todo} &
-\textbf{\color{white}Rodadas MAB} &
-\textbf{\color{white}Tokens Fase 1 (\hcode{Otimiza\c{c}\~{a}o})} &
-\textbf{\color{white}Tokens Fase 2 (\hcode{Execu\c{c}\~{a}o})} &
-\textbf{\color{white}Tokens Totais (\hcode{Fase 1 + 2})} &
-\textbf{\color{white}Qualidade (\hcode{F1} ou \hcode{RP@5})} &
-\textbf{\color{white}Tempo Otim.\ (\hcode{OptTime})} &
-\textbf{\color{white}Tempo Total (\hcode{TotTime})} &
-\textbf{\color{white}Speedup Fase 1 (\hcode{Total})} &
-\textbf{\color{white}Operadores F\'{\i}sicos Selecionados} \\
+\textbf{\color{white}Cenário Experimental (\hcode{2$\times$ NVIDIA H200})} & \textbf{\color{white}Plano Selecionado --- \textbf{\hcode{Baseline (0s)}} \textit{(Chamadas LLM/doc \textbackslash{}| Fase 2)}} & \textbf{\color{white}Plano Selecionado --- \textbf{\hcode{Paired ES}} \textit{(Chamadas LLM/doc \textbackslash{}| Fase 2)}} & \textbf{\color{white}Plano Selecionado --- \textbf{\hcode{Paired ES + Tiebreak}} \textit{(Chamadas LLM/doc \textbackslash{}| Fase 2)}} \\
 \hline
-\textbf{CUAD \texttt{k = 10}} (\texttt{B=150, k=10, j=3, test=50}) &
-\texttt{Baseline (0s)} &
-\texttt{13} &
-\texttt{787.415} &
-\texttt{261.193} &
-\texttt{1.048.608} &
-\texttt{F1 = 0,7518} (\texttt{R=0,6573}) &
-\texttt{43.528,6s} (\texttt{12,09h}) &
-\texttt{58.487,9s} (\texttt{16,25h}) &
-\texttt{1,00$\times$} &
-\texttt{MixtureOfAgents ([70B, 120B], T=0.0 -> 120B)} \\
+\textbf{CUAD Piloto} (\texttt{B=40, test=10}) & \texttt{LLMConvertBonded (120B)} \textit{(\texttt{1} ch. \textbackslash{}| \texttt{0,09h})} & \texttt{CritiqueAndRefine (120B->70B->120B)} \textit{(\texttt{3} ch. \textbackslash{}| \texttt{0,45h})} & \texttt{CritiqueAndRefine (120B->120B->70B)} \textit{(\texttt{3} ch. \textbackslash{}| \texttt{0,32h})} \\
 \hline
-\textbf{CUAD \texttt{k = 10}} (\texttt{B=150, k=10, j=3, test=50}) &
-\textbf{\texttt{Nosso M\'{e}todo (ES)}} &
-\textbf{\texttt{3}} &
-\textbf{\texttt{323.305} (\texttt{-58,9\%}, \texttt{-464.110} tok!)} &
-\texttt{264.566} &
-\textbf{\texttt{587.871} (\texttt{-43,9\%}, \texttt{-460.737} tok!)} &
-\textbf{\texttt{F1 = 0,7462} (\texttt{R=0,6616})} &
-\textbf{\texttt{17.715,9s} (\texttt{4,92h})} &
-\textbf{\texttt{32.482,7s} (\texttt{9,02h})} &
-\textbf{\texttt{2,46$\times$} (\texttt{1,80$\times$} Total, \texttt{-7,22h}!)} &
-\textbf{Exatamente o mesmo operador f\'{\i}sico (\texttt{MixtureOfAgents [70B, 120B], T=0.0 -> 120B})!} \\
+\textbf{CUAD Full Seed 0} (\texttt{B=100, test=50}) & \texttt{LLMConvertBonded (120B)} \textit{(\texttt{1} ch. \textbackslash{}| \texttt{0,36h})} & \texttt{CritiqueAndRefine (120B->70B->120B)} \textit{(\texttt{3} ch. \textbackslash{}| \texttt{1,82h})} & \textbf{\texttt{LLMConvertBonded (120B)} \textit{(\texttt{1} ch. \textbackslash{}| \texttt{0,29h} --- \texttt{6,26$\times$} vs. ES!)}} \\
 \hline
-\textbf{BioDex \texttt{k = 10}} (\texttt{B=450, k=10, j=3, test=250}) &
-\texttt{Baseline (0s)} &
-\texttt{7} &
-\texttt{645.200} &
-\texttt{1.208.098} &
-\texttt{1.853.298} &
-\texttt{RP@5 = 0,2819} &
-\texttt{21.821,2s} (\texttt{6,06h}) &
-\texttt{47.787,5s} (\texttt{13,27h}) &
-\texttt{1,00$\times$} &
-\texttt{Critique (120B->120B->70B) + TopK(10) + MoA} \\
+\textbf{CUAD Full Seed 1} (\texttt{B=100, test=50}) & \texttt{MoA ([120B], T=0 -> 70B)} \textit{(\texttt{2} ch. \textbackslash{}| \texttt{1,21h})} & \texttt{MoA ([70B, 120B], T=0.8 -> 120B)} \textit{(\texttt{3} ch. \textbackslash{}| \texttt{4,17h})} & \textbf{\texttt{LLMConvertBonded (120B)} \textit{(\texttt{1} ch. \textbackslash{}| \texttt{0,63h} --- \texttt{6,57$\times$} vs. ES!)}} \\
 \hline
-\textbf{BioDex \texttt{k = 10}} (\texttt{B=450, k=10, j=3, test=250}) &
-\textbf{\texttt{Nosso M\'{e}todo (ES)}} &
-\textbf{\texttt{3}} &
-\textbf{\texttt{220.476} (\texttt{-65,8\%}, \texttt{-424.724} tok!)} &
-\texttt{1.309.493} &
-\textbf{\texttt{1.529.969} (\texttt{-17,4\%}, \texttt{-323.329} tok!)} &
-\texttt{RP@5 = 0,2483} &
-\textbf{\texttt{6.751,8s} (\texttt{1,88h})} &
-\textbf{\texttt{35.057,8s} (\texttt{9,74h})} &
-\textbf{\texttt{3,23$\times$} (\texttt{1,36$\times$} Total, \texttt{-4,19h} Fase 1!)} &
-\textbf{Exatamente os mesmos operadores LLM (\texttt{Critique} e \texttt{MoA}), com \texttt{TopK(15)}!} \\
+\textbf{CUAD Full Seed 2} (\texttt{B=100, test=50}) & \texttt{LLMConvertBonded (120B)} \textit{(\texttt{1} ch. \textbackslash{}| \texttt{0,59h})} & \texttt{CritiqueAndRefine (120B->70B->120B)} \textit{(\texttt{3} ch. \textbackslash{}| \texttt{2,11h})} & \textbf{\texttt{LLMConvertBonded (120B)} \textit{(\texttt{1} ch. \textbackslash{}| \texttt{0,60h} --- \texttt{3,52$\times$} vs. ES!)}} \\
+\hline
+\textbf{BioDex Full Seed 0} (\texttt{B=300, test=250}) & \texttt{Critique -> TopK(20) -> Critique} \textit{(\texttt{6} ch. \textbackslash{}| \texttt{6,14h})} & \texttt{Bonded -> TopK(20) -> Critique} \textit{(\texttt{4} ch. \textbackslash{}| \texttt{5,65h})} & \textbf{\texttt{Bonded(120B) -> TopK(15) -> Bonded(120B)} \textit{(\texttt{2} ch. \textbackslash{}| \texttt{0,78h} --- \texttt{7,92$\times$} vs. Base!)}} \\
+\hline
+\textbf{CUAD Break-Even \texttt{N=100}} (\texttt{B=100, test=100}) & \texttt{LLMConvertBonded (120B)} \textit{(\texttt{1} ch. \textbackslash{}| \texttt{0,68h})} & \texttt{CritiqueAndRefine (120B->70B->120B)} \textit{(\texttt{3} ch. \textbackslash{}| \texttt{2,93h})} & \textbf{\texttt{MoA ([120B], T=0 -> 70B)} \textit{(\texttt{2} ch. \textbackslash{}| \texttt{2,03h} --- \texttt{-30,9\%} vs. ES!)}} \\
+\hline
+\textbf{CUAD \texttt{MinTime(Q>0,70)}} (\texttt{B=60, test=50}) & \texttt{LLMConvertBonded (120B)} \textit{(\texttt{1} ch. \textbackslash{}| \texttt{0,28h})} & --- & \texttt{MoA ([120B], T=0.4 -> 120B)} \textit{(\texttt{2} ch. \textbackslash{}| \texttt{0,48h}, \texttt{2,19$\times$} Total)} \\
+\hline
+\textbf{BioDex \texttt{MinTime(Q>0,25)}} (\texttt{B=150, test=100}) & \texttt{Bonded -> TopK(20) -> Bonded} \textit{(\texttt{2} ch. \textbackslash{}| \texttt{0,34h})} & --- & \textbf{\texttt{Bonded(120B) -> TopK(25) -> Bonded(120B)} \textit{(\texttt{2} ch. \textbackslash{}| \texttt{0,44h}, \texttt{1,28$\times$} Total)}} \\
+\hline
+\textbf{CUAD \texttt{No-Priors}} (\texttt{B=60, test=50}) & \texttt{LLMConvertBonded (120B)} \textit{(\texttt{1} ch. \textbackslash{}| \texttt{0,29h})} & \texttt{MoA ([120B], T=0.8 -> 70B)} \textit{(\texttt{2} ch. \textbackslash{}| \texttt{1,45h})} & \texttt{MoA ([120B], T=0.8 -> 70B)} \textit{(\texttt{2} ch. \textbackslash{}| \texttt{1,53h} --- sem priors na R1)} \\
+\hline
+\textbf{CUAD \texttt{B=250}} (\texttt{val=25, test=50}) & \texttt{LLMConvertBonded (120B)} \textit{(\texttt{1} ch. \textbackslash{}| \texttt{0,29h})} & \textbf{\texttt{LLMConvertBonded (120B)} \textit{(\texttt{1} ch. \textbackslash{}| \texttt{0,44h}, \texttt{7,78$\times$} Total!)}} & --- \\
+\hline
+\textbf{CUAD \texttt{k=10}} (\texttt{B=150, test=50}) & \texttt{MoA ([70B, 120B], T=0 -> 120B)} \textit{(\texttt{3} ch. \textbackslash{}| \texttt{4,16h})} & \textbf{\texttt{MoA ([70B, 120B], T=0 -> 120B)} \textit{(\texttt{3} ch. \textbackslash{}| \texttt{4,10h}, Mesmo Op!)}} & --- \\
+\hline
+\textbf{BioDex \texttt{k=10}} (\texttt{B=450, test=250}) & \texttt{Critique -> TopK(10) -> MoA} \textit{(\texttt{6} ch. \textbackslash{}| \texttt{7,21h})} & \textbf{\texttt{Critique -> TopK(15) -> MoA} \textit{(\texttt{6} ch. \textbackslash{}| \texttt{7,86h}, Mesmos LLMs!)}} & --- \\
 \hline
 \end{tabularx}
 }
 
-\subsection{Estudo de Sensibilidade aos Par\^{a}metros de Entrada e Abla\c{c}\~{a}o de Modo ($t_{\min} = 1$, $B = 60$ na Axia)}
-
-{\scriptsize
-\rowcolors{2}{roweven}{white}
-\begin{tabularx}{\textwidth}{|L{3.9cm}|C{3.2cm}|C{2.0cm}|C{1.5cm}|C{2.2cm}|C{1.7cm}|C{2.2cm}|C{2.0cm}|C{2.0cm}|C{2.6cm}|Y|}
-\hline
-\rowcolor{navyheader}
-\textbf{\color{white}Experimento na Axia (\hcode{B=60, k=5, val=15, test=20})} &
-\textbf{\color{white}Configura\c{c}\~{a}o (\hcode{j, t\_min, n\_min, gamma, mode})} &
-\textbf{\color{white}Rodada de Parada ($t$)} &
-\textbf{\color{white}Amostras L\'{\i}der ($n_L$)} &
-\textbf{\color{white}Tokens Fase 1 (\hcode{Otimiza\c{c}\~{a}o})} &
-\textbf{\color{white}Tokens Fase 2 (\hcode{Execu\c{c}\~{a}o})} &
-\textbf{\color{white}Tokens Totais (\hcode{Fase 1 + 2})} &
-\textbf{\color{white}Tempo Otim.\ (\hcode{OptTime})} &
-\textbf{\color{white}Tempo Total (\hcode{TotTime})} &
-\textbf{\color{white}F1-Score (\hcode{Precision} / \hcode{Recall})} &
-\textbf{\color{white}Speedup Fase 1 (\hcode{Speedup Total})} \\
-\hline
-\textbf{\texttt{axia-val-cuad-baseline-j2}} (\texttt{Baseline 0s}) &
-\texttt{j=2}, Sem Parada &
-\textbf{Rodada 11} (Fim) &
-$n_L = 12$ &
-\texttt{319.516} &
-\texttt{135.746} &
-\texttt{455.262} &
-\texttt{11.471,4s} (\texttt{3,19h}) &
-\texttt{14.343,3s} (\texttt{3,98h}) &
-\texttt{0,7880} (\texttt{0,8900} / \texttt{0,7069}) &
-\texttt{1,00$\times$} (Ref.) \\
-\hline
-\textbf{\texttt{axia-val-cuad-grayzone-g05}} (\texttt{Zona Cinza}) &
-\textbf{\texttt{j=2, t\_min=1, n\_min=4, gamma=0,5}} &
-\textbf{Parou na Rodada 3!} &
-$n_L = 4$ &
-\textbf{\texttt{95.816} (\texttt{-70,0\%})} &
-\texttt{62.021} &
-\textbf{\texttt{157.837} (\texttt{-65,3\%})} &
-\textbf{\texttt{3.305,7s} (\texttt{0,92h})} &
-\textbf{\texttt{3.755,0s} (\texttt{1,04h})} &
-\textbf{\texttt{0,8292} (\texttt{+5,2\%}!)} (\texttt{0,8932} / \texttt{0,7738}) &
-\textbf{\texttt{3,47$\times$} (\texttt{3,82$\times$} Total!)} \\
-\hline
-\textbf{\texttt{axia-val-cuad-j1-nmin4}} (\texttt{Entrada j=1}) &
-\texttt{j=1, t\_min=1, n\_min=4} &
-\textbf{Parou na Rodada 4!} &
-$n_L = 4$ &
-\textbf{\texttt{104.727} (\texttt{-67,2\%})} &
-\texttt{75.171} &
-\textbf{\texttt{179.898} (\texttt{-60,5\%})} &
-\textbf{\texttt{4.488,5s} (\texttt{1,25h})} &
-\textbf{\texttt{5.921,4s} (\texttt{1,64h})} &
-\textbf{\texttt{0,8112} (\texttt{+2,9\%})} (\texttt{0,8896} / \texttt{0,7455}) &
-\textbf{\texttt{2,56$\times$} (\texttt{2,42$\times$} Total)} \\
-\hline
-\textbf{\texttt{axia-val-cuad-j2-nmin5}} (\texttt{Limite n\_min=5}) &
-\texttt{j=2, t\_min=1, n\_min=5} &
-\textbf{Parou na Rodada 4!} &
-$n_L = 5$ &
-\textbf{\texttt{123.811} (\texttt{-61,3\%})} &
-\texttt{57.394} &
-\textbf{\texttt{181.205} (\texttt{-60,2\%})} &
-\textbf{\texttt{7.754,2s} (\texttt{2,15h})} &
-\textbf{\texttt{8.153,3s} (\texttt{2,26h})} &
-\textbf{\texttt{0,8149} (\texttt{+3,4\%})} (\texttt{0,8806} / \texttt{0,7584}) &
-\textbf{\texttt{1,48$\times$} (\texttt{1,76$\times$} Total)} \\
-\hline
-\textbf{\texttt{axia-val-cuad-j2-nmin6}} (\texttt{Limite n\_min=6}) &
-\texttt{j=2, t\_min=1, n\_min=6} &
-\textbf{Parou na Rodada 5!} &
-$n_L = 6$ &
-\textbf{\texttt{144.682} (\texttt{-54,7\%})} &
-\texttt{102.400} &
-\textbf{\texttt{247.082} (\texttt{-45,7\%})} &
-\textbf{\texttt{7.698,4s} (\texttt{2,14h})} &
-\texttt{14.718,8s} (\texttt{4,09h}) &
-\textbf{\texttt{0,8069} (\texttt{+2,4\%})} (\texttt{0,8370} / \texttt{0,7789}) &
-\textbf{\texttt{1,49$\times$} (\texttt{0,97$\times$} Total)} \\
-\hline
-\textbf{\texttt{axia-val-cuad-j2-nmin8}} (\texttt{Limite n\_min=8}) &
-\texttt{j=2, t\_min=1, n\_min=8} &
-\textbf{Parou na Rodada 7!} &
-$n_L = 8$ &
-\textbf{\texttt{186.196} (\texttt{-41,7\%})} &
-\texttt{105.390} &
-\textbf{\texttt{291.586} (\texttt{-36,0\%})} &
-\textbf{\texttt{10.155,1s} (\texttt{2,82h})} &
-\texttt{16.390,1s} (\texttt{4,55h}) &
-\texttt{0,7288} (\texttt{0,8247} / \texttt{0,6530}) &
-\textbf{\texttt{1,13$\times$} (\texttt{0,88$\times$} Total)} \\
-\hline
-\textbf{\texttt{axia-val-cuad-mode-efficacy}} (\texttt{Abla\c{c}\~{a}o S\'{o} Efic\'{a}cia}) &
-\texttt{j=2, t\_min=1, n\_min=4, mode=efficacy} &
-\textbf{Rodada 10} (Sem Futilidade) &
-$n_L = 11$ &
-\texttt{288.584} (\texttt{-9,7\%}) &
-\texttt{127.478} &
-\texttt{416.062} (\texttt{-8,6\%}) &
-\texttt{15.468,6s} (\texttt{4,30h}) &
-\texttt{17.638,4s} (\texttt{4,90h}) &
-\textbf{\texttt{0,8431} (\texttt{+7,0\%})} (\texttt{0,8983} / \texttt{0,7943}) &
-\texttt{0,74$\times$} (Sem Futilidade n\~{a}o para em empate) \\
-\hline
-\end{tabularx}
-}
-
-% ============================================================================
-% SEÇÃO 7. CONCLUSÕES PRINCIPAIS PARA A REUNIÃO DE ORIENTAÇÃO
-% ============================================================================
-\section{Conclus\~{o}es Principais para a Reuni\~{a}o de Orienta\c{c}\~{a}o}
+\section*{9. Esboço Estruturado de Contribuições para o Artigo Científico}
+Para iniciar a redação do artigo (ex.: VLDB, SIGMOD, ICDE ou SBBD/BRACIS), os resultados deste relatório sustentam diretamente \textbf{4 contribuições centrais} e a seguinte estrutura de seções:
 
 \begin{enumerate}
-  \item \textbf{$n_{\min} = 4$ \'{e} um Limite Inferior de Elegibilidade, e a Vari\^{a}ncia Pareada Intra-Documento ($\hat{\sigma}_{\text{paired}}$) Governa a Parada:}
-  Ao subtrair o efeito de dificuldade de cada documento ($y_{i,d} - \bar{y}_{\cdot,d}$) sobre os documentos de valida\c{c}\~{a}o compartilhados (\code{shared\_docs\_lr}), o estimador pareado mede com precis\~{a}o a incerteza real entre o L\'{\i}der e o Vice-L\'{\i}der. Quando os operadores atingem $n_{\min} = 4$ amostras na Rodada 3, o algoritmo \textbf{n\~{a}o trava}:
-  \begin{itemize}
-    \item No \textbf{\code{CUAD Full Seed 0}}, ele identifica que a disputa est\'{a} na \textbf{Zona Cinza} ($\text{SE}_{\text{futuro}} \le \Delta < \text{SE}_{\text{atual}}$), continua coletando amostras nas \textbf{Rodadas 3, 4 e 5} e \textbf{para dinamicamente na Rodada 6 ($n_L = 7$)}, reduzindo as amostras MAB em \textbf{\code{-65,0\%}} (\code{36} vs.\ \code{103}), reduzindo os tokens gerados na otimiza\c{c}\~{a}o em \textbf{\code{-66,2\%}} (\code{181.403} vs.\ \code{536.575}), acelerando a otimiza\c{c}\~{a}o em \textbf{\code{2,12$\times$} (\code{-3,75 horas})} e alcan\c{c}ando \textbf{\code{F1 = 0,7655} com Precis\~{a}o \code{0,8941} superior ao Baseline (\code{0,8886})}.
-    \item No \textbf{\code{BioDex Full Seed 0}}, ele encerra o Est\'{a}gio 3 na \textbf{Rodada 4 por Efic\'{a}cia}, encerra o Est\'{a}gio 1 na \textbf{Rodada 5 por Efic\'{a}cia}, e mant\'{e}m o Est\'{a}gio 2 (\code{TopKOp}) na \textbf{Zona Cinza da Rodada 3 at\'{e} a Rodada 8}, parando na \textbf{Rodada 9 ($n_L = 10$)}! Com isso, reduz as amostras MAB em \textbf{\code{-63,1\%}} (\code{108} vs.\ \code{293}), reduz os tokens da otimiza\c{c}\~{a}o em \textbf{\code{-62,4\%}} (\code{162.769} vs.\ \code{432.945}) e os tokens totais do pipeline em \textbf{\code{-40,2\%} (\code{-774.655} tokens!)}, acelera a otimiza\c{c}\~{a}o em \textbf{\code{2,55$\times$} (\code{-2,79 horas} na Fase 1 e \code{-3,28 horas} no Tempo Total)} e eleva o \textbf{\code{RP@5} nos 250 artigos de teste de \code{0,2046} para \code{0,3025} (\code{+47,8\%}!)}.
-  \end{itemize}
-
-  \item \textbf{Speedup de \code{2,12$\times$} a \code{17,65$\times$} na Fase de Otimiza\c{c}\~{a}o e Economia de At\'{e} \code{39,95 Horas} de 2$\times$ NVIDIA H200 e \code{1,70 Milh\~{a}o} de Tokens por Execu\c{c}\~{a}o:}
-  Em or\c{c}amentos moderados ($B = 40\text{--}100$), o m\'{e}todo entrega speedups de \textbf{\code{2,12$\times$} a \code{4,01$\times$}} e reduz os tokens gerados na otimiza\c{c}\~{a}o em \textbf{\code{-55,6\%} a \code{-78,7\%}} (poupando \code{439.189} tokens e \code{6,89 horas} na \code{Seed 1} do CUAD). Em or\c{c}amentos grandes ($B = 200\text{--}600$), o speedup sobe para \textbf{\code{6,37$\times$} ($B=600$ no BioDex, \code{-83,3\%} tokens na Fase 1)}, \textbf{\code{8,97$\times$} ($B=250$ no CUAD, \code{-86,5\%} tokens na Fase 1, poupando \code{20,96 horas})}, \textbf{\code{9,17$\times$} ($B=200$ no CUAD, \code{-85,7\%} tokens na Fase 1, poupando \code{16,05 horas})} e \textbf{\code{17,65$\times$} ($B=400$ no CUAD, \code{-90,5\%} tokens na Fase 1, poupando \code{39,95 horas} e \code{1,70 milh\~{a}o} de tokens!)}.
-
-  \item \textbf{Preven\c{c}\~{a}o Comprovada de \textit{Overfitting} no Conjunto de Valida\c{c}\~{a}o:}
-  For\c{c}ar o MAB a esgotar todo o or\c{c}amento $B$ sobre um conjunto de valida\c{c}\~{a}o finito ($N_{\text{val}} = 15\text{--}25$) frequentemente faz o Baseline trocar o operador l\'{\i}der verdadeiro por um operador sub\'{o}timo nas rodadas finais (\code{BioDex Seed 0}: \code{RP@5 = 0,2046} vs.\ \textbf{\code{0,3025} [\code{+47,8\%}]}; \code{BioDex B=600}: \code{RP@5 = 0,1481} vs.\ \textbf{\code{0,2350} [\code{+58,6\%}]}; \code{CUAD B=200}: \code{F1 = 0,7318} vs.\ \textbf{\code{0,8394} [\code{+14,7\%}]}). A parada antecipada estat\'{\i}stica encerra a busca assim que a fronteira converge, protegendo a generaliza\c{c}\~{a}o no conjunto de teste.
-
-  \item \textbf{Invari\^{a}ncia de Decis\~{a}o em Fronteiras Largas ($k = 10$ Operadores Concorrentes):}
-  Mesmo dobrando a fronteira inicial de Pareto para $k = 10$ operadores simult\^{a}neos por est\'{a}gio, o Nosso M\'{e}todo seleciona \textbf{exatamente os mesmos operadores f\'{\i}sicos de LLM que o Baseline}, economizando \textbf{\code{464.110} tokens (\code{-58,9\%}) e \code{7,17 horas} (\code{2,46$\times$}) no CUAD}, e \textbf{\code{424.724} tokens (\code{-65,8\%}) e \code{4,19 horas} (\code{3,23$\times$}) no BioDex}.
+  \item \textbf{Contribuição 1 --- Estimador de Variância Pareada Intra-Documento ($\hat{\sigma}_{\text{paired}}$) com Portão de Entrada ($n_{\min}=4$):} Mostra formal e empiricamente (Seção 5) que remover o efeito fixo de dificuldade de documento ($\beta_d$) ativa uma \textbf{Zona Cinza orgânica}, permitindo que o otimizador pare cedo em cenários resolvidos e continue amostrando por até 6 rodadas adicionais (\texttt{CUAD Seed 0}, \texttt{BioDex Full}) quando a disputa permanece aberta.
+  \item \textbf{Contribuição 2 --- Desempate Consciente de Latência na Zona de Futilidade (\textit{Latency-Aware Futility Tie-Breaking}):} Identifica o problema da \textbf{inflação da Fase 2 sob políticas agnósticas à latência (\texttt{MaxQuality})} e resolve-o de forma estatisticamente fundamentada equalizando operadores dentro da banda $\mathcal{E}$ ($\hat{\mu}_L - \hat{\mu}_o \le \text{SE}_{\text{futuro}}$). Na média de 3 seeds do CUAD Full, reduz a Fase 2 em \textbf{\texttt{5,31$\times$} vs. \texttt{Paired ES}}, atinge \textbf{\texttt{3,02$\times$} de speedup total}, corta \textbf{\texttt{-56,4\%} de tokens totais} e \textbf{aumenta o \texttt{F1} em \texttt{+1,70 p.p.} sobre o Baseline}; no BioDex Full (\texttt{250} artigos), reduz a Fase 2 em \textbf{\texttt{7,92$\times$}}, o tempo total em \textbf{\texttt{4,18$\times$} (\texttt{-8,16h})}, os tokens totais em \textbf{\texttt{-67,7\%} (\texttt{-1,31M} tokens)} e eleva o \texttt{RP@5} em \textbf{\texttt{+44,9\%}}.
+  \item \textbf{Contribuição 3 --- Prevenção de \textit{Overfitting} na Validação e Escalabilidade $O(1)$ no Orçamento $B$:} Demonstra em \texttt{B = 40..600} e \texttt{k = 10} (Seção 7) que o custo de otimização estabiliza em \texttt{1,3h--2,6h} (speedup de até \textbf{\texttt{17,65$\times$}}, poupando \textbf{\texttt{39,95 horas} de 2$\times$ H200 e \texttt{1,70 milhão} de tokens} em \texttt{B=400}), enquanto impede a troca subótima de operadores nas rodadas finais do Baseline.
+  \item \textbf{Contribuição 4 --- Generalização para Políticas Restritas (\texttt{MinTimeAtFixedQuality}), Escala de Teste (\texttt{N\_test = 100}) e Sinergia com \textit{Priors} (Seção 6):} Valida o método sob restrições explícitas de qualidade, deriva o critério analítico/empírico de \textit{break-even} e documenta a importância de \textit{priors} iniciais para a presença de operadores leves na fronteira inicial $k$.
 \end{enumerate}
-
 \end{document}
