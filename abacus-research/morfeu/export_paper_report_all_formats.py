@@ -93,6 +93,9 @@ def latex_to_html_block(tex: str) -> str:
         (r"\hat{\mu}_R", "&mu;&#770;<sub>R</sub>"),
         (r"\hat{\mu}_o", "&mu;&#770;<sub>o</sub>"),
         (r"\hat{\mu}_i", "&mu;&#770;<sub>i</sub>"),
+        (r"\hat{\mu}", "&mu;&#770;"),
+        (r"\tilde{q}", "q&#771;"),
+        (r"q_{\text{eq}}", "q<sub>eq</sub>"),
         (r"\mu_i", "&mu;<sub>i</sub>"),
         (r"\mu_L", "&mu;<sub>L</sub>"),
         (r"\mu_R", "&mu;<sub>R</sub>"),
@@ -226,6 +229,8 @@ blockquote { background: #eff6ff; border-left: 4px solid #2563eb; padding: 6.5px
 code { font-family: "DejaVu Sans Mono", "Liberation Mono", monospace; font-size: 7.4pt; background-color: #f1f5f9; padding: 1px 3px; border-radius: 3px; color: #0f172a; }
 .math-block { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 3.5px solid #2563eb; padding: 6.5px 11px; margin: 6px 0; border-radius: 4px; font-family: "DejaVu Serif", "Liberation Serif", Georgia, serif; font-size: 9.2pt; text-align: center; color: #0f172a; page-break-inside: avoid; }
 .math-inline { font-family: "DejaVu Serif", "Liberation Serif", Georgia, serif; font-size: 8.6pt; color: inherit; }
+pre { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 3.5px solid #6d28d9; padding: 7px 10px; margin: 6px 0 9px 0; border-radius: 4px; font-family: "DejaVu Sans Mono", "Liberation Mono", monospace; font-size: 7.4pt; line-height: 1.38; color: #0f172a; white-space: pre-wrap; page-break-inside: avoid; }
+pre code { background: transparent; padding: 0; font-size: inherit; color: inherit; }
 .diagram-box { text-align: center; margin: 7px 0; page-break-inside: avoid; }
 .diagram-box img { max-width: 88%; height: auto; border: 1px solid #cbd5e1; border-radius: 6px; padding: 4px; background: #ffffff; }
 table { width: 100%; border-collapse: collapse; margin: 6px 0 10px 0; font-size: 6.8pt; table-layout: auto; page-break-inside: auto; }
@@ -343,6 +348,11 @@ LATEX_PREAMBLE = r"""\documentclass[10pt,a4paper,landscape]{article}
   borderline west={3.2pt}{0pt}{calloutborder},
   boxrule=0.6pt, arc=3pt, outer arc=3pt, left=8pt, right=8pt, top=3pt, bottom=3pt
 }
+\newtcolorbox{algobox}{
+  enhanced, breakable, colback=mathbg, colframe=gridborder,
+  borderline west={3.2pt}{0pt}{tbboxfg},
+  boxrule=0.6pt, arc=3pt, outer arc=3pt, left=8pt, right=8pt, top=4pt, bottom=4pt
+}
 
 \newcommand{\code}[1]{\colorbox{codebg}{\texttt{\scriptsize\color{textdark}#1}}}
 \newcommand{\hcode}[1]{\texttt{\scriptsize\color{white}#1}}
@@ -396,9 +406,11 @@ TIKZ_FLOWCHART = r"""
 """
 
 
-def escape_tex_text(s: str) -> str:
+def escape_tex_text(s: str, escape_braces: bool = False) -> str:
     # Escape LaTeX specials outside math/code
     s = s.replace("\\", r"\textbackslash{}")
+    if escape_braces:
+        s = s.replace("{", r"\{").replace("}", r"\}")
     for ch, rep in [("&", r"\&"), ("%", r"\%"), ("#", r"\#"), ("_", r"\_"), ("~", r"\textasciitilde{}"), ("^", r"\textasciicircum{}")]:
         s = s.replace(ch, rep)
     s = s.replace("×", r"$\times$")
@@ -410,12 +422,14 @@ def escape_tex_text(s: str) -> str:
 def md_inline_to_tex(s: str, in_header: bool = False) -> str:
     # Strip markdown file links [label](file:///...) -> `label`
     s = re.sub(r"\[([^\]]+)\]\(file:///[^\)]+\)", r"`\1`", s)
-    # Tokenize math ($...$) and code (`...`) first so we don't escape inside math
+    # Tokenize math ($...$), code (`...`), and <br> first so we don't escape inside them
     tokens = []
     def hold(val):
         idx = len(tokens)
         tokens.append(val)
         return f"@@TOK{idx}@@"
+
+    s = re.sub(r"<br\s*/?>", lambda m: hold(r" \newline "), s)
 
     def repl_math(m):
         inner = m.group(1).replace(r"\|", "|")
@@ -475,10 +489,27 @@ def md_to_latex(md_text: str) -> str:
         # Mermaid block -> TikZ flowchart
         if stripped.startswith("```mermaid"):
             close_lists()
-            while i < len(lines) and not lines[i].strip().startswith("```") or lines[i].strip().startswith("```mermaid"):
+            while i < len(lines) and (not lines[i].strip().startswith("```") or lines[i].strip().startswith("```mermaid")):
                 i += 1
             i += 1
             out.append(TIKZ_FLOWCHART)
+            continue
+
+        # General fenced code / pseudocode block -> algobox with ttfamily lines
+        if stripped.startswith("```"):
+            close_lists()
+            i += 1
+            code_lines = []
+            while i < len(lines) and not lines[i].strip().startswith("```"):
+                code_lines.append(lines[i])
+                i += 1
+            i += 1
+            out.append(r"\begin{algobox}{\ttfamily\scriptsize")
+            for cl in code_lines:
+                lead = len(cl) - len(cl.lstrip(" "))
+                indent = r"\hspace*{" + f"{lead * 0.45:.2f}" + "em}" if lead > 0 else ""
+                out.append(indent + escape_tex_text(cl.lstrip(" "), escape_braces=True) + r"\\")
+            out.append(r"}\end{algobox}")
             continue
 
         # Display math $$...$$

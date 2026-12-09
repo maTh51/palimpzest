@@ -85,17 +85,78 @@ onde $n_i^+ = \min\!\left(N_{\text{val}},\, n_i + \frac{B_{\text{rem}}}{C}\right
 
 ### 2.4. Desempate Consciente de Latência na Zona de Futilidade (*Latency-Aware Futility Tie-Breaking*)
 
-No critério anterior (`Paired ES` sem tiebreak), mesmo quando o teste provava **empate estatístico por Futilidade**, o otimizador `MaxQuality()` desempatava olhando apenas para o maior float bruto $\hat{\mu}_i$. Como operadores compostos (`CritiqueAndRefineConvert` e `MixtureOfAgentsConvert`, com `3` chamadas de LLM por documento) frequentemente empatavam tecnicamente com `LLMConvertBonded` (`1` chamada de LLM por documento), o otimizador desperdiçava horas na Fase 2 sem ganho estatístico de qualidade.
+#### 2.4.1. O Problema Conceitual no Otimizador Padrão (`MaxQuality` Cego ao Empate Estatístico)
+Na arquitetura original do Palimpzest/Abacus, a política `MaxQuality.choose()` ([policy.py](file:///home/amarante/Jobs/Kunumi/palimpzest/src/palimpzest/policy.py#L134-L144)) já prevê o uso do tempo como critério secundário de desempate:
 
-Nossa extensão (`ES_FUTILITY_TIEBREAK=latency`), implementada em [mab_execution_strategy.py](file:///home/amarante/Jobs/Kunumi/palimpzest/src/palimpzest/query/execution/mab_execution_strategy.py#L530-L595), [models.py](file:///home/amarante/Jobs/Kunumi/palimpzest/src/palimpzest/core/models.py#L531-L536) e [cost_model.py](file:///home/amarante/Jobs/Kunumi/palimpzest/src/palimpzest/query/optimizer/cost_model.py#L150-L171), atua **exclusivamente quando `reason == "futility"`** (preservando intacto o vencedor em paradas por Eficácia):
+```text
+if plan.quality == other_plan.quality:
+    return plan.time < other_plan.time
+return plan.quality > other_plan.quality
+```
 
-1. **Construção da Banda de Equivalência Estatística ($\mathcal{E}$):**
+Porém, **na prática essa cláusula de desempate quase nunca é acionada**, porque médias empíricas em ponto flutuante obtidas sobre amostras finitas (ex.: `0,813614` vs. `0,804477`) raramente são bit-a-bit idênticas. Quando o `Paired ES` encerra um operador lógico na **Zona de Futilidade ($\Delta < \text{SE}_{\text{futuro}}$)**, o teste sequencial **acabou de provar matematicamente que a diferença entre o Líder ($L$) e o Vice-Líder ($R$) é estatisticamente indistinguível de ruído** dentro do orçamento disponível. Ainda assim, no código sem tiebreak, o `SampleBasedCostModel` repassava essas médias brutas ao `Optimizer`, que escolhia cegamente o maior número decimal — prendendo a Fase 2 em operadores compostos de **3 chamadas de LLM por documento** (`CritiqueAndRefineConvert` ou `MixtureOfAgentsConvert`) empatados em qualidade com um operador de **1 única chamada** (`LLMConvertBonded`), inflando o tempo da Fase 2 em **`3,5×` a `6,6×`** sem ganho real de acurácia.
+
+#### 2.4.2. Funcionamento Passo a Passo e Arquitetura no Código (4 Etapas)
+
+A extensão **`Latency-Aware Futility Tie-Breaking`** (`ES_FUTILITY_TIEBREAK=latency`) **não altera a regra de parada nem os limiares $\hat{\sigma}_{\text{paired}}$, $\text{SE}_{\text{atual}}$ e $\text{SE}_{\text{futuro}}$**. Ela é acionada **exclusivamente quando um operador lógico converge por Futilidade (`reason == "futility"`)** — quando a parada ocorre por **Eficácia ($\Delta \ge \text{SE}_{\text{atual}}$)**, existe um vencedor comprovado com $95\%$ de confiança e o tiebreak **não** interfere.
+
+O mecanismo completo executa em **4 passos integrados** através de três módulos do Palimpzest ([mab_execution_strategy.py](file:///home/amarante/Jobs/Kunumi/palimpzest/src/palimpzest/query/execution/mab_execution_strategy.py#L530-L595), [models.py](file:///home/amarante/Jobs/Kunumi/palimpzest/src/palimpzest/core/models.py#L531-L536) e [cost_model.py](file:///home/amarante/Jobs/Kunumi/palimpzest/src/palimpzest/query/optimizer/cost_model.py#L150-L171)):
+
+1. **Passo 1 — Construção da Banda de Equivalência Estatística ($\mathcal{E}$):**
+   No instante em que `OpFrontier._check_convergence()` dispara `reason == "futility"`, identificamos todos os operadores físicos elegíveis ($n_o \ge n_{\min}$) cuja distância de qualidade para o líder empírico bruto $L$ está dentro do limiar de equivalência $\tau_{\text{band}}$:
+
    $$\mathcal{E} = \left\{ o \in \mathcal{O}_{\text{elig}} \;\middle|\; \hat{\mu}_L - \hat{\mu}_o \le \tau_{\text{band}} \right\}$$
-   onde $\tau_{\text{band}} = \text{SE}_{\text{futuro}}$ na configuração padrão (`se_future`, banda estrita de futilidade) ou $\tau_{\text{band}} = \text{SE}_{\text{atual}}$ na ablação (`se_current`, banda de não-inferioridade de $95\%$).
-2. **Seleção do Operador Mais Rápido Dentro de $\mathcal{E}$:**
+
+   onde $\tau_{\text{band}} = \text{SE}_{\text{futuro}}$ na configuração padrão (`ES_TIEBREAK_BAND=se_future`, banda estrita de futilidade) ou $\tau_{\text{band}} = \text{SE}_{\text{atual}}$ na ablação (`se_current`, banda de não-inferioridade de $95\%$). Como só entramos neste ramo quando $\Delta = \hat{\mu}_L - \hat{\mu}_R < \text{SE}_{\text{futuro}}$, é matematicamente garantido que pelo menos $L$ e $R$ pertencem a $\mathcal{E}$ ($|\mathcal{E}| \ge 2$).
+
+2. **Passo 2 — Seleção do Operador Mais Rápido Dentro da Banda ($\mathcal{E}$):**
+   Como todos os operadores em $\mathcal{E}$ são estatisticamente equivalentes em qualidade, escolhemos aquele com **menor tempo médio observado por documento** ($\overline{\text{time}}(o)$ medido nas amostras da Fase 1), usando a qualidade empírica apenas como desempate secundário em caso de tempos idênticos:
+
    $$o^* = \arg\min_{o \in \mathcal{E}} \left(\overline{\text{time}}(o),\; -\hat{\mu}_o\right)$$
-3. **Propagação para o Modelo de Custo da Fase 2 (`SampleBasedCostModel`):**
-   Os vencedores de desempate são transportados em `SentinelPlanStats.es_tiebreak_winners`. No `SampleBasedCostModel`, todos os operadores estatisticamente empatados $o \in \mathcal{E}$ têm sua qualidade equalizada para $\max_{o \in \mathcal{E}} \hat{\mu}_o$ (com desempate determinístico $+10^{-6}$ em $o^*$ quando `tiebreak_changed_leader=True`), mantendo **intactos** `time`, `cost` e `selectivity`. Assim, na Fase 2, o `Optimizer` seleciona $o^*$ tanto em pipelines de estágio único (CUAD) quanto multi-estágio (BioDex).
+
+3. **Passo 3 — Aplicação Imediata na Fase 1 (Efeito em Pipelines Multi-Estágio como BioDex):**
+   Na fronteira do operador lógico convergido (`OpFrontier`), fixamos `self.leader_full_op_id = o*` (em vez do líder bruto $L$). Em pipelines com múltiplos estágios (como o BioDex), enquanto outros estágios ainda permanecem na Zona Cinza coletando amostras, o estágio já convergido passa imediatamente a gerar as entradas intermediárias usando o operador rápido $o^*$ — economizando latência e tokens **já durante a própria Fase 1**.
+
+4. **Passo 4 — Propagação e Equalização no `SampleBasedCostModel` (A Peça-Chave para a Fase 2):**
+   Alterar apenas `self.leader_full_op_id` na Fase 1 **não seria suficiente**, pois ao encerrar a otimização o Palimpzest constrói um novo `SampleBasedCostModel` a partir das amostras brutas registradas em `SentinelPlanStats` e executa o `Optimizer` (`pareto`) sobre essas médias brutas. Para que a decisão estatística seja respeitada na Fase 2:
+   - Ao final de `MABExecutionStrategy._execute_sentinel_plan()`, salvamos para cada estágio convergido por futilidade o dicionário `plan_stats.es_tiebreak_winners[logical_op_id]` contendo `equiv_ops` ($\mathcal{E}$), `selected_op` ($o^*$), `raw_leader` ($L$) e suas latências/qualidades observadas.
+   - Em `SampleBasedCostModel._compute_operator_stats()`, após calcular as médias empíricas normais, equalizamos a estimativa de qualidade de todos os operadores da banda $\mathcal{E}$ para $q_{\text{eq}} = \max_{o \in \mathcal{E}} \hat{\mu}_o$ e, quando `tiebreak_changed_leader == True`, aplicamos um desempate determinístico infinitesimal $\tilde{q}(o^*) = \min(1,0,\, q_{\text{eq}} + 10^{-6})$ (evitando que arredondamentos numéricos em produtos multi-estágio $q_1 \cdot q_2 \cdot q_3$ revertam o desempate).
+   - **Propriedade de Preservação de Restrições:** As estimativas reais de `time`, `cost` e `selectivity` de **nenhum** operador são alteradas. Assim, políticas restritas como `MinTimeAtFixedQuality` ou `MaxQualityAtFixedTime` continuam avaliando fielmente o tempo e a qualidade reais de cada plano candidato.
+
+#### 2.4.3. Pseudocódigo Consolidado do Algoritmo (`Paired ES + Latency-Aware Tie-Breaking`)
+
+```text
+Algoritmo 1: Decisão Sequencial Dual com Variância Pareada e Desempate Consciente de Latência
+Entrada: Operadores elegíveis O_elig (n_o >= n_min), médias empíricas (mu_o, time_o), orçamento restante B_rem
+1.  Ordenar O_elig por mu_o decrescente -> Líder L, Vice-Líder R; Delta <- mu_L - mu_R
+2.  Calcular sigma_paired <- (sigma_within + sigma_LR) / 2  [remove efeito fixo beta_d por documento]
+3.  Calcular SE_atual <- z * sigma_paired * sqrt(1/n_L + 1/n_R)
+4.  Calcular SE_futuro <- gamma * z * sigma_paired * sqrt(1/n_L^+ + 1/n_R^+)
+5.  SE Delta >= SE_atual:                                    // ZONA DE EFICÁCIA (vencedor comprovado)
+        converged <- True;  winner <- L                      // Tiebreak NÃO atua
+6.  SENÃO SE Delta >= SE_futuro:                             // ZONA CINZA (disputa aberta)
+        converged <- False                                   // Continua amostrando próxima rodada
+7.  SENÃO (Delta < SE_futuro):                               // ZONA DE FUTILIDADE (empate estatístico)
+        converged <- True
+        E <- { o em O_elig | mu_L - mu_o <= SE_futuro }      // Banda de equivalência estatística
+        o* <- argmin_{o em E} (time_o, -mu_o)                // Escolhe o mais rápido dentro de E
+        winner <- o*
+        Registrar (E, o*, L) em plan_stats.es_tiebreak_winners
+8.  Na construção do SampleBasedCostModel (início da Fase 2):
+        Para cada estágio com (E, o*) em es_tiebreak_winners:
+            q_eq <- max_{o em E} quality[o]
+            Para todo o em E: quality[o] <- q_eq             // Equaliza estatisticamente os empatados
+            Se o* != L: quality[o*] <- min(1.0, q_eq + 1e-6) // Mantém time, cost e selectivity intactos
+```
+
+#### 2.4.4. Exemplo Numérico Real Passo a Passo (`CUAD Full Seed 0` e `Seed 1` na Axia)
+
+Para ilustrar concretamente o efeito do desempate com dados reais extraídos de [axia_phase2_complete_results.json](file:///home/amarante/Jobs/Kunumi/palimpzest/abacus-research/morfeu/axia_phase2_complete_results.json):
+
+| Caso Real na Axia (`B=100, test=50`) | Situação na Parada por Futilidade | Banda de Equivalência $\mathcal{E}$ ($\hat{\mu}_L - \hat{\mu}_o \le \text{SE}_{\text{fut}}$) | Escolha **Sem Tiebreak** vs. **Com Tiebreak** | Impacto Real Observado na Fase 2 (`50` Contratos de Teste) |
+| :--- | :--- | :--- | :--- | :--- |
+| **`CUAD Full Seed 0`** (`Rodada 5`, $n_L=n_R=6$) | $\hat{\sigma}_{\text{paired}} = 0,1124$, $\text{SE}_{\text{fut}} = \mathbf{0,0292}$, $\Delta = 0,8136 - 0,8045 = \mathbf{0,0091} < 0,0292$ | **2 operadores entram em $\mathcal{E}$:**<br>1. `Critique (0bc6)`: $\hat{\mu}=0,8136$ (gap `0,0000`), `1.543,0s/doc`<br>2. `Bonded (28d1)`: $\hat{\mu}=0,8045$ (gap `0,0091`), **`794,1s/doc`** | **Sem TB:** `CritiqueAndRefine` (`3` ch./doc)<br>**Com TB:** **`LLMConvertBonded`** (`1` ch./doc, `q` equalizado para `0,8136`) | Fase 2 cai de **`1,82h` (`6.561s`) $\to$ `0,29h` (`1.049s`, `6,26×` mais rápido!)** e `F1` sobe de **`0,7655` $\to$ `0,7837` (`+1,82 p.p.`)**! |
+| **`CUAD Full Seed 1`** (`Rodada 5`, $n_L=4, n_R=6$) | $\hat{\sigma}_{\text{paired}} = 0,0915$, $\text{SE}_{\text{fut}} = \mathbf{0,0238}$, $\Delta = \mathbf{0,0141} < 0,0238$ | **3 operadores entram em $\mathcal{E}$:**<br>1. `MoA (2bc1)`: $\hat{\mu}=0,8166$, `580,3s/doc`<br>2. `MoA (23b8)`: dentro de `0,0238`, `>1.800s/doc`<br>3. `Bonded (28d1)`: $\hat{\mu}=0,8010$ (gap `0,0156`), **`268,0s/doc`** | **Sem TB:** `MoA [70B,120B]` (`3` ch./doc)<br>**Com TB:** **`LLMConvertBonded`** (`1` ch./doc, `q` equalizado para `0,8166`) | Fase 2 cai de **`4,17h` (`15.010s`) $\to$ `0,63h` (`2.284s`, `6,57×` mais rápido!)** e `F1` sobe de **`0,6246` $\to$ `0,6908` (`+6,62 p.p.`)**! |
 
 ```mermaid
 flowchart TD
