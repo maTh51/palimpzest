@@ -1,0 +1,37 @@
+version: 1.1
+kind: operation
+tags: [abacus, axia, early-stop, policies, maxqtime, mintime, h200]
+queue: axia/default
+name: abacus-es-policies-time-suite
+component:
+  kind: component
+  run:
+    kind: job
+    connections: [local-scratch]
+    container:
+      securityContext:
+        capabilities:
+          add: ["SYS_RESOURCE"]
+      image: "gabrieljamarante/teste_pali:latest"
+      command: ["/bin/bash", "-c"]
+      args:
+        - |
+          set -e
+          echo "=== Starting Axia All-Policies Suite C (Time-Constrained) | Job: {{ globals.uuid }} ==="
+          nvidia-smi
+          [ -f "/opt/conda/etc/profile.d/conda.sh" ] && source /opt/conda/etc/profile.d/conda.sh && conda activate kunumi || true
+          export PATH="/usr/local/bin:/usr/bin:$PATH"
+          export POLYAXON_RUN_UUID="{{ globals.uuid }}"
+          export POLYAXON_OUTPUT_DIR="{{ globals.artifacts_path }}/{{ globals.uuid }}/outputs"
+          mkdir -p "$POLYAXON_OUTPUT_DIR/opt-profiling-data"
+          WORK_REPO="/tmp/palimpzest_run_${POLYAXON_RUN_UUID}"
+          rm -rf "$WORK_REPO"
+          git clone --depth 1 --branch feature/early-stopping-paired-axia https://github.com/maTh51/palimpzest.git "$WORK_REPO"
+          cd "$WORK_REPO/abacus-research"
+          chmod +x morfeu/*.sh *.sh 2>/dev/null || true
+          /bin/bash ./morfeu/run_axia_policies_time.sh
+      resources:
+        requests:
+          nvidia.com/gpu: 2
+        limits:
+          nvidia.com/gpu: 2

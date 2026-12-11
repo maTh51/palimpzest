@@ -217,6 +217,16 @@ class Model:
         # Use predict function to get quality, latency metrics, and capability flags
         predicted_metrics = predict_local_model_metrics(model_id)
 
+        # Optional API-equivalent $/token pricing for local vLLM models (used for Cost-Policy evaluations)
+        usd_in, usd_out = 0.0, 0.0
+        if os.getenv("VLLM_API_PRICING", "0") == "1":
+            # GPU0 serves Llama-3.3-70B-Instruct ($0.88/1M in & out, matching Together AI in pz_models_information.json)
+            # GPU1 serves openai/gpt-oss-120b ($1.50/1M in, $3.00/1M out, flagship 120B tier)
+            if "GPU1" in model_id or "120b" in model_id.lower():
+                usd_in, usd_out = 1.5e-6, 3.0e-6
+            else:
+                usd_in, usd_out = 8.8e-7, 8.8e-7
+
         # Start with defaults, then overlay predicted values
         specs = {
             "provider": "hosted_vllm",
@@ -229,8 +239,8 @@ class Model:
             "is_embedding_model": False,
             "is_text_image_multimodal_embedding_model": False,
             "is_vllm_model": True,  # Mark as vLLM model
-            "usd_per_input_token": 0.0,  # Cost always 0 for local model
-            "usd_per_output_token": 0.0,
+            "usd_per_input_token": usd_in,
+            "usd_per_output_token": usd_out,
             "seconds_per_output_token": predicted_metrics["seconds_per_output_token"],
             "MMLU_Pro_score": predicted_metrics["MMLU_Pro_score"],
         }

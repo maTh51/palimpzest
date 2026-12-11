@@ -315,6 +315,12 @@ if __name__ == "__main__":
         help="Time budget in seconds (used with --policy maxqualityatfixedtime)",
     )
     parser.add_argument(
+        "--cost-budget",
+        default=None,
+        type=float,
+        help="Cost budget in USD (used with --policy maxqualityatfixedcost)",
+    )
+    parser.add_argument(
         "--model1-port",
         default="8005",
         help="Port for model 1 / GPU 0",
@@ -387,6 +393,8 @@ if __name__ == "__main__":
         policy = pz.MinTimeAtFixedQuality(min_quality=args.quality)
     elif args.time_budget is not None and args.policy == "maxqualityatfixedtime":
         policy = pz.MaxQualityAtFixedTime(max_time=args.time_budget)
+    elif args.cost_budget is not None and args.policy == "maxqualityatfixedcost":
+        policy = pz.MaxQualityAtFixedCost(max_cost=args.cost_budget)
     print(f"USING POLICY: {policy}")
 
     if os.getenv("OPENAI_API_KEY") is None and os.getenv("TOGETHER_API_KEY") is None and os.getenv("ANTHROPIC_API_KEY") is None:

@@ -681,6 +681,12 @@ def parse_arguments():
         help="Time budget in seconds (used with --policy maxqualityatfixedtime)",
     )
     parser.add_argument(
+        "--cost-budget",
+        default=None,
+        type=float,
+        help="Cost budget in USD (used with --policy maxqualityatfixedcost)",
+    )
+    parser.add_argument(
         "--num-contracts",
         default=100,
         type=int,
@@ -769,6 +775,8 @@ def main():
         policy = pz.MinTimeAtFixedQuality(min_quality=args.quality)
     elif args.time_budget is not None and args.policy == "maxqualityatfixedtime":
         policy = pz.MaxQualityAtFixedTime(max_time=args.time_budget)
+    elif args.cost_budget is not None and args.policy == "maxqualityatfixedcost":
+        policy = pz.MaxQualityAtFixedCost(max_cost=args.cost_budget)
     print(f"USING POLICY: {policy}")
 
     # set models
